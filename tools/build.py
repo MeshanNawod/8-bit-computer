@@ -27,7 +27,7 @@ GROUPS = [
     ('clock', 'Part 3: The clock', 'Steps 20–31', [f'step-{i}' for i in range(20, 32)]),
     ('ics', 'Integrated circuits and datasheets', 'Steps 32–35', [f'step-{i}' for i in range(32, 36)]),
     ('lab', 'Interactive lab', 'Circuit symbols, gates, potentiometers', ['lab-key', 'lab-gates', 'lab-pots']),
-    ('course', 'Step by step to a processor', 'Following Dr. Erunika Dayaratna’s Computer Architecture lectures', ['c-path', 'roadmap', 'c-nand', 'c-kmap', 'c-time', 'c-latches', 'c-adders', 'c-sub', 'c-mux', 'c-decoder', 'c-compare', 'c-registers', 'c-alu', 'c-proc8', 'c-ram', 'c-proc32']),
+    ('course', 'Step by step to a processor', 'Following Dr. Erunika Dayaratna’s Computer Architecture lectures', ['c-path', 'roadmap', 'c-nand', 'c-kmap', 'c-time', 'c-latches', 'c-adders', 'c-sub', 'c-mux', 'c-decoder', 'c-compare', 'c-registers', 'c-alu', 'c-proc8', 'c-ram', 'c-proc32', 'c-eater']),
     ('guide', 'Build guide from the lecture notes', 'From one transistor to a processor: theory, then ICs, then transistors', ['b-start', 'b-switch', 'b-gates', 'b-kmap', 'b-latch', 'b-flipflop', 'b-counters', 'b-adder', 'b-4bit', 'b-registers', 'b-mux', 'b-alu', 'b-shifter', 'b-proc8', 'b-ram', 'b-proc32']),
 ]
 

@@ -268,6 +268,29 @@ function adder4(A, B, cin, S, C) {
   return svg(560, 180, s, '4-bit ripple-carry adder made of four full adders');
 }
 
+/* full transistor-level 2-to-1 multiplexer: one NOT + three NANDs (7 transistors), every wire drawn */
+function muxTransistor(d0, d1, sv) {
+  const ns = +!sv, n1 = +!(d0 && ns), n2 = +!(d1 && sv), y = +!(n1 && n2);
+  const stage = (bx, top, bot, out, title) => { // NAND with base inputs at (bx,130) and (bx,190); collector column x = bx+30
+    const cx = bx + 30, onT = !!top, onB = !!bot, flow = onT && onB;
+    return T(cx, 14, title, { s: 10, a: 'middle', b: 1, m: false }) + resV(cx, 24, 84, 1, '1 kΩ') + wire(out, [cx, 84], [cx, 100]) + dot(cx, 92, out) +
+      npn(bx, 130, onT) + wire(flow, [cx, 160], [cx, 160]) + npn(bx, 190, onB) + wire(flow, [cx, 220], [cx, 232]) + gnd(cx, 232);
+  };
+  let s = `<line x1="10" y1="24" x2="860" y2="24" stroke="${INK}" stroke-width="2.5"/>` + T(14, 18, '+5 V', { s: 10, b: 1 });
+  // NOT stage
+  s += T(130, 14, 'NOT → S̄', { s: 10, a: 'middle', b: 1, m: false }) + resV(130, 24, 84, 1, '1 kΩ') + wire(ns, [130, 84], [130, 100]) + dot(130, 92, ns) +
+    pill(4, 130, 'S', sv) + resH(46, 100, 130, sv) + npn(100, 130, !!sv) + wire(0, [130, 160], [130, 172]) + gnd(130, 172);
+  // NAND 1: D0 and S̄  → n1
+  s += stage(310, d0, ns, n1, 'NAND → n1') + pill(196, 130, 'D0', d0) + resH(246, 310, 130, d0) + wire(ns, [130, 92], [170, 92], [170, 190]) + resH(170, 310, 190, ns) + T(176, 184, 'S̄', { s: 10, b: 1, f: ns ? ON : MUTE });
+  // NAND 2: D1 and S → n2
+  s += stage(520, d1, sv, n2, 'NAND → n2') + pill(410, 130, 'D1', d1) + resH(460, 520, 130, d1) + pill(410, 190, 'S', sv) + resH(452, 520, 190, sv);
+  // NAND 3: n1 and n2 → Y
+  s += stage(740, n2, n1, y, 'NAND → Y') + wire(n2, [550, 92], [600, 92], [600, 130]) + resH(600, 740, 130, n2) + T(604, 122, 'n2', { s: 10, b: 1, f: n2 ? ON : MUTE }) +
+    wire(n1, [340, 92], [380, 92], [380, 262], [660, 262], [660, 190]) + resH(660, 740, 190, n1) + T(666, 184, 'n1', { s: 10, b: 1, f: n1 ? ON : MUTE }) +
+    wire(y, [770, 92], [820, 92]) + T(826, 96, 'Y = ' + y, { b: 1, f: y ? ON : INK });
+  return svg(880, 280, s, '2-to-1 multiplexer built from seven transistors');
+}
+
 function legend() {
   const it = (g, t) => `<div class="lgi"><svg viewBox="0 0 70 50">${g}</svg><span>${t}</span></div>`;
   return [
@@ -285,5 +308,5 @@ function legend() {
   ].join('');
 }
 
-return { h: { svg, wire, wireW, dot, T, pill, gate, gout, box, ON, OFF, INK, MUTE }, legend, transistorGate, latchCircuit, c555, cTransistorPot, cLedPot, cDivider, halfAdder, fullAdder, adder4 };
+return { h: { svg, wire, wireW, dot, T, pill, gate, gout, box, npn, resH, resV, gnd, vcc, ON, OFF, INK, MUTE }, muxTransistor, legend, transistorGate, latchCircuit, c555, cTransistorPot, cLedPot, cDivider, halfAdder, fullAdder, adder4 };
 })();

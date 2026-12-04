@@ -254,3 +254,28 @@ Choose any instruction from the lecture's list and step through it. The simulato
 
 The 32-bit machine is not built on breadboards in this series. Every idea in it, though, is the same as in the 8-bit computer.
 
+## Ben Eater's module schematics {#c-eater}
+
+The computer this series builds follows Ben Eater's 8-bit breadboard design. He publishes the schematic of every module at [eater.net/8bit/schematics](https://eater.net/8bit/schematics), along with a KiCad project and PCB layout ([8bit-computer.zip](https://eater.net/downloads/8bit-computer.zip)). The schematics are his work, so they are linked here rather than copied.
+
+Use them alongside the modules on this site: first learn and simulate the idea here, then wire it from his schematic.
+
+@table Module|Ben Eater's schematic|Main chips|Learn it on this site
+High-level overview|[high-level.png](https://eater.net/schematics/high-level.png)|–|Adding RAM; the 32-bit processor
+Clock|[clock.png](https://eater.net/schematics/clock.png)|3 × 555, 74LS04, 74LS08, 74LS32|Part 3: The clock
+A register|[a-register.png](https://eater.net/schematics/a-register.png)|2 × 74LS173, 74LS245|Registers
+B register|[b-register.png](https://eater.net/schematics/b-register.png)|2 × 74LS173, 74LS245|Registers
+Instruction register|[ir.png](https://eater.net/schematics/ir.png)|2 × 74LS173, 74LS245|Registers; the manual processor's IR
+ALU|[alu.png](https://eater.net/schematics/alu.png)|2 × 74LS283, 2 × 74LS86, 74LS245|4-bit adder; subtraction; the ALU
+Memory address register|[mar.png](https://eater.net/schematics/mar.png)|74LS173, 74LS157|Multiplexers; Adding RAM
+RAM|[ram.png](https://eater.net/schematics/ram.png)|2 × 74LS189, 2 × 74LS157, 74LS04, 74LS245|Decoders; Adding RAM
+Program counter|[pc.png](https://eater.net/schematics/pc.png)|74LS161, 74LS245|Latches and flip-flops (counters); fetch cycle
+Output register|[output.png](https://eater.net/schematics/output.png)|74LS273, 28C16 EEPROM, 555, 74LS76, 74LS139|Decoders; flip-flops
+Control logic|[control.png](https://eater.net/schematics/control.png)|2 × 28C16 EEPROM, 74LS161, 74LS138, 74LS04|Controller design (manual and 32-bit processors)
+@end
+
+**How his design relates to the lectures:**
+
+- **Shared bus.** Every register puts its value on one 8-bit bus through a 74LS245 tri-state buffer. These are the tri-state buffers of Lecture 8: only one is enabled at a time.
+- **Subtraction.** His ALU subtracts the two's-complement way: XOR gates on B, plus carry in = 1.
+- **Control.** The step counter (74LS161) plus decoder (74LS138) is the lecture's state register and state decoder. The EEPROMs replace the hand-made output logic: each address is (instruction, step), and each stored bit is one control line.

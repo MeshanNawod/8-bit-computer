@@ -127,13 +127,13 @@ W['lab-sub'] = el => {
       '<p>Truth table (Lecture 3): DIFFERENCE is the same XOR chain as the adder’s SUM. BORROW = B·P + A′·(B + P), and B + P may be replaced by B ⊕ P because the case B = P = 1 is already covered by B·P; that lets the XOR be shared, saving one gate. The lecture also gives the alternative that most chips use: A − B = A + (two’s complement of B) = A + B′ + 1, i.e. invert B and set the adder’s carry in to 1, so one adder does both jobs.</p>');
   const draw = () => {
     sync(); const { a, b, p } = st, x = b ^ p, d = a ^ x, na = +!a, g1 = na & x, g2 = b & p, bo = g1 | g2;
-    $(el, '.ck').innerHTML = fig(svg(520, 235, pill(4, 30, 'A', a) + wire(a, [46, 30], [230, 30]) + dot(70, 30, a) + wire(a, [70, 30], [70, 80], [140, 80]) + gate('NOT', 140, 80, na) + wire(na, [186, 80], [245, 80], [245, 120], [260, 120]) +
-      pill(4, 90, 'B', b) + wire(b, [46, 90], [130, 90]) + dot(100, 90, b) + wire(b, [100, 90], [100, 180], [260, 180]) +
-      pill(4, 200, 'P', p) + wire(p, [46, 200], [115, 200], [115, 110], [130, 110]) + dot(115, 200, p) + wire(p, [115, 200], [260, 200]) +
-      gate('XOR', 130, 100, x) + wire(x, [178, 100], [200, 100]) + dot(200, 100, x) + wire(x, [200, 100], [200, 50], [230, 50]) + wire(x, [200, 100], [200, 140], [260, 140]) + T(204, 114, 'B⊕P', { s: 9, f: MUTE }) +
+    $(el, '.ck').innerHTML = fig(svg(520, 245, pill(4, 30, 'A', a) + wire(a, [46, 30], [230, 30]) + dot(70, 30, a) + wire(a, [70, 30], [70, 80], [140, 80]) + gate('NOT', 140, 80, na) + wire(na, [186, 80], [245, 80], [245, 130], [260, 130]) +
+      pill(4, 120, 'B', b) + wire(b, [46, 120], [130, 120]) + dot(100, 120, b) + wire(b, [100, 120], [100, 190], [260, 190]) +
+      pill(4, 210, 'P', p) + wire(p, [46, 210], [115, 210], [115, 140], [130, 140]) + dot(115, 210, p) + wire(p, [115, 210], [260, 210]) +
+      gate('XOR', 130, 130, x) + wire(x, [178, 130], [200, 130]) + dot(200, 130, x) + wire(x, [200, 130], [200, 50], [230, 50]) + wire(x, [200, 130], [200, 150], [260, 150]) + T(206, 124, 'B⊕P', { s: 9, f: MUTE }) +
       gate('XOR', 230, 40, d) + wire(d, [278, 40], [380, 40]) + T(386, 44, 'DIFFERENCE = ' + d, { b: 1, f: d ? ON : INK }) +
-      gate('AND', 260, 130, g1) + gate('AND', 260, 190, g2) + wire(g1, [308, 130], [320, 130], [320, 145], [340, 145]) + wire(g2, [308, 190], [320, 190], [320, 165], [340, 165]) +
-      gate('OR', 340, 155, bo) + wire(bo, [388, 155], [400, 155]) + T(404, 159, 'BORROW = ' + bo, { b: 1, f: bo ? ON : INK }), 'Full subtractor'), 'One-bit full subtractor, drawn as in Lecture 3 (with the B ⊕ P form).');
+      gate('AND', 260, 140, g1) + gate('AND', 260, 200, g2) + wire(g1, [308, 140], [320, 140], [320, 160], [340, 160]) + wire(g2, [308, 200], [320, 200], [320, 180], [340, 180]) +
+      gate('OR', 340, 170, bo) + wire(bo, [388, 170], [400, 170]) + T(404, 174, 'BORROW = ' + bo, { b: 1, f: bo ? ON : INK }), 'Full subtractor'), 'One-bit full subtractor, drawn as in Lecture 3 (with the B ⊕ P form).');
     let pin = 0; const D = [], Bo = [];
     for (let i = 0; i < 5; i++) { const t = A[i] - B[i] - pin; D[i] = t & 1; Bo[i] = +(t < 0); pin = Bo[i]; }
     const va = val(A), vb = val(B);
@@ -163,7 +163,7 @@ W['lab-mul2'] = el => {
       wire(s1, [300, 125], [470, 125]) + T(476, 129, 'op1 = ' + s1, { b: 1, f: s1 ? ON : INK }) + wire(s2, [450, 35], [470, 35]) + T(476, 39, 'op2 = ' + s2, { b: 1, f: s2 ? ON : INK }) +
       wire(c2, [450, 65], [470, 65]) + T(476, 69, 'op3 = ' + c2, { b: 1, f: c2 ? ON : INK }) + wire(p00, [128, 240], [470, 240]) + T(476, 244, 'op0 = ' + p00, { b: 1, f: p00 ? ON : INK }) +
       T(160, 30, 'A1·B1', { s: 9, f: MUTE }) + T(140, 104, 'A0·B1', { s: 9, f: MUTE }) + T(140, 184, 'A1·B0', { s: 9, f: MUTE }) + T(140, 234, 'A0·B0', { s: 9, f: MUTE });
-    $(el, '.ck').innerHTML = fig(svg(560, 270, s, '2-bit multiplier: four AND gates and two half adders'), `${val(A)} × ${val(B)} = ${val(A) * val(B)} = ${c2}${s2}${s1}${p00} in binary.`);
+    $(el, '.ck').innerHTML = fig(svg(560, 290, s, '2-bit multiplier: four AND gates and two half adders'), `${val(A)} × ${val(B)} = ${val(A) * val(B)} = ${c2}${s2}${s1}${p00} in binary.`);
   };
   draw();
 };
@@ -191,7 +191,9 @@ W['lab-mux'] = el => {
       wire(s1, [305, 222], [305, 135]) + T(312, 236, 'S1 = ' + s1, { s: 10, b: 1, f: s1 ? ON : MUTE }), '4-to-1 multiplexer as a tree of 2-to-1 multiplexers'),
       `4-to-1 MUX: S1 S0 = ${s1}${s} (binary ${2 * s1 + s}), so Y = D${2 * s1 + s} = ${y4}`);
     const mv = V.mod.mux(d0, d1, d2, d3, s, s1);
-    V.render($(el, '.ck'), { logic: L1 + L2, ic: mv.ic, tr: mv.tr });
+    V.render($(el, '.ck'), { logic: L1 + L2, ic: mv.ic, tr: fig(window.CKT.muxTransistor(d0, d1, s).replace('class="ckt"', 'class="ckt wide"'), `The whole 2-to-1 multiplexer from 7 BC547s, every wire drawn: S = ${s}, so Y = D${s} = ${y}. A transistor marked ON is a closed switch to ground.`) +
+      '<h5 class="trh">How to build it on a breadboard</h5><ol class="sm trsteps"><li>Build the NOT stage (1 transistor): S through 10 kΩ to the base, 1 kΩ from +5 V to the collector, emitter to 0 V. The collector is S̄.</li><li>Build NAND n1 (2 transistors in series): D0 on the top base, S̄ on the bottom base, 1 kΩ pull-up. Test it alone: n1 = 0 only when D0 = 1 and S = 0.</li><li>Build NAND n2 the same way with D1 and S.</li><li>Build the last NAND with n1 and n2 on its bases. Its collector is Y. Put an LED with a 220 Ω resistor from Y to 0 V, or better, feed Y into the next stage.</li><li>Test all 8 rows: with S = 0 the LED must follow D0; with S = 1 it must follow D1.</li><li>For a 4-to-1 multiplexer, build three of these (two for the inputs, one to choose between them), or a 2-to-4 decoder plus four NANDs and a final NAND: about 18 transistors. An 8-bit 2-to-1 MUX for the processor needs 8 of these, sharing one NOT: 57 transistors.</li></ol>' +
+      '<h5 class="trh">The same circuit as separate gates</h5>' + mv.tr });
   };
   const sync = toggles(el, st, () => draw()); draw();
 };
@@ -206,7 +208,7 @@ W['lab-decoder'] = el => {
   const draw = () => {
     sync(); const { a1, a0 } = st, n1 = +!a1, n0 = +!a0, R = { n1: [180, n1], n0: [200, n0], a1: [230, a1], a0: [250, a0] };
     let s = pill(4, 40, 'A1', a1) + wire(a1, [54, 40], [230, 40], [230, 340]) + dot(100, 40, a1) + wire(a1, [100, 40], [100, 70], [124, 70]) + gate('NOT', 124, 70, n1) + wire(n1, [170, 70], [180, 70], [180, 340]) +
-      pill(4, 100, 'A0', a0) + wire(a0, [54, 100], [250, 100], [250, 340]) + dot(100, 100, a0) + wire(a0, [100, 100], [100, 130], [124, 130]) + gate('NOT', 124, 130, n0) + wire(n0, [170, 130], [200, 130], [200, 340]) +
+      pill(4, 112, 'A0', a0) + wire(a0, [54, 112], [250, 112], [250, 340]) + dot(100, 112, a0) + wire(a0, [100, 112], [100, 140], [124, 140]) + gate('NOT', 124, 140, n0) + wire(n0, [170, 140], [200, 140], [200, 340]) +
       T(176, 352, 'Ā1', { s: 9, f: MUTE }) + T(196, 352, 'Ā0', { s: 9, f: MUTE }) + T(226, 352, 'A1', { s: 9, f: MUTE }) + T(246, 352, 'A0', { s: 9, f: MUTE });
     const rows = [['n1', 'n0'], ['n1', 'a0'], ['a1', 'n0'], ['a1', 'a0']];
     rows.forEach(([p, q], i) => {
@@ -304,8 +306,8 @@ W['lab-delay'] = el => {
   const draw = () => {
     const d = +kn.value, x0 = 50, sc = 3, rise = 40, fall = 120, tot = 180;
     $(el, '.kv').textContent = d + ' ns';
-    $(el, '.ck').innerHTML = fig(svg(380, 110, pill(4, 50, 'A', 1) + wire(1, [46, 50], [80, 50]) + dot(80, 50, 1) + wire(1, [80, 50], [80, 40], [230, 40]) + wire(1, [80, 50], [80, 80], [110, 80]) +
-      gate('NOT', 110, 80, 0) + wire(0, [156, 80], [200, 80], [200, 60], [230, 60]) + T(150, 104, 'delay ' + d + ' ns', { s: 10, f: MUTE }) + gate('AND', 230, 50, 0) + wire(0, [278, 50], [320, 50]) + T(326, 54, 'Y', { b: 1 }), 'A AND NOT A with a delayed inverter'));
+    $(el, '.ck').innerHTML = fig(svg(380, 128, pill(4, 50, 'A', 1) + wire(1, [46, 50], [80, 50]) + dot(80, 50, 1) + wire(1, [80, 50], [80, 40], [230, 40]) + wire(1, [80, 50], [80, 80], [110, 80]) +
+      gate('NOT', 110, 80, 0) + wire(0, [156, 80], [200, 80], [200, 60], [230, 60]) + T(176, 112, 'delay ' + d + ' ns', { s: 10, f: MUTE }) + gate('AND', 230, 50, 0) + wire(0, [278, 50], [320, 50]) + T(326, 54, 'Y', { b: 1 }), 'A AND NOT A with a delayed inverter'));
     const tr = (name, f, y, col) => {
       let p = '', prev = null;
       for (let t = 0; t <= tot; t += 0.5) { const v = f(t), yy = v ? y : y + 24, xx = x0 + t * sc * 0.9; p += prev === null ? `M${xx} ${yy}` : prev !== yy ? ` L${xx} ${prev} L${xx} ${yy}` : ` L${xx} ${yy}`; prev = yy; }
@@ -342,8 +344,8 @@ W['lab-register'] = el => {
         wire(clk, [x + 6, 136], [x - 10, 136], [x - 10, 214]);
     }
     s += wire(clk, [20, 214], [510, 214]) + T(510, 228, 'CLK', { s: 10, a: 'end', b: 1, f: clk ? ON : MUTE }) +
-      T(270, 244, 'S1 S0 = ' + RMODE[mode][0] + ' (' + RMODE[mode][1] + '). Feedback lines: each Q goes back to its own MPX (A, hold) and to the neighbours’ B and C inputs.', { s: 9, a: 'middle', f: MUTE });
-    V.render($(el, '.ck'), { logic: fig(svg(540, 252, s, '4-bit shift register: a 4-way multiplexer and a D flip-flop per bit'), 'Each MPX shows the value its flip-flop will store at the next clock edge.'), ic: V.mod.register(D, Q, mode, clk, sin),
+      T(270, 244, 'S1 S0 = ' + RMODE[mode][0] + ' (' + RMODE[mode][1] + ')', { s: 10, a: 'middle', b: 1 });
+    V.render($(el, '.ck'), { logic: fig(svg(540, 252, s, '4-bit shift register: a 4-way multiplexer and a D flip-flop per bit'), 'Each MPX shows the value its flip-flop will store at the next clock edge. The grey loops are the feedback lines: each Q goes back to its own MPX (input A, hold) and to the neighbours’ B and C inputs.'), ic: V.mod.register(D, Q, mode, clk, sin),
       tr: '<p class="sm">Each bit is a 4-way multiplexer (a 2-to-4 decoder shared by all bits, plus 4 AND gates and an OR: about 14 transistors per bit when built from NAND gates) feeding a D flip-flop (10 gates, 18 transistors; see the Latches simulator, D flip-flop tab, Transistor circuit). A 4-bit shift register is about 130 transistors; an 8-bit one about 260.</p>' });
   };
   el.querySelectorAll('[data-md]').forEach(b => b.onclick = () => { mode = +b.dataset.md; draw(); });
