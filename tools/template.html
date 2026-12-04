@@ -203,6 +203,40 @@ th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line)}
 th{background:var(--soft);color:var(--ink);font-weight:650}
 tr:last-child td{border-bottom:0}
 
+
+/* lecture-notes build guide: inline figures and animations */
+.prose figure.fig{margin:16px 0 22px}
+.prose figure.fig .zoom img{background:#fff}
+.prose figure.fig figcaption{font-size:.8rem;color:var(--muted);margin-top:6px}
+.prose h4.lh{font-size:1.12rem;color:var(--ink);margin:30px 0 10px;padding-top:14px;border-top:1px dashed var(--line)}
+.bstage{display:inline-block;font:600 .7rem var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:999px;margin-right:6px;vertical-align:2px}
+.bstage.th{background:#efe9fb;color:#6b46c1}.bstage.ic{background:#e8f1fc;color:#14518f}.bstage.tr{background:#eef7f1;color:#17663f}
+.an-svg{width:100%;height:auto;margin:10px 0 4px;font-family:Inter,sans-serif}
+.an-box rect{fill:#fff;stroke:#a8a49c;stroke-width:1.4;transition:all .25s}
+.an-box.on rect{fill:#fde9e7;stroke:#d64545;stroke-width:2.2}
+.an-l{font-size:13px;font-weight:700;fill:#1f1e1c;text-anchor:middle}
+.an-v{font-size:11px;font-weight:600;fill:#2f6fd6;text-anchor:middle;font-family:var(--mono)}
+.an-s{font-size:11px;fill:#6b6862;text-anchor:middle}
+.an-w{fill:none;stroke:#cfccc5;stroke-width:2;transition:stroke .25s}
+.an-w.on{stroke:#d64545;stroke-width:3}
+.an-tr{fill:none;stroke:#2f6fd6;stroke-width:2}
+.an-step{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:.9rem;color:var(--ink2);min-height:44px}
+.an-dim{color:var(--muted)}
+.an-btns,.an-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.an-b,.an-tg,.an-n{font:600 .85rem Inter,sans-serif;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;color:var(--ink)}
+.an-b:hover,.an-tg:hover,.an-n:hover{border-color:var(--ink)}
+.an-tg{background:#1f1e1c;color:#fff;border-color:#1f1e1c}
+.an-led{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--ink2);margin-right:14px}
+.an-led i{width:18px;height:18px;border-radius:50%;background:#e9e6e0;border:1px solid #cfccc5}
+.an-led.on i{background:#d64545;box-shadow:0 0 10px #d64545}
+.an-tl{display:flex;align-items:center;gap:6px;background:#1f1e1c;border-radius:12px;padding:8px 12px;margin-right:12px}
+.an-tl i{width:22px;height:22px;border-radius:50%;opacity:.18}
+.an-tl .r{background:#e53935}.an-tl .a{background:#ffb300}.an-tl .g{background:#2e9d5b}
+.an-tl i.on{opacity:1;box-shadow:0 0 12px currentColor}
+.an-tl span{color:#ddd;font-size:.8rem;margin-left:6px}
+.an-big{display:flex;align-items:baseline;gap:14px;margin:10px 0}
+.an-big b{font:700 2rem var(--mono);color:var(--ink)}
+.an-big span{color:var(--muted);font-size:.88rem}
 /* widgets */
 .widget{border:1px solid var(--line);background:linear-gradient(180deg,#fff,#fcfbf9);border-radius:14px;padding:18px 20px;margin:18px 0 22px}
 .wtag{display:inline-block;font:600 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);background:#e8f1fc;padding:2px 8px;border-radius:999px;margin-bottom:8px}
@@ -470,6 +504,7 @@ $$('.widget[data-w]').forEach(el=>{const f=W[el.dataset.w];if(f)f(el)});
 <script src="views.js"></script>
 <script src="lab.js"></script>
 <script src="lab2.js"></script>
+<script src="notes.js"></script>
 <div id="google_translate_element" hidden></div>
 <script>
 // Language: English is the original; Sinhala and Tamil use Google's automatic translation.

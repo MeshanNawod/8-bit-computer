@@ -203,6 +203,40 @@ th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line)}
 th{background:var(--soft);color:var(--ink);font-weight:650}
 tr:last-child td{border-bottom:0}
 
+
+/* lecture-notes build guide: inline figures and animations */
+.prose figure.fig{margin:16px 0 22px}
+.prose figure.fig .zoom img{background:#fff}
+.prose figure.fig figcaption{font-size:.8rem;color:var(--muted);margin-top:6px}
+.prose h4.lh{font-size:1.12rem;color:var(--ink);margin:30px 0 10px;padding-top:14px;border-top:1px dashed var(--line)}
+.bstage{display:inline-block;font:600 .7rem var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:999px;margin-right:6px;vertical-align:2px}
+.bstage.th{background:#efe9fb;color:#6b46c1}.bstage.ic{background:#e8f1fc;color:#14518f}.bstage.tr{background:#eef7f1;color:#17663f}
+.an-svg{width:100%;height:auto;margin:10px 0 4px;font-family:Inter,sans-serif}
+.an-box rect{fill:#fff;stroke:#a8a49c;stroke-width:1.4;transition:all .25s}
+.an-box.on rect{fill:#fde9e7;stroke:#d64545;stroke-width:2.2}
+.an-l{font-size:13px;font-weight:700;fill:#1f1e1c;text-anchor:middle}
+.an-v{font-size:11px;font-weight:600;fill:#2f6fd6;text-anchor:middle;font-family:var(--mono)}
+.an-s{font-size:11px;fill:#6b6862;text-anchor:middle}
+.an-w{fill:none;stroke:#cfccc5;stroke-width:2;transition:stroke .25s}
+.an-w.on{stroke:#d64545;stroke-width:3}
+.an-tr{fill:none;stroke:#2f6fd6;stroke-width:2}
+.an-step{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:.9rem;color:var(--ink2);min-height:44px}
+.an-dim{color:var(--muted)}
+.an-btns,.an-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.an-b,.an-tg,.an-n{font:600 .85rem Inter,sans-serif;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;color:var(--ink)}
+.an-b:hover,.an-tg:hover,.an-n:hover{border-color:var(--ink)}
+.an-tg{background:#1f1e1c;color:#fff;border-color:#1f1e1c}
+.an-led{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--ink2);margin-right:14px}
+.an-led i{width:18px;height:18px;border-radius:50%;background:#e9e6e0;border:1px solid #cfccc5}
+.an-led.on i{background:#d64545;box-shadow:0 0 10px #d64545}
+.an-tl{display:flex;align-items:center;gap:6px;background:#1f1e1c;border-radius:12px;padding:8px 12px;margin-right:12px}
+.an-tl i{width:22px;height:22px;border-radius:50%;opacity:.18}
+.an-tl .r{background:#e53935}.an-tl .a{background:#ffb300}.an-tl .g{background:#2e9d5b}
+.an-tl i.on{opacity:1;box-shadow:0 0 12px currentColor}
+.an-tl span{color:#ddd;font-size:.8rem;margin-left:6px}
+.an-big{display:flex;align-items:baseline;gap:14px;margin:10px 0}
+.an-big b{font:700 2rem var(--mono);color:var(--ink)}
+.an-big span{color:var(--muted);font-size:.88rem}
 /* widgets */
 .widget{border:1px solid var(--line);background:linear-gradient(180deg,#fff,#fcfbf9);border-radius:14px;padding:18px 20px;margin:18px 0 22px}
 .wtag{display:inline-block;font:600 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);background:#e8f1fc;padding:2px 8px;border-radius:999px;margin-bottom:8px}
@@ -333,7 +367,8 @@ table.ram tr.mar td{box-shadow:inset 0 0 0 2px #2a78d6}
 <li class="tg"><a href="#g-clock">Part 3: The clock</a><ol><li><a href="#step-20"><span>20</span>The Clock: the Heartbeat of the Computer</a></li><li><a href="#step-21"><span>21</span>Meet the 555 Timer</a></li><li><a href="#step-22"><span>22</span>How R and C Set the Clock Speed</a></li><li><a href="#step-23"><span>23</span>Why the Extra Capacitors, and Why Pin 4 Goes to +5 V</a></li><li><a href="#step-24"><span>24</span>Clock Part 1A: the Astable 555 Timer (Automatic Clock)</a></li><li><a href="#step-25"><span>25</span>Clock Part 1B: Adding a Speed Knob</a></li><li><a href="#step-26"><span>26</span>Clock Part 2: the Monostable 555 (Manual Step Button)</a></li><li><a href="#step-27"><span>27</span>Clock Part 3: the Bistable 555 (Bounce-Free Mode Switch)</a></li><li><a href="#step-28"><span>28</span>Clock Part 4A: Putting the Clocks Together</a></li><li><a href="#step-29"><span>29</span>All Three 555s on One Board</a></li><li><a href="#step-30"><span>30</span>Clock Part 4B: Clock Logic</a></li><li><a href="#step-31"><span>31</span>Clock Selector and Halt Logic</a></li></ol></li>
 <li class="tg"><a href="#g-ics">Integrated circuits and datasheets</a><ol><li><a href="#step-32"><span>32</span>What Is an IC? (Integrated Circuits From A to Z)</a></li><li><a href="#step-33"><span>33</span>How to Find the Pins and Read the Part Number</a></li><li><a href="#step-34"><span>34</span>Biasing: Giving Every Part the Right Voltage</a></li><li><a href="#step-35"><span>35</span>How to Read a Datasheet</a></li></ol></li>
 <li class="tg"><a href="#g-lab">Interactive lab</a><ol><li><a href="#lab-key"><span>•</span>How to read the circuit diagrams</a></li><li><a href="#lab-gates"><span>•</span>Every logic gate</a></li><li><a href="#lab-pots"><span>•</span>Potentiometer circuits</a></li></ol></li>
-<li class="tg"><a href="#g-course">Step by step to a processor</a><ol><li><a href="#c-path"><span>•</span>How every module is built</a></li><li><a href="#roadmap"><span>•</span>My build order</a></li><li><a href="#c-nand"><span>•</span>Recap of combinational circuits: everything from NAND</a></li><li><a href="#c-kmap"><span>•</span>Canonical forms and Karnaugh maps</a></li><li><a href="#c-time"><span>•</span>Time-dependent behaviour: gates take time</a></li><li><a href="#c-latches"><span>•</span>Feedback: latches and flip-flops</a></li><li><a href="#c-adders"><span>•</span>The 4-bit adder: first with ICs, then from transistors</a></li><li><a href="#c-mux"><span>•</span>Multiplexers: choosing a source</a></li><li><a href="#c-decoder"><span>•</span>Decoders: one line out of many</a></li><li><a href="#c-compare"><span>•</span>Comparators</a></li><li><a href="#c-registers"><span>•</span>Registers</a></li><li><a href="#c-alu"><span>•</span>The 4-bit ALU</a></li><li><a href="#c-proc8"><span>•</span>The 8-bit manual processor</a></li><li><a href="#c-ram"><span>•</span>Adding RAM: fetch and execute</a></li><li><a href="#c-proc32"><span>•</span>The 32-bit manual processor</a></li></ol></li></ol>
+<li class="tg"><a href="#g-course">Step by step to a processor</a><ol><li><a href="#c-path"><span>•</span>How every module is built</a></li><li><a href="#roadmap"><span>•</span>My build order</a></li><li><a href="#c-nand"><span>•</span>Recap of combinational circuits: everything from NAND</a></li><li><a href="#c-kmap"><span>•</span>Canonical forms and Karnaugh maps</a></li><li><a href="#c-time"><span>•</span>Time-dependent behaviour: gates take time</a></li><li><a href="#c-latches"><span>•</span>Feedback: latches and flip-flops</a></li><li><a href="#c-adders"><span>•</span>The 4-bit adder: first with ICs, then from transistors</a></li><li><a href="#c-mux"><span>•</span>Multiplexers: choosing a source</a></li><li><a href="#c-decoder"><span>•</span>Decoders: one line out of many</a></li><li><a href="#c-compare"><span>•</span>Comparators</a></li><li><a href="#c-registers"><span>•</span>Registers</a></li><li><a href="#c-alu"><span>•</span>The 4-bit ALU</a></li><li><a href="#c-proc8"><span>•</span>The 8-bit manual processor</a></li><li><a href="#c-ram"><span>•</span>Adding RAM: fetch and execute</a></li><li><a href="#c-proc32"><span>•</span>The 32-bit manual processor</a></li></ol></li>
+<li class="tg"><a href="#g-guide">Build guide from the lecture notes</a><ol><li><a href="#b-start"><span>•</span>How to use this build guide</a></li><li><a href="#b-switch"><span>•</span>1. The transistor switch: where logic begins</a></li><li><a href="#b-gates"><span>•</span>2. Logic gates and Boolean algebra</a></li><li><a href="#b-kmap"><span>•</span>3. Designing circuits with Karnaugh maps</a></li><li><a href="#b-latch"><span>•</span>4. Feedback and latches: the first memory</a></li><li><a href="#b-flipflop"><span>•</span>5. Flip-flops: change only on the clock edge</a></li><li><a href="#b-counters"><span>•</span>6. Counters and state machines</a></li><li><a href="#b-adder"><span>•</span>7. The adder: arithmetic from gates</a></li><li><a href="#b-4bit"><span>•</span>8. The 4-bit adder and subtractor</a></li><li><a href="#b-registers"><span>•</span>9. Registers and shift registers</a></li><li><a href="#b-mux"><span>•</span>10. Multiplexers, decoders, comparators and register transfer</a></li><li><a href="#b-alu"><span>•</span>11. The ALU: one unit, eight functions</a></li><li><a href="#b-shifter"><span>•</span>12. The shifter</a></li><li><a href="#b-proc8"><span>•</span>13. The 8-bit manual processor</a></li><li><a href="#b-ram"><span>•</span>14. Memory and the fetch cycle</a></li><li><a href="#b-proc32"><span>•</span>15. The 32-bit processor</a></li></ol></li></ol>
   </aside>
   <button class="toc-btn" id="tocBtn" aria-controls="toc" aria-expanded="false">☰ Steps</button>
   <main><section class="group" id="g-start"><header class="ghead"><span class="gnum">The series, my files and the supplies</span><h2>Getting started</h2></header>
@@ -1802,6 +1837,633 @@ table.ram tr.mar td{box-shadow:inset 0 0 0 2px #2a78d6}
 </ul></div></article>
 <article class="step" id="c-proc32"><h3><a href="#c-proc32">The 32-bit manual processor</a></h3><div class="prose"><p>The same machine, made wider: 32-bit registers R0–R6, a 32-bit bus and a 32-bit instruction word. We will not build it on breadboards, but every idea is the same as the 8-bit computer.</p>
 <div class="widget" data-w="lab-instr32"></div></div></article>
+</section>
+<section class="group" id="g-guide"><header class="ghead"><span class="gnum">From one transistor to a processor: theory, then ICs, then transistors</span><h2>Build guide from the lecture notes</h2></header>
+<article class="step" id="b-start"><h3><a href="#b-start">How to use this build guide</a></h3><div class="prose"><p>This guide takes everything from the Computer Architecture lecture notes by Dr. Erunika Dayaratna (based on DOC 112, Imperial College London) and turns it into a build path. It goes in the order the hardware is built, from one transistor to a working processor. The lecture notes are not public, so the explanations and diagrams here are my own; the truth tables, equations and worked examples are the ones taught in the lectures.</p>
+<p class="sub"><strong>Every module has three parts:</strong></p>
+<ol>
+<li><span class="bstage th">Theory</span> what it does and why, with every table, equation and worked example from the lectures.</li>
+<li><span class="bstage ic">Build with ICs</span> the 74LS chips to use and how to wire them, pin by pin.</li>
+<li><span class="bstage tr">Build with transistors</span> the same circuit from BC547 transistors, using the gates from Steps 15–19.</li>
+</ol>
+<p class="sub"><strong>The order:</strong></p>
+<div class="tablewrap"><table><thead><tr><th>No.</th><th>Module</th><th>Lecture it comes from</th></tr></thead><tbody><tr><td>1</td><td>The transistor switch</td><td>Physical realization of logic gates</td></tr><tr><td>2</td><td>Logic gates and Boolean algebra</td><td>Recap of combinational circuits</td></tr><tr><td>3</td><td>Designing circuits with Karnaugh maps</td><td>Canonical forms and Karnaugh maps</td></tr><tr><td>4</td><td>Feedback and latches</td><td>Time-dependent behaviour and feedback</td></tr><tr><td>5</td><td>Flip-flops</td><td>Time-dependent behaviour and feedback</td></tr><tr><td>6</td><td>Counters and state machines (traffic lights)</td><td>Sequential circuits and the case study</td></tr><tr><td>7</td><td>The adder (half, full, subtract, multiply)</td><td>Arithmetic for the ALU</td></tr><tr><td>8</td><td>The 4-bit adder and subtractor</td><td>Arithmetic for the ALU</td></tr><tr><td>9</td><td>Registers and shift registers</td><td>Registers</td></tr><tr><td>10</td><td>Multiplexers, decoders, comparators, register transfer</td><td>Registers</td></tr><tr><td>11</td><td>The ALU</td><td>8-bit manual processor</td></tr><tr><td>12</td><td>The shifter</td><td>8-bit manual processor</td></tr><tr><td>13</td><td>The 8-bit manual processor</td><td>8-bit manual processor</td></tr><tr><td>14</td><td>Memory and the fetch cycle</td><td>8-bit manual processor with RAM</td></tr><tr><td>15</td><td>The 32-bit processor</td><td>32-bit manual processor with RAM</td></tr></tbody></table></div>
+<p><strong>Rules for every chip in this guide</strong> (the same as Step 34): connect VCC (pin 14 on 14-pin chips, pin 16 on 16-pin chips) to +5 V and GND (pin 7 or 8) to 0 V, put a 0.1 µF capacitor across VCC and GND next to the chip, tie every unused input to 0 V or +5 V, and leave unused outputs unconnected. Check every output with an LED and a 220 Ω resistor.</p>
+<p><strong>Transistor gate costs used below</strong> (resistor-transistor logic, as in Steps 15–19, BC547 with 10 kΩ base resistors and 1 kΩ pull-ups):</p>
+<div class="tablewrap"><table><thead><tr><th>Gate</th><th>Transistors</th><th>How</th></tr></thead><tbody><tr><td>NOT</td><td>1</td><td>one transistor to GND</td></tr><tr><td>NAND</td><td>2</td><td>two transistors in series</td></tr><tr><td>NOR</td><td>2</td><td>two transistors in parallel</td></tr><tr><td>AND</td><td>3</td><td>NAND + NOT</td></tr><tr><td>OR</td><td>3</td><td>NOR + NOT</td></tr><tr><td>XOR</td><td>8</td><td>four NANDs</td></tr></tbody></table></div></div></article>
+<article class="step" id="b-switch"><h3><a href="#b-switch">1. The transistor switch: where logic begins</a></h3><div class="prose"><p><span class="bstage th">Theory</span></p>
+<p>Boolean algebra describes logic circuits very well, but it is only a model. Real circuits use real voltages, and signals take time to travel. Its biggest gap is that it cannot describe events that happen at different moments, and badly timed events are one of the most common causes of hardware faults. A model can be approximate and still be enormously useful, like Newton's mechanics for designing a car. To understand real gates we need three parts: the <strong>resistor</strong>, the <strong>capacitor</strong> and the <strong>transistor</strong>.</p>
+<ul>
+<li><strong>Resistor:</strong> Ohm's law, V = I R.</li>
+<li><strong>Semiconductors:</strong> pure silicon hardly conducts. Adding atoms with spare electrons (such as phosphorus) makes <strong>n-type</strong> silicon; adding atoms that leave "holes" (such as boron) makes <strong>p-type</strong>. A transistor is three layers, n-p-n or p-n-p.</li>
+<li><strong>The MOSFET:</strong> source and drain are n-type, the body is p-type, and the gate sits on a thin glass (SiO₂) insulator. A positive gate voltage pulls electrons into the channel between source and drain, so it conducts.</li>
+<li><strong>The switch model:</strong> instead of equations, treat the transistor as a switch with three rules:
+        - the gate is never connected to the source or the drain;
+        - gate-to-source voltage of 0.5 V or less: the switch is open;
+        - gate-to-source voltage above 1.7 V: the switch is closed.</li>
+</ul>
+<div class="tablewrap"><table><thead><tr><th>Truth value</th><th>Boolean algebra</th><th>Transistor circuits</th></tr></thead><tbody><tr><td>True</td><td>1</td><td>more than 1.7 V</td></tr><tr><td>False</td><td>0</td><td>less than 0.5 V</td></tr></tbody></table></div>
+<figure class="fig"><button type="button" class="zoom" aria-label="Enlarge: Inverter, NOR and NAND from transistor switches and one resistor"><img src="images/diagrams/theory/th-02-transistor-switch-gates.svg" alt="Inverter, NOR and NAND from transistor switches and one resistor" loading="lazy"></button><figcaption>Inverter, NOR and NAND from transistor switches and one resistor</figcaption></figure>
+<p class="sub"><strong>Gates from switches:</strong></p>
+<ul>
+<li><strong>Inverter:</strong> a resistor R from +5 V to the output, and the switch from the output to 0 V. Input 0.2 V (logic 0): the switch is open, no current flows, so there is no voltage across R and the output is 5 V (logic 1). Input 2 V (logic 1): the switch closes, the output is 0 V, the whole 5 V is across R and the current is 5/R.</li>
+<li><strong>NOR:</strong> two switches <strong>in parallel</strong> below the resistor. If either input is 1, the output is pulled to 0.</li>
+<li><strong>NAND:</strong> two switches <strong>in series</strong>. Only when both inputs are 1 is the output pulled to 0.</li>
+<li><strong>AND</strong> = NAND + inverter, <strong>OR</strong> = NOR + inverter. These simple models are close to how real chips work.</li>
+</ul>
+<p><strong>Time matters.</strong> Electrons take time to move, so the output changes a delay <strong>td</strong> after the input. Boolean algebra has no idea of time, and the more gates there are on one path compared with another, the harder it is to reason about. In the example below, A has to pass through two extra gates and B through one, so when A falls at the same moment B rises, the last gate briefly sees two 1s and gives a false pulse (a <strong>spike</strong>) td wide. The lecture leaves a second timing question for you; try it in the "Gates take time" simulator in the Step by step section.</p>
+<figure class="fig"><button type="button" class="zoom" aria-label="Enlarge: A delay of td per gate can cause a spike; the gate&#x27;s capacitance causes the delay"><img src="images/diagrams/theory/th-03-timing-and-rc.svg" alt="A delay of td per gate can cause a spike; the gate&#x27;s capacitance causes the delay" loading="lazy"></button><figcaption>A delay of td per gate can cause a spike; the gate&#x27;s capacitance causes the delay</figcaption></figure>
+<p><strong>Where the delay comes from.</strong> A real transistor is not a perfect switch: as the gate voltage rises its drain-to-source resistance falls smoothly from very high (open) to low (closed), with a changing region around the middle, so it acts like a variable resistor. There is also a small <strong>capacitor between the gate and the source</strong>, and that capacitor alone causes td. With a capacitor C charged through a resistor R from 5 V (input A at 0 V):</p>
+<ul>
+<li>Ohm's law: 5 − V = I R, so V = 5 − I R.</li>
+<li>Capacitor: I = C dV/dt, so V = 5 − RC dV/dt.</li>
+<li>Rearranging and integrating: ∫ dV/(5 − V) = ∫ dt/RC, so −log(5 − V) = t/RC + K.</li>
+<li>V = 0 at t = 0 gives K = −log 5, so 5 − V = 5 e^(−t/RC).</li>
+</ul>
+<div class="formula">V = 5 (1 − e^(−t/RC))</div>
+<p>The voltage never actually reaches 0 V or 5 V, and in the middle it is in the <strong>non-deterministic</strong> zone, neither logic 0 nor logic 1. So real waveforms are not square: switched as fast as possible, the edges are curves that never reach full level. The capacitor sets how fast we can compute.</p>
+<p><strong>PMOS and CMOS.</strong> The transistor above is NMOS. Its partner, <strong>PMOS</strong>, works the other way round: a gate-to-drain voltage of 0.5 V or less gives a low resistance, above 2 V a high resistance. Most chips are <strong>CMOS</strong>: they use a PMOS transistor instead of the resistor (PMOS from 5 V to the output, NMOS from the output to 0 V, both gates on the input). That uses less power and switches faster.</p>
+<p><span class="bstage ic">Build with ICs</span></p>
+<p>There is no chip for "one switch": every 74LS chip is built from transistor switches like these. Go to Step 33 to read a part number and Step 34 to see the TTL and CMOS voltage levels, which are the real-chip version of the 0.5 V / 1.7 V rule above.</p>
+<p><span class="bstage tr">Build with transistors</span></p>
+<p>Build the transistor switch exactly as in Step 13 (BC547, 1 kΩ base resistor, 220 Ω and an LED on the collector) and the NPN/PNP comparison in Step 14. Measure the base and collector voltages with the button pressed and released: you will see the "switch open" and "switch closed" states of the model above. A BC547 is a bipolar transistor, not a MOSFET, but it behaves the same way as a switch: about 0.7 V on the base turns it on.</p></div></article>
+<article class="step" id="b-gates"><h3><a href="#b-gates">2. Logic gates and Boolean algebra</a></h3><div class="prose"><p><span class="bstage th">Theory</span></p>
+<p><strong>From sentences to algebra.</strong> A <strong>proposition</strong> is a statement that is either true or false, such as "it is raining". Propositions can be combined: "I will take an umbrella if it is raining or the forecast is bad".</p>
+<div class="tablewrap"><table><thead><tr><th>Raining</th><th>Bad forecast</th><th>Umbrella</th></tr></thead><tbody><tr><td>FALSE</td><td>FALSE</td><td>FALSE</td></tr><tr><td>FALSE</td><td>TRUE</td><td>TRUE</td></tr><tr><td>TRUE</td><td>FALSE</td><td>TRUE</td></tr><tr><td>TRUE</td><td>TRUE</td><td>TRUE</td></tr></tbody></table></div>
+<p>A more complex one: take the umbrella = (NOT take the car) AND (bad forecast OR raining). George Boole (1850) gave this a short algebra: 1 = true, 0 = false, letters for propositions (R = raining, W = bad forecast, C = going by car), and three operators: <strong>′ = NOT, · = AND, + = OR</strong>. The umbrella rule becomes <strong>U = C′·(W + R)</strong>.</p>
+<div class="tablewrap"><table><thead><tr><th>Operator</th><th>Symbol</th><th>Precedence</th></tr></thead><tbody><tr><td>NOT</td><td>′</td><td>highest</td></tr><tr><td>AND</td><td>·</td><td>middle</td></tr><tr><td>OR</td><td>+</td><td>lowest</td></tr></tbody></table></div>
+<p>So C′·(W + R) is <strong>not</strong> the same as C′·W + R: the brackets matter.</p>
+<div class="tablewrap"><table><thead><tr><th>A</th><th>B</th><th>A·B (AND)</th><th>A+B (OR)</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table></div>
+<p>NOT: A = 0 gives 1, A = 1 gives 0.</p>
+<p><strong>Truth table of U = C′·(W + R)</strong>, working out the partial results first:</p>
+<div class="tablewrap"><table><thead><tr><th>R</th><th>W</th><th>C</th><th>X1 = R+W</th><th>X2 = C′</th><th>U = X1·X2</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr></tbody></table></div>
+<p><strong>Exercise from the lecture:</strong> make the truth table of R = A·B + C′. The answer (worked here):</p>
+<div class="tablewrap"><table><thead><tr><th>A</th><th>B</th><th>C</th><th>A·B</th><th>C′</th><th>R</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr></tbody></table></div>
+<p><strong>The rules of Boolean algebra</strong> (each one can be checked with a truth table):</p>
+<ul>
+<li>Negation: (A′)′ = A, A·A′ = 0, A + A′ = 1</li>
+<li>Associative: (A·B)·C = A·(B·C), (A + B) + C = A + (B + C)</li>
+<li>Commutative: A·B = B·A, A + B = B + A</li>
+<li>Distributive: A·(B + C) = A·B + A·C, and also A + (B·C) = (A + B)·(A + C)</li>
+<li>One variable: A·A = A, A + A = A</li>
+<li>With 0 and 1: A·0 = 0, A·1 = A, A + 0 = A, A + 1 = 1 (A can be any expression, so (P·(Q + R′) + S)·0 = 0)</li>
+<li>Absorption: A + A·B = A, because A + A·B = A·(1 + B) = A·1 = A</li>
+<li><strong>De Morgan:</strong> (A + B)′ = A′·B′ and (A·B)′ = A′ + B′. For more inputs: (A + B + C)′ = A′·B′·C′, and (A·B·C … X)′ = A′ + B′ + C′ + … + X′</li>
+<li><strong>Duality:</strong> swap AND and OR to get another true rule. The dual of A + A·B = A is A·(A + B) = A (A·(A + B) = A·A + A·B = A + A·B = A).</li>
+<li><strong>Complement of an equation:</strong> negate both sides. For the umbrella, U′ = (C′·(W + R))′ = C + W′·R′: "I won't take the umbrella if I go by car, or if the forecast is good and it is not raining".</li>
+</ul>
+<p><strong>Gates.</strong> Each operator in a circuit is a <strong>gate</strong>. A small circle means NOT: on the output of an AND it makes <strong>NAND = (A·B)′</strong>, on an OR it makes <strong>NOR = (A + B)′</strong>. Circles on the inputs alone do not make a new named function. NAND and NOR are the gates engineers build with, because they are the easiest to make from transistors (see module 1).</p>
+<p><strong>NAND is complete:</strong> a set of functions is complete if any Boolean function can be built from it, and NAND alone is enough. Logicians call NAND the Sheffer stroke.</p>
+<figure class="fig"><button type="button" class="zoom" aria-label="Enlarge: NOT, AND, OR and XOR from NAND gates, and the 2-to-1 multiplexer"><img src="images/diagrams/theory/th-01-nand-everything.svg" alt="NOT, AND, OR and XOR from NAND gates, and the 2-to-1 multiplexer" loading="lazy"></button><figcaption>NOT, AND, OR and XOR from NAND gates, and the 2-to-1 multiplexer</figcaption></figure>
+<ul>
+<li><strong>NOT:</strong> tie both inputs together: (A·A)′ = A′.</li>
+<li><strong>AND:</strong> NAND followed by a NAND used as NOT: ((A·B)′)′ = A·B.</li>
+<li><strong>OR:</strong> invert both inputs with NANDs, then NAND them: (A′·B′)′ = A + B. Invert the output again for NOR.</li>
+<li><strong>Two NANDs in a chain</strong> (B, C into the first, its output I and A into the second): X = (A·(B·C)′)′ = A′ + B·C.</li>
+</ul>
+<div class="tablewrap"><table><thead><tr><th>A</th><th>B</th><th>C</th><th>I = (B·C)′</th><th>X = (A·I)′</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr></tbody></table></div>
+<ul>
+<li><strong>A 3-input NAND</strong> cannot be made by chaining two 2-input NANDs, but (A·B·C)′ = (A·(B·C))′: AND B with C, then NAND the result with A.</li>
+</ul>
+<p><strong>XOR.</strong> A ⊕ B = A′·B + A·B′. Writing it with De Morgan needs five gates, but four NANDs are enough: C = (A·B)′, D = (A·C)′, E = (B·C)′, R = (D·E)′.</p>
+<ul>
+<li>Algebra: R = ((A·(A·B)′)′·(B·(A·B)′)′)′ = A·(A·B)′ + B·(A·B)′ = A·(A′ + B′) + B·(A′ + B′) = A·A′ + A·B′ + B·A′ + B·B′ = A·B′ + A′·B.</li>
+<li>Engineer's check: feed all four input pairs at once as columns. A = 0011, B = 0101 gives C = 1110, D = 1101, E = 1011, R = 0110, which is XOR.</li>
+</ul>
+<p><strong>Every gate there is.</strong> With one input there are only four possible gates: always 0, A, A′ and always 1. With two inputs there are sixteen (G0–G15). The useful ones:</p>
+<div class="tablewrap"><table><thead><tr><th>A B</th><th>G0</th><th>G1</th><th>G6</th><th>G7</th><th>G8</th><th>G9</th><th>G14</th><th>G15</th></tr></thead><tbody><tr><td>0 0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>0 1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1 0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1 1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>name</td><td>0</td><td>AND</td><td>XOR</td><td>OR</td><td>NOR</td><td>XNOR</td><td>NAND</td><td>1</td></tr></tbody></table></div>
+<p>(G3 is A, G5 is B, G10 is B′ and G12 is A′; the rest have no common name.)</p>
+<p><strong>Moving circles around.</strong> Using De Morgan on a diagram: an OR is the same as a NAND with circles on both inputs, and an AND is the same as a NOR with circles on both inputs. Two circles on the same wire cancel. This is how a circuit of ANDs and ORs is redrawn with only NANDs and NORs, which are smaller and faster.</p>
+<p><strong>Control and data.</strong> A gate can also be read as a <strong>controlled function</strong>: with control C = 0 the output is 0, with C = 1 the output is A. That is just an AND gate. The <strong>multiplexer</strong> goes further: if C = 0, R = A; if C = 1, R = B. It is a digital switch, built from an inverter, two ANDs and an OR: <strong>R = C′·A + C·B</strong>.</p>
+<p><span class="bstage ic">Build with ICs</span></p>
+<p>All of these 14-pin chips have the same layout: gate 1 = pins 1, 2 → 3; gate 2 = pins 4, 5 → 6; GND = pin 7; gate 3 = pins 9, 10 → 8; gate 4 = pins 12, 13 → 11; VCC = pin 14.</p>
+<div class="tablewrap"><table><thead><tr><th>Chip</th><th>Gates inside</th><th>Use it for</th></tr></thead><tbody><tr><td>74LS00</td><td>4 × NAND</td><td>everything (the complete gate)</td></tr><tr><td>74LS08</td><td>4 × AND</td><td>AND</td></tr><tr><td>74LS32</td><td>4 × OR</td><td>OR</td></tr><tr><td>74LS86</td><td>4 × XOR</td><td>XOR, subtraction</td></tr><tr><td>74LS02</td><td>4 × NOR</td><td>NOR (different pins: outputs on 1, 4, 10, 13)</td></tr><tr><td>74LS04</td><td>6 × NOT</td><td>inverters (in 1 → out 2, 3 → 4, 5 → 6, 9 → 8, 11 → 10, 13 → 12)</td></tr></tbody></table></div>
+<ol>
+<li>Put a 74LS00 on the board, power it, add the 0.1 µF capacitor.</li>
+<li><strong>NOT:</strong> join pins 1 and 2 to switch A; LED on pin 3.</li>
+<li><strong>AND:</strong> pin 3 into pins 4 and 5; switch B on pin 2; LED on pin 6 = A·B.</li>
+<li><strong>OR:</strong> switch A into pins 1 and 2, switch B into pins 4 and 5, then pins 3 and 6 into pins 9 and 10; LED on pin 8 = A + B.</li>
+<li><strong>XOR from one 74LS00:</strong> A on pins 1 and 4, B on pins 2 and 10; pin 3 (C) to pins 5 and 9; pins 6 (D) and 8 (E) into pins 12 and 13; LED on pin 11 = A ⊕ B. Check it against the 0110 column above.</li>
+<li><strong>2-to-1 multiplexer:</strong> use a 74LS157 (pin 1 = select C, pin 2 = A, pin 3 = B, pin 4 = R, pin 15 to 0 V, VCC 16, GND 8), or build R = C′·A + C·B from a 74LS04, 74LS08 and 74LS32.</li>
+</ol>
+<p><span class="bstage tr">Build with transistors</span></p>
+<ol>
+<li>Build NOT, AND and OR exactly as in Steps 15–19.</li>
+<li><strong>NAND (2 transistors):</strong> two BC547 in series (collector of the bottom one to the emitter of the top one), bottom emitter to GND, 1 kΩ from +5 V to the top collector (that node is the output), 10 kΩ base resistor on each input.</li>
+<li><strong>NOR (2 transistors):</strong> two BC547 in parallel (collectors joined as the output, emitters to GND), one 1 kΩ pull-up, 10 kΩ on each base.</li>
+<li><strong>XOR (8 transistors):</strong> four NAND blocks wired as in the figure, C, D and E being the three middle outputs.</li>
+<li><strong>Multiplexer:</strong> one NOT, two ANDs and one OR = 10 transistors, or three NANDs plus one NOT = 7 transistors (R = ((C′·A)′·(C·B)′)′).</li>
+</ol></div></article>
+<article class="step" id="b-kmap"><h3><a href="#b-kmap">3. Designing circuits with Karnaugh maps</a></h3><div class="prose"><p><span class="bstage th">Theory</span></p>
+<p><strong>The opening problem of this lecture:</strong> four inputs A, B, C, D and some select bits; build a circuit that outputs whichever one is selected. That is a 4-to-1 multiplexer, solved in module 10. The tool to design it, and every other circuit, is this lecture.</p>
+<p><strong>Combinational circuit:</strong> the variables on the right of the equations never appear on the left. R = (A + B)·C and P = (Q·S) + (T + C)′ are combinational; R = (A + R)·(T + C)′ is not (R depends on itself: that is feedback, module 4).</p>
+<p><strong>Canonical forms</strong> are standard shapes for an equation. They show whether two expressions are equal and are the starting point for the smallest circuit.</p>
+<ul>
+<li><strong>Minterm:</strong> an AND term containing <strong>every</strong> input, plain or inverted. For A, B, C: A·B·C, A·B′·C′, A′·B·C are minterms; B′·C′ is not.</li>
+<li><strong>Canonical minterm form (sum of products):</strong> an OR of minterms, e.g. R = A·B·C + A·B′·C′ + A′·B·C. (R = B·C + B′ + A′·B·C is a valid equation, but not canonical.)</li>
+<li><strong>Canonical maxterm form (product of sums):</strong> the dual: an AND of OR terms, each with every variable, e.g. R = (A′ + B + C)·(A′ + B′ + C′)·(A′ + B + C).</li>
+<li>A minterm is 1 for exactly one input row: A′·B·C = 1 only when A = 0, B = 1, C = 1.</li>
+</ul>
+<p><strong>The majority vote</strong> (output 1 when two or more inputs are 1):</p>
+<div class="tablewrap"><table><thead><tr><th>A</th><th>B</th><th>C</th><th>R</th><th>minterm (rows with 1)</th><th>maxterm (rows with 0)</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td></td><td>A+B+C</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td><td></td><td>A+B+C′</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td><td></td><td>A+B′+C</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>A′·B·C</td><td></td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td><td></td><td>A′+B+C</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td><td>A·B′·C</td><td></td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td><td>A·B·C′</td><td></td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>A·B·C</td><td></td></tr></tbody></table></div>
+<ul>
+<li>Minterm form: OR the minterms of the 1 rows: <strong>X = A′·B·C + A·B′·C + A·B·C′ + A·B·C</strong>.</li>
+<li>Maxterm form: AND the maxterms of the 0 rows (use the plain variable where the input is 0 and the inverted one where it is 1): <strong>X = (A + B + C)·(A + B + C′)·(A + B′ + C)·(A′ + B + C)</strong>.</li>
+</ul>
+<p><strong>Getting a canonical form from an equation (augmentation):</strong> multiply in a missing variable using (A + A′) = 1. For X = B·C + A′·B·C: X = (A + A′)·B·C + A′·B·C = A·B·C + A′·B·C + A′·B·C.</p>
+<p><strong>From a circuit:</strong> for a circuit whose output is R = A′·(B′ + C·(A + B)): R = A′·B′ + A′·C·A + A′·C·B = A′·B′ + A′·C·B = A′·B′·(C + C′) + A′·C·B = <strong>A′·B′·C + A′·B′·C′ + A′·C·B</strong>. Canonical forms are not the smallest circuits, but a computer can make them automatically.</p>
+<p><strong>Minimising by algebra.</strong> The majority vote factorises to A′·B·C + A·B′·C + A·B and seems stuck. The trick is to repeat a term (X + X = X): add A·B·C twice more, then X = (A′ + A)·B·C + (B′ + B)·A·C + (C′ + C)·A·B = <strong>B·C + A·C + A·B</strong>. Spotting tricks like this is hard, so we use a picture instead.</p>
+<figure class="fig"><button type="button" class="zoom" aria-label="Enlarge: Karnaugh maps: circling 1s gives the shortest terms"><img src="images/diagrams/theory/th-04-karnaugh-maps.svg" alt="Karnaugh maps: circling 1s gives the shortest terms" loading="lazy"></button><figcaption>Karnaugh maps: circling 1s gives the shortest terms</figcaption></figure>
+<p><strong>Karnaugh maps.</strong> A Karnaugh map is a truth table drawn so that neighbouring cells differ in only one variable (columns in the order 00, 01, 11, 10). A group of neighbouring 1s is one short term, because the variable that changes inside the group drops out.</p>
+<ul>
+<li>Majority vote (rows A, columns BC): A = 0 row: 0 0 1 0; A = 1 row: 0 1 1 1. The column BC = 11 gives <strong>B·C</strong>, and the two pairs in the A = 1 row give <strong>A·C</strong> and <strong>A·B</strong>.</li>
+<li>Another map, A = 0 row 0 0 1 1 and A = 1 row 0 1 1 0: the top pair gives <strong>A′·B</strong> and the bottom pair <strong>A·C</strong>.</li>
+<li>Two-input OR (A = 0 row: 0 1; A = 1 row: 1 1): the bottom row is the term <strong>A</strong>, the right column is the term <strong>B</strong>: R = A + B.</li>
+<li>The bigger the group, the smaller the term. In this 4-input map the circles are <strong>A</strong> (bottom two rows), <strong>C′·D</strong> (column 01), <strong>A′·B′·C</strong> and the single cell <strong>A′·B·C·D′</strong>:</li>
+</ul>
+<div class="tablewrap"><table><thead><tr><th>AB / CD</th><th>00</th><th>01</th><th>11</th><th>10</th></tr></thead><tbody><tr><td>00</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>01</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>11</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>10</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table></div>
+<p><strong>Rules for circles:</strong> only 1s inside; each side 1, 2 or 4 cells (never 3); as big as possible; opposite edges of the map are neighbours (it wraps round), and other cycle orders such as 01 11 10 00 also keep the neighbour rule.</p>
+<p><strong>Exercise from the lecture, the 4-input majority circuit</strong> (1 when at least two of A, B, C, D are 1; this is the map given):</p>
+<div class="tablewrap"><table><thead><tr><th>AB / CD</th><th>00</th><th>01</th><th>11</th><th>10</th></tr></thead><tbody><tr><td>00</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>01</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>11</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>10</td><td>0</td><td>1</td><td>1</td><td>1</td></tr></tbody></table></div>
+<p>Answer: <strong>X = A·B + A·C + A·D + B·C + B·D + C·D</strong>.</p>
+<p><strong>Don't cares.</strong> If some inputs can never happen, mark them X and use them as 1 or 0, whichever makes bigger circles. With inputs 0000 and 0100 impossible in the map above, the X at AB = 01, CD = 00 joins the whole row 01 with row 11 into one group, <strong>B</strong>: <strong>X = A·D + A·C + B + C·D</strong>.</p>
+<p><strong>Designing a circuit — the full method.</strong> Write the description as a truth table, then either OR the minterms of the 1s or AND the maxterms of the 0s; both always work and the answer is not unique.</p>
+<p>Example: R = ((A·B)′)′ + (A·B)′·C (a NAND, an inverter, an AND and an OR):</p>
+<div class="tablewrap"><table><thead><tr><th>A</th><th>B</th><th>C</th><th>R</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table></div>
+<ul>
+<li>By minterms: R = A′·B′·C + A′·B·C + A·B′·C + A·B·C′ + A·B·C.</li>
+<li>By maxterms: R = (A + B + C)·(A + B′ + C)·(A′ + B + C).</li>
+<li>A <strong>programmable gate array</strong> builds the canonical form directly (one AND per minterm, programmable links into one OR). Quick for prototypes, but not small or fast.</li>
+<li><strong>Karnaugh map</strong> (rows A, columns BC: A = 0: 0 1 1 0; A = 1: 0 1 1 1): the 2×2 block gives <strong>C</strong> and the pair in the bottom row gives <strong>A·B</strong>, so <strong>R = C + A·B</strong>: one AND and one OR. Circling the zeros instead gives R = (B + C)·(A + C), which is not as small here.</li>
+</ul>
+<p><strong>Design example: a controlled AND/OR.</strong> A and B are data, C is control: C = 0 gives R = A·B, C = 1 gives R = A + B.</p>
+<div class="tablewrap"><table><thead><tr><th>C</th><th>A</th><th>B</th><th>R</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table></div>
+<p>The map (rows C: C = 0: 0 0 1 0; C = 1: 0 1 1 1) gives <strong>R = B·C + A·B + A·C</strong>, which factorises to <strong>R = B·C + A·(B + C)</strong>. With maxterms the answer is R = (A + B)·(A + C)·(B + C) (worked here; the lecture leaves it as a problem).</p>
+<p><strong>Making it smaller with NAND.</strong> Nominal gate sizes:</p>
+<div class="tablewrap"><table><thead><tr><th>Gate</th><th>Size</th></tr></thead><tbody><tr><td>inverter</td><td>3</td></tr><tr><td>NAND, NOR</td><td>4</td></tr><tr><td>AND, OR</td><td>6</td></tr><tr><td>XOR, XNOR</td><td>8</td></tr></tbody></table></div>
+<p>Apply De Morgan to the last OR (it becomes a NAND with circles on its inputs), then move those circles back onto the two ANDs, which become NANDs. The circuit B, C → OR; A and that → NAND; B, C → NAND; both → NAND shrinks from <strong>24 to 18</strong>.</p>
+<p><strong>Testing.</strong> A circuit can be wrong for only a few inputs. Intel's 1993 Pentium gave 4195835 × 3145727 ÷ 3145727 = <strong>4195579</strong> instead of 4195835, and the chip had to be withdrawn. Large circuits cannot be tested with every input, so designers simulate before building, test afterwards, and use formal methods (abstraction, simulation equivalence, bounded model checking); Intel's Core i7 execution unit was checked that way.</p>
+<p><span class="bstage ic">Build with ICs</span></p>
+<p class="sub"><strong>The majority voter, X = A·B + A·C + B·C, with NANDs only:</strong></p>
+<ol>
+<li>74LS00: gate 1 = A, B (pins 1, 2 → 3); gate 2 = A, C (pins 4, 5 → 6); gate 3 = B, C (pins 9, 10 → 8).</li>
+<li>74LS10 (three 3-input NANDs): pins 3, 4, 5 take pins 3, 6, 8 of the 74LS00; output on pin 6. (74LS10 gate 1 is pins 1, 2, 13 → 12, gate 2 is pins 3, 4, 5 → 6.)</li>
+<li>LED on pin 6. Try all 8 rows of the table.</li>
+</ol>
+<p><strong>The controlled AND/OR, R = B·C + A·(B + C):</strong> a 74LS32 for B + C, then a 74LS00 for the three NANDs of the 18-size circuit.</p>
+<p><span class="bstage tr">Build with transistors</span></p>
+<ul>
+<li>Majority voter: three 2-input NANDs (6 transistors) and one 3-input NAND (3 transistors in series) = <strong>9 transistors</strong>.</li>
+<li>Controlled AND/OR: one OR (3 transistors) and three NANDs (6) = <strong>9 transistors</strong>.</li>
+</ul></div></article>
+<article class="step" id="b-latch"><h3><a href="#b-latch">4. Feedback and latches: the first memory</a></h3><div class="prose"><p><span class="bstage th">Theory</span></p>
+<p><strong>Feeding an output back.</strong> Take a NAND with inputs A and R and connect its output R back to its own input. Logically R = (R·A)′, and with A = 1 that is R = R′: impossible in Boolean algebra. The <strong>switch-and-delay model</strong> explains it: the gate is Boolean algebra plus a delay. With A = 1 and R = 1 the gate sees 11, waits, outputs 0; then it sees 10, waits, outputs 1… it <strong>oscillates</strong>. With A = 1 it is just an inverter feeding itself.</p>
+<p><strong>Analysing feedback.</strong> Name every input and gate output, then make a table: all combinations NOW, and the gate outputs NEXT (one delay later).</p>
+<div class="tablewrap"><table><thead><tr><th>NOW A R</th><th>NEXT A R</th></tr></thead><tbody><tr><td>0 0</td><td>0 1</td></tr><tr><td>0 1</td><td>0 1</td></tr><tr><td>1 0</td><td>1 1</td></tr><tr><td>1 1</td><td>1 0</td></tr></tbody></table></div>
+<p>00 goes to 01 and stays (stable); 10 and 11 swap back and forth for ever.</p>
+<p><strong>Two cross-coupled NANDs</strong>, S = (A·R)′ and R = (S·B)′, have four variables and sixteen states:</p>
+<div class="tablewrap"><table><thead><tr><th>NOW A B S R</th><th>NEXT A B S R</th><th></th></tr></thead><tbody><tr><td>0 0 0 0</td><td>0 0 1 1</td><td></td></tr><tr><td>0 0 0 1</td><td>0 0 1 1</td><td></td></tr><tr><td>0 0 1 0</td><td>0 0 1 1</td><td></td></tr><tr><td>0 0 1 1</td><td>0 0 1 1</td><td>stable</td></tr><tr><td>0 1 0 0</td><td>0 1 1 1</td><td></td></tr><tr><td>0 1 0 1</td><td>0 1 1 1</td><td></td></tr><tr><td>0 1 1 0</td><td>0 1 1 0</td><td>stable</td></tr><tr><td>0 1 1 1</td><td>0 1 1 0</td><td></td></tr><tr><td>1 0 0 0</td><td>1 0 1 1</td><td></td></tr><tr><td>1 0 0 1</td><td>1 0 0 1</td><td>stable</td></tr><tr><td>1 0 1 0</td><td>1 0 1 1</td><td></td></tr><tr><td>1 0 1 1</td><td>1 0 0 1</td><td></td></tr><tr><td>1 1 0 0</td><td>1 1 1 1</td><td></td></tr><tr><td>1 1 0 1</td><td>1 1 0 1</td><td>stable</td></tr><tr><td>1 1 1 0</td><td>1 1 1 0</td><td>stable</td></tr><tr><td>1 1 1 1</td><td>1 1 0 0</td><td></td></tr></tbody></table></div>
+<p>So input 00 gives output 11, 01 gives 10, 10 gives 01, and 11 either <strong>holds</strong> the last value or oscillates.</p>
+<figure class="fig"><button type="button" class="zoom" aria-label="Enlarge: SR latch, D latch and master–slave D flip-flop"><img src="images/diagrams/theory/th-06-latches.svg" alt="SR latch, D latch and master–slave D flip-flop" loading="lazy"></button><figcaption>SR latch, D latch and master–slave D flip-flop</figcaption></figure>
+<p><strong>The SR flip-flop (latch).</strong> Two NANDs: S and Q go into one (output P), R and P into the other (output Q).</p>
+<div class="tablewrap"><table><thead><tr><th>S</th><th>R</th><th>P</th><th>Q</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>?</td><td>?</td></tr></tbody></table></div>
+<p>For S = R = 1 the output depends on what it was just before:</p>
+<div class="tablewrap"><table><thead><tr><th>S</th><th>R</th><th>P now</th><th>Q now</th><th>P next</th><th>Q next</th><th></th></tr></thead><tbody><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>unstable</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>stable</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>stable</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>unstable</td></tr></tbody></table></div>
+<ul>
+<li>In theory the two unstable states could swap for ever; in practice the two gates have slightly different delays, so it falls into a stable state, but <strong>we don't know which</strong>.</li>
+<li>At switch-on with S = R = 1, Q is unknown until a pulse on R (or S) sets it.</li>
+<li><strong>As memory:</strong> two stable states = one bit. S = 1, R = 0 sets <strong>Q = 1</strong>; S = 0, R = 1 sets <strong>Q = 0</strong>; S = R = 1 holds. Avoid S = R = 0 (then P and Q are both 1). The output depends on the <strong>order</strong> of the inputs in time: this is a <strong>sequential</strong> circuit.</li>
+</ul>
+<p><strong>The D latch.</strong> Setting and resetting is awkward; it is easier to store <strong>the value of an input D</strong>. Add an inverter and two NANDs in front of the SR latch: S = (D′·Latch)′ and R = (D·Latch)′.</p>
+<ul>
+<li>Latch = 1: S = D, R = D′, so <strong>Q = D</strong> (Q follows D).</li>
+<li>Latch = 0: S = R = 1, so Q <strong>holds</strong>.</li>
+</ul>
+<p><strong>Worked exercise from the lecture:</strong> D = 101010100, Latch = 111000111. Answer: <strong>Q = 101111100</strong>, <strong>Q′ = 010000011</strong>. While the latch is 0 (positions 4–6) Q keeps the value D had when the latch fell, which was 1. The stored value is the value of D <strong>at the moment the latch goes from 1 to 0</strong>; while the latch is 1, every change of D gets through, which is a problem for a computer.</p>
+<div class="widget" data-w="anim-dff"></div>
+<p><span class="bstage ic">Build with ICs</span></p>
+<ol>
+<li><strong>SR latch from one 74LS00:</strong> gate 1 inputs pins 1 (S) and 2; gate 2 inputs pins 4 and 5 (R). Join pin 3 (P) to pin 5, and pin 6 (Q) to pin 2. Switches with 10 kΩ pull-ups on pins 1 and 4 (so released = 1), LEDs on pins 3 and 6. Press S (make it 0): Q goes 1. Press R: Q goes 0. Release both: it remembers.</li>
+<li><strong>The same with NOR (74LS02),</strong> as in the Step by step section: active-high S and R instead.</li>
+<li><strong>D latch:</strong> add a 74LS04 for D′ and use the other two NANDs of the 74LS00 for the input gates (pins 9, 10 → 8 and 12, 13 → 11). Or use a <strong>74LS75</strong> (four D latches: data 1D pin 2, 2D pin 3, 3D pin 6, 4D pin 7; latch enables C1-2 pin 13 and C3-4 pin 4; outputs 1Q pin 16, 2Q pin 15, 3Q pin 11, 4Q pin 9; <strong>VCC pin 5, GND pin 12</strong>).</li>
+<li>Repeat the lecture exercise: set D and Latch to each column of 101010100 / 111000111 and write down Q.</li>
+</ol>
+<p><span class="bstage tr">Build with transistors</span></p>
+<ul>
+<li>SR latch: two NAND blocks (2 transistors each) cross-coupled = <strong>4 transistors</strong>.</li>
+<li>D latch: one NOT + four NANDs = <strong>9 transistors</strong>.</li>
+<li>Watch out for start-up: your LEDs may come up in either state, exactly as the lecture says.</li>
+</ul></div></article>
+<article class="step" id="b-flipflop"><h3><a href="#b-flipflop">5. Flip-flops: change only on the clock edge</a></h3><div class="prose"><p><span class="bstage th">Theory</span></p>
+<p><strong>Edge triggering.</strong> An edge-triggered circuit copies D to Q only when the control input changes (0→1 or 1→0, chosen by design). The control input is then called the <strong>clock</strong>. Two D latches make one: the clock drives the first (the <strong>master</strong>) and the inverted clock drives the second (the <strong>slave</strong>). The master's Q is the slave's D.</p>
+<p><strong>Worked example from the lecture:</strong> Clock = 00011100 (inverted 11100011), D = 10110110. The master gives Q1 = 00010111 and the output is <strong>Q = 00000011</strong>.</p>
+<p><strong>Clocks</strong> are square waves that keep a whole circuit in step: every event starts on a clock edge (in the lecture, the downward edge).</p>
+<p><strong>Flip-flops as state machines.</strong> A flip-flop has two states and changes only on the clock edge, so it can be drawn as a finite state machine.</p>
+<ul>
+<li><strong>D type:</strong> state 0 stays on input 0 and goes to 1 on input 1; state 1 stays on 1 and goes to 0 on 0. In short, Q after the edge = D before it (Qt = Dt−1).</li>
+<li><strong>T (toggle) type:</strong> two ANDs (T, clock, and Q or Q′) in front of a cross-coupled NOR pair.</li>
+</ul>
+<div class="tablewrap"><table><thead><tr><th>Q</th><th>T</th><th>Q next</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></tbody></table></div>
+<p>With the clock at 0 nothing changes; on the clock, T = 1 flips Q (Q next = Q′).</p>
+<ul>
+<li><strong>JK type:</strong> J with clock and Q′, K with clock and Q, into two ANDs, then a cross-coupled NOR pair.</li>
+</ul>
+<div class="tablewrap"><table><thead><tr><th>Q</th><th>J</th><th>K</th><th>Q next</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td></tr></tbody></table></div>
+<p>So JK = 00 holds, 01 resets, 10 sets and 11 toggles. It has two inputs but still only two states.</p>
+<p><strong>The 6-NAND rising-edge D flip-flop</strong> (the one inside a 74LS74): two input latches feed an output SR latch. Stepping through the lecture's example, with the four inner NAND outputs listed top to bottom:</p>
+<div class="tablewrap"><table><thead><tr><th>Clock</th><th>D</th><th>Inner nodes</th><th>Q</th></tr></thead><tbody><tr><td>0</td><td>1</td><td>1, 1, 1, 0</td><td>unknown</td></tr><tr><td>0</td><td>0</td><td>0, 1, 1, 1</td><td>unknown</td></tr><tr><td>0 → 1</td><td>0</td><td>0, 1, 0, 1</td><td>0</td></tr><tr><td>1</td><td>0 → 1</td><td>0, 1, 0, 1</td><td>0 (the change of D is ignored)</td></tr><tr><td>0</td><td>1</td><td>1, 1, 1, 0</td><td>0 (held)</td></tr><tr><td>0 → 1</td><td>1</td><td>1, 0, 1, 0</td><td>1</td></tr></tbody></table></div>
+<p>Extra <strong>PRESET</strong> and <strong>CLEAR</strong> inputs force Q to 1 or 0 whatever D is.</p>
+<p><span class="bstage ic">Build with ICs</span></p>
+<ol>
+<li><strong>74LS74</strong> (two rising-edge D flip-flops): flip-flop 1 = CLR pin 1, D pin 2, CLK pin 3, PRE pin 4, Q pin 5, Q′ pin 6; flip-flop 2 = Q′ pin 8, Q pin 9, PRE pin 10, CLK pin 11, D pin 12, CLR pin 13. Tie PRE and CLR to +5 V (they are active low).</li>
+<li>Put the single-step clock from Part 3 (the monostable 555) on pin 3 and a switch on pin 2. Q changes only when you press the step button. Now flip D with the clock high: nothing happens. Compare with the 74LS75 latch from module 4.</li>
+<li><strong>Divide by 2:</strong> join Q′ (pin 6) to D (pin 2). The LED on Q blinks at half the clock speed.</li>
+<li><strong>JK and T:</strong> 74LS76 (VCC pin 5, GND pin 13; flip-flop 1: CLK 1, PRE 2, CLR 3, J 4, K 16, Q 15, Q′ 14). Join J and K for a T flip-flop.</li>
+</ol>
+<p><span class="bstage tr">Build with transistors</span></p>
+<ul>
+<li>Master–slave D flip-flop: two D latches (9 transistors each) + one NOT for the inverted clock = <strong>19 transistors</strong>.</li>
+<li>T flip-flop: add the feedback ANDs from the lecture's diagram, or simply wire a D flip-flop with Q′ back to D.</li>
+<li>Build one, test it with the step button, then copy it: four of them make a 4-bit register (module 9).</li>
+</ul></div></article>
+<article class="step" id="b-counters"><h3><a href="#b-counters">6. Counters and state machines</a></h3><div class="prose"><p><span class="bstage th">Theory</span></p>
+<p><strong>Synchronous digital systems.</strong> A D flip-flop is a one-bit memory that can be read at any time and written only on a clock edge. It is the simplest <strong>synchronous</strong> system: two states, changed by one clock. A <strong>sequential</strong> circuit goes through a series of states controlled by its inputs (like a watch counting seconds); a <strong>synchronous</strong> one changes state only at clock edges. All synchronous circuits are sequential, but not all sequential circuits are synchronous.</p>
+<figure class="fig"><button type="button" class="zoom" aria-label="Enlarge: The general model, a 2-bit counter and the 3-bit controlled counter"><img src="images/diagrams/theory/th-07-synchronous-counters.svg" alt="The general model, a 2-bit counter and the 3-bit controlled counter" loading="lazy"></button><figcaption>The general model, a 2-bit counter and the 3-bit controlled counter</figcaption></figure>
+<p><strong>The general model:</strong> the inputs and the current state go into the <strong>state sequencing logic</strong>, which drives the D inputs of a bank of flip-flops on one clock; the state and inputs go into the <strong>output logic</strong>. Both logic blocks are combinational, so everything from modules 2–3 applies.</p>
+<p><strong>Binary counters</strong> have only a clock and no inputs; the flip-flop outputs are the outputs. A 2-bit counter has four states (00, 01, 10, 11) and six different complete counting orders (0⇒1⇒2⇒3⇒0, 0⇒1⇒3⇒2⇒0, 0⇒2⇒3⇒1⇒0, 0⇒2⇒1⇒3⇒0, 0⇒3⇒1⇒2⇒0, 0⇒3⇒2⇒1⇒0), and more if some states are left out.</p>
+<p><strong>Designing the 2-bit up counter.</strong> For D flip-flops the value after the clock is the D value before it, so the <strong>transition table</strong> is an ordinary truth table:</p>
+<div class="tablewrap"><table><thead><tr><th>Q1 now</th><th>Q2 now</th><th>D1 (next)</th><th>D2 (next)</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr></tbody></table></div>
+<p>From the maps: <strong>D1 = Q1′·Q2 + Q1·Q2′ = Q1 ⊕ Q2</strong> and <strong>D2 = Q2′</strong>. The lecture also sets a 0–9 counter as an exercise (design the transition table, then the circuit).</p>
+<p><strong>A 3-bit controlled counter.</strong> Input C, outputs Q1 Q2 Q3. C = 0: count up through the even numbers 0 → 2 → 4 → 6 → 0. C = 1: count down through the odd numbers 0 → 7 → 5 → 3 → 1 → 0. Transitions not in the specification can either be chosen for safety, or treated as <strong>don't cares</strong> to get the smallest circuit and then checked. The lecture takes the second route.</p>
+<div class="tablewrap"><table><thead><tr><th>C</th><th>Q1 Q2 Q3</th><th>D1 D2 D3</th><th>D1 D2 D3 after choosing X</th><th>state → next</th></tr></thead><tbody><tr><td>0</td><td>000</td><td>010</td><td>010</td><td>0 → 2</td></tr><tr><td>0</td><td>001</td><td>XXX</td><td>000</td><td>1 → 0</td></tr><tr><td>0</td><td>010</td><td>100</td><td>100</td><td>2 → 4</td></tr><tr><td>0</td><td>011</td><td>XXX</td><td>100</td><td>3 → 4</td></tr><tr><td>0</td><td>100</td><td>110</td><td>110</td><td>4 → 6</td></tr><tr><td>0</td><td>101</td><td>XXX</td><td>110</td><td>5 → 6</td></tr><tr><td>0</td><td>110</td><td>000</td><td>000</td><td>6 → 0</td></tr><tr><td>0</td><td>111</td><td>XXX</td><td>000</td><td>7 → 0</td></tr><tr><td>1</td><td>000</td><td>111</td><td>111</td><td>0 → 7</td></tr><tr><td>1</td><td>001</td><td>000</td><td>000</td><td>1 → 0</td></tr><tr><td>1</td><td>010</td><td>XXX</td><td>101</td><td>2 → 5</td></tr><tr><td>1</td><td>011</td><td>001</td><td>001</td><td>3 → 1</td></tr><tr><td>1</td><td>100</td><td>XXX</td><td>111</td><td>4 → 7</td></tr><tr><td>1</td><td>101</td><td>011</td><td>011</td><td>5 → 3</td></tr><tr><td>1</td><td>110</td><td>XXX</td><td>101</td><td>6 → 5</td></tr><tr><td>1</td><td>111</td><td>101</td><td>101</td><td>7 → 5</td></tr></tbody></table></div>
+<p>A don't care inside a circle becomes 1; outside every circle it becomes 0. The maps (rows C Q1, columns Q2 Q3) give:</p>
+<ul>
+<li><strong>D1 = C′·Q1′·Q2 + C′·Q1·Q2′ + C·Q3′ + C·Q1·Q2 = C′·(Q1 ⊕ Q2) + C·(Q1·Q2 + Q3′)</strong></li>
+<li><strong>D2 = Q2′·Q3′ + Q1·Q2′ = Q2′·(Q1 + Q3′)</strong></li>
+<li><strong>D3 = C·Q2 + C·Q3′ + C·Q1 = C·((Q1 + Q3′) + Q2)</strong></li>
+</ul>
+<p>The term Q1 + Q3′ is shared by D2 and D3, so it is built once. The last column shows that every unused state joins the right loop: with C = 0, states 1, 3, 5 and 7 fall into the even cycle; with C = 1, states 2, 4 and 6 fall into the odd cycle.</p>
+<div class="widget" data-w="anim-counter3"></div>
+<p><strong>Case study: traffic lights.</strong> A crossing has lights R1, A1, G1 (north–south) and R2, A2, G2 (east–west), one input J (1 = quiet junction, 0 = busy) and a clock.</p>
+<ul>
+<li>Quiet: Red/Green → Red/Amber → Green/Red → Amber/Red, repeat.</li>
+<li>Busy: Red/Green → Red/Amber → Red/Red → Green/Red → Amber/Red → Red/Red, repeat.</li>
+</ul>
+<p>Design steps: make it a synchronous state machine and count the states; draw the state diagram; choose the number of flip-flops; give each state a binary code and write the transition table; minimise; design the output logic. It is a <strong>Moore machine</strong>: the outputs depend only on the state, one state per light pattern.</p>
+<div class="tablewrap"><table><thead><tr><th>State</th><th>R1</th><th>A1</th><th>G1</th><th>R2</th><th>A2</th><th>G2</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>2</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>3</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>4</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>5</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>6</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr></tbody></table></div>
+<p>States 3 and 6 look the same (all red) but cannot be merged: they sit in different places in the sequence. The quiet junction skips them. Transitions: 1 → 2 always; 2 → 3 (J = 0) or 4 (J = 1); 3 → 4; 4 → 5 always; 5 → 6 (J = 0) or 1 (J = 1); 6 → 1.</p>
+<figure class="fig"><button type="button" class="zoom" aria-label="Enlarge: Traffic light state diagram, the two state codes and the final equations"><img src="images/diagrams/theory/th-08-traffic-lights.svg" alt="Traffic light state diagram, the two state codes and the final equations" loading="lazy"></button><figcaption>Traffic light state diagram, the two state codes and the final equations</figcaption></figure>
+<p><strong>First state code</strong> (three D flip-flops, chosen to put as many 1s in the maps as possible, so 000 and 001 are left unused): 1 = 010, 2 = 011, 3 = 100, 4 = 101, 5 = 110, 6 = 111.</p>
+<div class="tablewrap"><table><thead><tr><th>J</th><th>Q1 Q2 Q3</th><th>D1 D2 D3</th></tr></thead><tbody><tr><td>0</td><td>000</td><td>XXX</td></tr><tr><td>0</td><td>001</td><td>XXX</td></tr><tr><td>0</td><td>010</td><td>011</td></tr><tr><td>0</td><td>011</td><td>100</td></tr><tr><td>0</td><td>100</td><td>101</td></tr><tr><td>0</td><td>101</td><td>110</td></tr><tr><td>0</td><td>110</td><td>111</td></tr><tr><td>0</td><td>111</td><td>010</td></tr><tr><td>1</td><td>000</td><td>XXX</td></tr><tr><td>1</td><td>001</td><td>XXX</td></tr><tr><td>1</td><td>010</td><td>011</td></tr><tr><td>1</td><td>011</td><td>101</td></tr><tr><td>1</td><td>100</td><td>XXX</td></tr><tr><td>1</td><td>101</td><td>110</td></tr><tr><td>1</td><td>110</td><td>010</td></tr><tr><td>1</td><td>111</td><td>XXX</td></tr></tbody></table></div>
+<p>Minimised: <strong>D1 = Q2′ + Q3·Q1′ + J′·Q1·Q3′</strong>, <strong>D2 = Q1·Q3 + Q2·Q3′</strong>, <strong>D3 = J′·Q3′ + J·Q1′</strong>.</p>
+<p><strong>Checking the don't cares</strong> shows a disaster: with J = 1, the row Q1 Q2 Q3 = 100 now gives 100, so the lights <strong>can get stuck in state 3</strong>. (The other choices: J = 0: 000 → 101, 001 → 100; J = 1: 000 → 101, 001 → 101, 111 → 010.) The fix is to make D3 = 1 on that row with one more circle: <strong>D3 = J′·Q3′ + J·Q1′ + Q2′·Q3′</strong>.</p>
+<p>Output logic with the first code: <strong>R1 = Q1′ + Q2′·Q3′ + Q2·Q3, A1 = Q1·Q2·Q3′, G1 = Q2′·Q3, R2 = Q1, A2 = Q1′·Q3, G2 = Q1′·Q3′</strong>. Terms that appear twice (Q1·Q3′, Q1′·Q3, Q2·Q3′, Q2′·Q3′) are built once.</p>
+<p><strong>Second state code: make the outputs easy.</strong> Choose Q1 = R1 and Q2 = R2: 1 = 100, 2 = 101, 3 = 111, 4 = 011, 5 = 010, 6 = 110 (7 = 000 and 8 = 001 unused).</p>
+<ul>
+<li>Outputs: <strong>R1 = Q1, A1 = Q1′·Q3′, G1 = Q1′·Q3, R2 = Q2, A2 = Q2′·Q3, G2 = Q2′·Q3′</strong>.</li>
+<li>Sequencing: <strong>D1 = J′·Q2′ + Q3′, D2 = J′·Q1′ + Q3, D3 = Q2′ + Q1·Q3</strong>.</li>
+<li>Check: J = 0: 1→2, 2→3, 3→4, 4→5, 5→6, 6→1, 7→3, 8→3. J = 1: 1→2, 2→4, 3→4, 4→5, 5→1, 6→1, 7→2, 8→4. It works in every case.</li>
+</ul>
+<div class="widget" data-w="anim-traffic"></div>
+<p><span class="bstage ic">Build with ICs</span></p>
+<ol>
+<li><strong>2-bit counter:</strong> one 74LS74 (two D flip-flops) and one 74LS86. XOR Q1 (pin 5) with Q2 (pin 9) on pins 1, 2 → 3, and feed pin 3 into D1 (pin 2). Join Q2′ (pin 8) to D2 (pin 12). Both clocks (pins 3 and 11) to the clock module. LEDs on pins 5 and 9 count 00, 01, 10, 11.</li>
+<li><strong>Traffic lights (second code):</strong> two 74LS74 (three flip-flops used), one 74LS04 (J′, Q1′, Q2′, Q3′ are free from the Q′ pins, so only J′ needs an inverter), one 74LS08 for the AND terms and one 74LS32 for the ORs. Six LEDs (red, amber, green × 2) on R1 = Q1, R2 = Q2 and the four AND outputs. Use the 555 clock at about 1 Hz.</li>
+</ol>
+<p><span class="bstage tr">Build with transistors</span></p>
+<ul>
+<li>2-bit counter: two D flip-flops (2 × 19) + one XOR (8) = <strong>46 transistors</strong>.</li>
+<li>Traffic lights: three D flip-flops (57) + the gates for six two-term equations (about 40) ≈ <strong>100 transistors</strong>. Build and test one flip-flop at a time.</li>
+</ul></div></article>
+<article class="step" id="b-adder"><h3><a href="#b-adder">7. The adder: arithmetic from gates</a></h3><div class="prose"><p><span class="bstage th">Theory</span></p>
+<p class="sub"><strong>Adding one bit (half adder):</strong></p>
+<div class="tablewrap"><table><thead><tr><th>A</th><th>B</th><th>SUM</th><th>CARRY</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td></tr></tbody></table></div>
+<p>From the minterms: SUM = A′·B + A·B′ = <strong>A ⊕ B</strong> and <strong>CARRY = A·B</strong>. One XOR and one AND.</p>
+<p><strong>Adding three bits (full adder).</strong> To add longer numbers each column must also add the carry from the column before:</p>
+<div class="tablewrap"><table><thead><tr><th>A</th><th>B</th><th>Cin</th><th>SUM</th><th>Cout</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table></div>
+<ul>
+<li>SUM = A′·B′·C + A′·B·C′ + A·B′·C′ + A·B·C = A′·(B ⊕ C) + A·(B ⊕ C)′ = <strong>A ⊕ B ⊕ C</strong></li>
+<li>Cout = A′·B·C + A·B′·C + A·B·C′ + A·B·C = <strong>C·(A ⊕ B) + A·B</strong></li>
+</ul>
+<p>Circuit: A ⊕ B, then ⊕ Cin gives S; (A ⊕ B)·Cin OR A·B gives Cout.</p>
+<figure class="fig"><button type="button" class="zoom" aria-label="Enlarge: Full adder, subtraction with the adder, and the 2-bit multiplier"><img src="images/diagrams/theory/th-05-arithmetic.svg" alt="Full adder, subtraction with the adder, and the 2-bit multiplier" loading="lazy"></button><figcaption>Full adder, subtraction with the adder, and the 2-bit multiplier</figcaption></figure>
+<p><strong>Subtraction</strong> uses borrow and payback. For A − B with borrow-in P:</p>
+<div class="tablewrap"><table><thead><tr><th>A</th><th>B</th><th>P</th><th>DIFFERENCE</th><th>BORROW</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table></div>
+<ul>
+<li><strong>DIFFERENCE = A ⊕ B ⊕ P</strong> (the same as the sum!)</li>
+<li><strong>BORROW = B·P + A′·(B + P) = B·P + A′·(B ⊕ P)</strong>: B + P can become B ⊕ P because the case B = P = 1 is already covered by B·P, and that saves a gate.</li>
+<li><strong>Exercise from the lecture: 11001 − 10110.</strong> Answer: 25 − 22 = 3 = <strong>00011</strong>.</li>
+</ul>
+<p><strong>Two's complement.</strong> A − B = A + (two's complement of B), and the two's complement is "flip every bit and add 1". So an adder can subtract: put inverters on B and set <strong>Cin = 1</strong> for the +1. That is why adders always have a carry in.</p>
+<p><strong>Multiplication.</strong> Long multiplication in decimal: 21 × 34 = 600 + 30 + 80 + 4 = <strong>714</strong>. In binary, multiplying two digits is just AND, and multiplying by 2 is a shift left:</p>
+<div class="formula">a1a0 × b1b0 = (a1·b1) shifted 2 + (a0·b1) shifted 1 + (a1·b0) shifted 1 + a0·b0</div>
+<ul>
+<li><strong>2-bit multiplier:</strong> four ANDs make A1·B1, A0·B1, A1·B0, A0·B0. A0·B0 is op0. A0·B1 + A1·B0 go into a half adder: its sum is op1 and its carry goes into a second half adder with A1·B1, giving op2 (sum) and op3 (carry). The shifts are just wiring.</li>
+<li><strong>4-bit multiplier:</strong> write the numbers as pq × rs, where each letter is 2 bits: pq × rs = p·r × 4² + (p·s + q·r) × 4 + q·s. Four 2-bit multipliers and three 4-bit adders, wired for the shifts. Then 8 bits from four 4-bit multipliers and three 8-bit adders, and so on. This works for unsigned numbers only.</li>
+<li><strong>Division</strong> was done step by step with shifts and subtractions in older computers; combinational dividers exist but are complex.</li>
+</ul>
+<p><span class="bstage ic">Build with ICs</span></p>
+<ol>
+<li><strong>Half adder:</strong> 74LS86 gate 1 (pins 1, 2 → 3) = SUM, 74LS08 gate 1 (pins 1, 2 → 3) = CARRY.</li>
+<li><strong>Full adder:</strong> 74LS86 gates 1 and 2 (A, B → pin 3; pin 3 and Cin → pins 4, 5 → 6 = S), 74LS08 gates 1 and 2 (pin 3 of the XOR with Cin; A with B), 74LS32 gate 1 for Cout. Check all 8 rows.</li>
+<li><strong>11001 − 10110:</strong> do it on paper with the borrow table, then with the two's-complement trick in module 8.</li>
+</ol>
+<p><span class="bstage tr">Build with transistors</span></p>
+<ul>
+<li>Half adder: XOR (8) + AND (3) = <strong>11 transistors</strong>.</li>
+<li>Full adder: nine NANDs = <strong>18 transistors</strong> (the NAND-only full adder: four NANDs make A ⊕ B, four more make (A ⊕ B) ⊕ Cin, and the ninth NANDs the two "carry" NAND outputs together). Build bit 0 first and test all eight rows.</li>
+</ul></div></article>
+<article class="step" id="b-4bit"><h3><a href="#b-4bit">8. The 4-bit adder and subtractor</a></h3><div class="prose"><p><span class="bstage th">Theory</span></p>
+<p><strong>n-bit adder.</strong> Chain the stages: each Cout feeds the next Cin. Bit 0 could be a half adder, but usually every stage is a full adder with a <strong>carry in</strong> on bit 0. That lets you build big adders from small ones (four 8-bit adders make a 32-bit adder) and use the carry in for other jobs such as the +1 of subtraction. This is the <strong>ripple-through carry</strong> adder: the carry ripples from bit 0 up. Faster designs (look-ahead carry) exist.</p>
+<figure class="fig"><button type="button" class="zoom" aria-label="Enlarge: Full adders chained into a 4-bit ripple-carry adder"><img src="images/diagrams/architecture/arch-1-full-adder-and-ripple-adder.svg" alt="Full adders chained into a 4-bit ripple-carry adder" loading="lazy"></button><figcaption>Full adders chained into a 4-bit ripple-carry adder</figcaption></figure>
+<p><strong>Serial adder:</strong> if the numbers arrive one bit at a time, least significant first, one full adder is enough. Its carry out goes into a D flip-flop whose output is the next bit's carry in.</p>
+<p><strong>Subtractor:</strong> built exactly like the adder, one full subtractor per bit, the borrow rippling up. Or: invert B and set Cin = 1.</p>
+<p><strong>Add–subtract circuit (the first taste of an ALU):</strong> a 4-bit subtractor and a 4-bit adder both get A, B and Cin. Two multiplexers, controlled by one <strong>Add/Subtract</strong> line, pick the result: S = 0 picks the subtractor (result and borrow), S = 1 picks the adder (sum and carry).</p>
+<p><span class="bstage ic">Build with ICs</span></p>
+<ol>
+<li><strong>74LS283</strong> (4-bit full adder): VCC pin 16, GND pin 8. A1–A4 on pins 5, 3, 14, 12; B1–B4 on pins 6, 2, 15, 11; carry in C0 on pin 7; sums Σ1–Σ4 on pins 4, 1, 13, 10; carry out C4 on pin 9.</li>
+<li>Test: 0101 + 0011 = 1000.</li>
+<li><strong>Add and subtract with one switch:</strong> put a 74LS86 between the B switches and the B inputs. Join one input of each XOR to a SUB switch, and also wire SUB to pin 7 (C0). SUB = 0: A + B. SUB = 1: B is flipped and 1 is added, so the chip computes A − B. Check 5 − 3 = 2 (0101 − 0011 = 0010, carry out 1 means "no borrow").</li>
+<li><strong>8 bits:</strong> two 74LS283, pin 9 of the low one to pin 7 of the high one.</li>
+</ol>
+<p><span class="bstage tr">Build with transistors</span></p>
+<ul>
+<li>4-bit adder: four full adders = <strong>72 transistors</strong>, Cout of each to Cin of the next.</li>
+<li>Adder–subtractor: add four XOR blocks (32 transistors) on the B inputs.</li>
+<li>Build and test one bit at a time, exactly like the Step by step section.</li>
+</ul></div></article>
+<article class="step" id="b-registers"><h3><a href="#b-registers">9. Registers and shift registers</a></h3><div class="prose"><p><span class="bstage th">Theory</span></p>
+<p>A <strong>register</strong> is the most basic building block of a computer: an ordered group of flip-flops with <strong>one clock connected to all of them</strong>. Processors are full of them: address registers, data registers, the program counter, the stack pointer. A register that stores the state of a state machine is a <strong>state register</strong>: n flip-flops hold an unsigned number up to 2ⁿ.</p>
+<ul>
+<li>Bits are numbered 0 to N−1, and the value is the sum of 2ⁿ × bit n. The bits can mean anything: data or control.</li>
+<li>Short notations: a plain box "R4"; a box split into fields with bit numbers (7–4 and 3–0); or a box showing each bit (1 0 1 1 0 0 1 0, bits 7 … 0).</li>
+<li>Inside a computer data moves in <strong>parallel</strong> (all 32 bits on the same clock). For communication it is often <strong>serial</strong>: one bit after another.</li>
+</ul>
+<figure class="fig"><button type="button" class="zoom" aria-label="Enlarge: Serial to parallel conversion and the four-function shift register"><img src="images/diagrams/theory/th-09-shift-registers.svg" alt="Serial to parallel conversion and the four-function shift register" loading="lazy"></button><figcaption>Serial to parallel conversion and the four-function shift register</figcaption></figure>
+<p><strong>Serial to parallel.</strong> Chain D flip-flops: serial in → D of the first, each Q → D of the next, one common clock. Each falling edge moves every bit one place. Sending 1, 0, 0, 1:</p>
+<div class="tablewrap"><table><thead><tr><th>After edge</th><th>b3</th><th>b2</th><th>b1</th><th>b0</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>?</td><td>?</td><td>?</td></tr><tr><td>2</td><td>0</td><td>1</td><td>?</td><td>?</td></tr><tr><td>3</td><td>0</td><td>0</td><td>1</td><td>?</td></tr><tr><td>4</td><td>1</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div>
+<p>The first bit sent ends up in b0. Serial data arrives much more slowly than the processor clock, on its own clock, and other control lines say when the word is ready.</p>
+<div class="widget" data-w="anim-shift"></div>
+<p><strong>Parallel to serial</strong> needs two jobs: load all the bits at once, then shift them out. So each D input needs a switch: a 2-way multiplexer choosing the previous stage's Q (shift) or a parallel input line (load), all switched together by one <strong>Load/Shift</strong> line. The last Q is the serial out.</p>
+<p><strong>Multiply and divide by 2.</strong> Shift left one place (0 into the bottom bit) = × 2. Shift right one place (the bottom bit is lost) = ÷ 2. The lecture asks two questions: what can go wrong with × 2 (the top bit falls off: overflow, and for signed numbers the sign can change), and what goes into the top bit for ÷ 2 (0 for unsigned numbers; a copy of the sign bit for signed numbers).</p>
+<p><strong>The four-function shift register.</strong> Each flip-flop gets a <strong>4-way multiplexer</strong> on its D input, all controlled by S1 S0:</p>
+<div class="tablewrap"><table><thead><tr><th>S1 S0</th><th>Function</th><th>Input used by stage i</th></tr></thead><tbody><tr><td>00</td><td>Hold</td><td>its own Q</td></tr><tr><td>01</td><td>Shift right</td><td>Q of stage i+1</td></tr><tr><td>10</td><td>Shift left</td><td>Q of stage i−1</td></tr><tr><td>11</td><td>Parallel load</td><td>parallel input PI i</td></tr></tbody></table></div>
+<p><strong>Clock dividers.</strong> A D flip-flop with Q′ fed back to D divides the clock by 2. Two synchronous divide-by-16 counters in a row divide by 256. A <strong>ripple counter</strong> (each stage's Q clocks the next) can be as long as you like but is not synchronous. To divide by a number that is not a power of two, count up to the next power of two and clear the flip-flops early: for ÷5, count 0, 1, 2, 3, 4 and as soon as 5 (101) appears, an AND gate (b2 · b1′ · b0) pulls every <strong>Clear</strong> input.</p>
+<p><span class="bstage ic">Build with ICs</span></p>
+<ol>
+<li><strong>8-bit register:</strong> two <strong>74LS173</strong> (4-bit D register with tri-state outputs; VCC 16, GND 8). D inputs 1D–4D on pins 14, 13, 12, 11; outputs 1Q–4Q on pins 3, 4, 5, 6; CLK pin 7; load enables G1′ pin 9 and G2′ pin 10 (both 0 = load); CLR pin 15 (1 = clear, so tie it to 0 V); output enables M and N pins 1, 2 (tie to 0 V to see the outputs). Join both CLK pins to the clock module and both pin 9s to a LOAD switch.</li>
+<li><strong>Shift register:</strong> a <strong>74LS194</strong> does exactly the lecture's four functions: S1 S0 on pins 10 and 9 (00 hold, 01 shift right, 10 shift left, 11 load). Parallel in A–D on pins 3–6, outputs QA–QD on pins 15–12, serial right in pin 2, serial left in pin 7, CLK pin 11, CLR′ pin 1 (tie high). Send 1001 into pin 2 with S1 S0 = 01 and four clock presses.</li>
+<li><strong>Divide by 5:</strong> three flip-flops (a 74LS74 plus half of another) as a ripple counter, a 74LS08 + 74LS04 for b2 · b1′ · b0 into the CLR pins.</li>
+</ol>
+<p><span class="bstage tr">Build with transistors</span></p>
+<ul>
+<li>One register bit = one D flip-flop (19) plus a 2-way multiplexer for load/hold (7) ≈ <strong>26 transistors</strong>; 8 bits ≈ 208. The Step by step section uses 25 per bit for its version.</li>
+<li>A 4-bit serial-in register is just four flip-flops in a chain (76 transistors). Build it, then watch the bits walk along the LEDs with the step button.</li>
+</ul></div></article>
+<article class="step" id="b-mux"><h3><a href="#b-mux">10. Multiplexers, decoders, comparators and register transfer</a></h3><div class="prose"><p><span class="bstage th">Theory</span></p>
+<figure class="fig"><button type="button" class="zoom" aria-label="Enlarge: 4-way multiplexer, 2-to-4 decoder and the register transfer circuit"><img src="images/diagrams/theory/th-10-mux-decoder-transfer.svg" alt="4-way multiplexer, 2-to-4 decoder and the register transfer circuit" loading="lazy"></button><figcaption>4-way multiplexer, 2-to-4 decoder and the register transfer circuit</figcaption></figure>
+<p><strong>Binary to unary converter (decoder).</strong> Two bits B1 B0 in, four lines out, exactly one of them 1: <strong>U3 = B1·B0, U2 = B1·B0′, U1 = B1′·B0, U0 = B1′·B0′</strong>.</p>
+<p><strong>Four-way multiplexer</strong> = decoder + gating: S1 S0 go into the decoder; four ANDs (A·U0, B·U1, C·U2, D·U3) go into one OR. So 00 → A, 01 → B, 10 → C, 11 → D. With an <strong>enable</strong> input ANDed on the output:</p>
+<div class="tablewrap"><table><thead><tr><th>Enable</th><th>S1</th><th>S0</th><th>Out</th></tr></thead><tbody><tr><td>0</td><td>X</td><td>X</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>A</td></tr><tr><td>1</td><td>0</td><td>1</td><td>B</td></tr><tr><td>1</td><td>1</td><td>0</td><td>C</td></tr><tr><td>1</td><td>1</td><td>1</td><td>D</td></tr></tbody></table></div>
+<p>An <strong>8-to-1 multiplexer</strong> from two 4-to-1: S1 S0 go to both, S2 enables one (S2 through an inverter to the first, S2 straight to the second), and the two outputs are ORed.</p>
+<p><strong>Register transfer:</strong> R(destination) ← R(source).</p>
+<ol>
+<li>Select the source register: one 8-to-1 multiplexer <strong>per bit</strong>, fed by bit i of R0 … R7, output fed back to bit i of every register.</li>
+<li>Select the destination register: give a clock pulse to that register only, using a <strong>demultiplexer</strong> that switches the clock to one of eight lines.</li>
+<li>Transfer.</li>
+</ol>
+<p class="sub"><strong>2-to-4 demultiplexer (decoder):</strong></p>
+<div class="tablewrap"><table><thead><tr><th>Enable</th><th>S1</th><th>S0</th><th>D00</th><th>D01</th><th>D10</th><th>D11</th></tr></thead><tbody><tr><td>0</td><td>X</td><td>X</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div>
+<p>Two of them plus S2 make a 3-to-8 demultiplexer (D000 … D111). The complete transfer circuit: "select destination" S2 S1 S0 into an 8-way demultiplexer whose enable is the <strong>clock</strong>; "select source" S2 S1 S0 into the 8-way multiplexer.</p>
+<p><strong>A decoder is a minterm generator.</strong> Each output is one minterm, so OR the right outputs and you have any function. With a 4-to-16 decoder on C1 C0 A B, one OR gate makes a 4-function unit:</p>
+<div class="tablewrap"><table><thead><tr><th>C1</th><th>C0</th><th>Function</th><th>Out for AB = 00, 01, 10, 11</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>A ⊕ B</td><td>0, 1, 1, 0</td></tr><tr><td>0</td><td>1</td><td>B</td><td>0, 1, 0, 1</td></tr><tr><td>1</td><td>0</td><td>A′·B</td><td>0, 1, 0, 0</td></tr><tr><td>1</td><td>1</td><td>A′ + B</td><td>1, 1, 0, 1</td></tr></tbody></table></div>
+<figure class="fig"><button type="button" class="zoom" aria-label="Enlarge: The 1-bit comparator cell and the 4-bit comparator"><img src="images/diagrams/theory/th-11-comparators.svg" alt="The 1-bit comparator cell and the 4-bit comparator" loading="lazy"></button><figcaption>The 1-bit comparator cell and the 4-bit comparator</figcaption></figure>
+<p><strong>Comparators</strong> decide things: A &gt; B, A = B, A &lt; B. A 4-bit comparator has 9 inputs (with enable) and three outputs, so three truth tables of 512 rows each. Karnaugh maps are useless at that size, and the Boolean equation for A &gt; B is already long. So design <strong>by blocks</strong>:</p>
+<ul>
+<li><strong>1-bit cell:</strong> A &gt; B = A·B′; A &lt; B = A′·B; A = B = A′·B′ + A·B, or simply <strong>A = B = NOR(A &gt; B, A &lt; B)</strong>.</li>
+<li>Add an <strong>enable</strong> to each cell (ANDed into its outputs) and drop the A &lt; B output.</li>
+<li><strong>4-bit comparator:</strong> start at bit 3. Each cell's A = B output enables the next cell down. OR the four A &gt; B outputs for <strong>A &gt; B</strong>; the last cell's A = B is <strong>A = B</strong>; and <strong>A &lt; B = NOR(A &gt; B, A = B)</strong>.</li>
+</ul>
+<p><span class="bstage ic">Build with ICs</span></p>
+<div class="tablewrap"><table><thead><tr><th>Job</th><th>Chip</th><th>Pins</th></tr></thead><tbody><tr><td>2-to-1 mux × 4</td><td>74LS157</td><td>select 1, Ḡ 15 (to 0 V), A/B/Y = 2/3/4, 5/6/7, 11/10/9, 14/13/12</td></tr><tr><td>4-to-1 mux × 2</td><td>74LS153</td><td>select A 14, B 2; 1C0–1C3 on 6, 5, 4, 3 → 1Y 7; strobe 1Ḡ 1</td></tr><tr><td>8-to-1 mux</td><td>74LS151</td><td>select A, B, C on 11, 10, 9; D0–D7 on 4, 3, 2, 1, 15, 14, 13, 12; Y 5; Ḡ 7 to 0 V</td></tr><tr><td>2-to-4 decoder × 2</td><td>74LS139</td><td>1Ḡ 1, A 2, B 3, outputs 1Y0–1Y3 on 4–7 (active low)</td></tr><tr><td>3-to-8 decoder</td><td>74LS138</td><td>A, B, C on 1, 2, 3; enables 4, 5 low and 6 high; Y0–Y7 on 15–9 and 7 (active low)</td></tr><tr><td>4-bit comparator</td><td>74LS85</td><td>A3–A0 on 15, 13, 12, 10; B3–B0 on 1, 14, 11, 9; cascade inputs 2 (A<B), 3 (A=B, tie high), 4 (A>B); outputs 5 (A&gt;B), 6 (A=B), 7 (A&lt;B)</td></tr></tbody></table></div>
+<p>All of these are 16-pin chips: VCC pin 16, GND pin 8. The 74LS139 and 74LS138 outputs are <strong>active low</strong>: put the LED resistor to +5 V, so the selected LED lights.</p>
+<p><strong>Register transfer demo:</strong> two 74LS173 registers (R0, R1), a 74LS157 per 4 bits as the source switch, and one gate of a 74LS139 sending the clock to the chosen register's CLK.</p>
+<p><span class="bstage tr">Build with transistors</span></p>
+<ul>
+<li>2-to-4 decoder: two NOTs + four 2-input ANDs (or 3-input ANDs with enable) ≈ <strong>14–18 transistors</strong>.</li>
+<li>4-to-1 multiplexer: the decoder plus four ANDs and a 4-input OR ≈ <strong>32 transistors</strong>.</li>
+<li>1-bit comparator cell: two NOTs, two ANDs, one NOR = <strong>10 transistors</strong>; four cells + an OR ≈ 45.</li>
+</ul></div></article>
+<article class="step" id="b-alu"><h3><a href="#b-alu">11. The ALU: one unit, eight functions</a></h3><div class="prose"><p><span class="bstage th">Theory</span></p>
+<p>The <strong>ALU</strong> (arithmetic and logic unit) does arithmetic or logic on its two inputs A and B. The lecture designs a <strong>4-bit ALU</strong> that can be joined into ALUs of any width. Its three select lines S2 S1 S0 choose one of eight functions:</p>
+<div class="tablewrap"><table><thead><tr><th>S2 S1 S0</th><th>Function (Cin = 0)</th><th>With Cin = 1</th></tr></thead><tbody><tr><td>000</td><td>0</td><td>0</td></tr><tr><td>001</td><td>B − A</td><td>B − A − 1</td></tr><tr><td>010</td><td>A − B</td><td>A − B − 1</td></tr><tr><td>011</td><td>A plus B</td><td>A plus B plus 1</td></tr><tr><td>100</td><td>A XOR B</td><td>A XOR B</td></tr><tr><td>101</td><td>A OR B</td><td>A OR B</td></tr><tr><td>110</td><td>A AND B</td><td>A AND B</td></tr><tr><td>111</td><td>−1</td><td>−1</td></tr></tbody></table></div>
+<p>(Some slides write the OR as "A + B" and the AND as "A.B"; "A plus B" is the arithmetic sum.)</p>
+<figure class="fig"><button type="button" class="zoom" aria-label="Enlarge: Inside the 4-bit ALU and the 8-bit ALU from two 4-bit ALUs"><img src="images/diagrams/theory/th-12-alu-inside.svg" alt="Inside the 4-bit ALU and the 8-bit ALU from two 4-bit ALUs" loading="lazy"></button><figcaption>Inside the 4-bit ALU and the 8-bit ALU from two 4-bit ALUs</figcaption></figure>
+<p><strong>How it is built.</strong> An ALU is just combinational circuits we already have:</p>
+<ol>
+<li><strong>Arithmetic:</strong> a 4-bit subtractor for B − A, another for A − B, and a 4-bit adder for A + B, all working at the same time from A, B and Cin.</li>
+<li><strong>Logic:</strong> an XOR, an OR and an AND gate per bit.</li>
+<li><strong>One 8-way multiplexer per bit</strong> picks the result bit: input A = 0, B = Ri(B − A), C = Ri(A − B), D = Ri(A + B), E = Ai XOR Bi, F = Ai OR Bi, G = Ai AND Bi, H = 1.</li>
+<li><strong>One more 8-way multiplexer for the carry out:</strong> A = 0, B = Cout(B − A), C = Cout(A − B), D = Cout(A + B), E–H = 0.</li>
+</ol>
+<p><strong>8 bits = two 4-bit ALUs:</strong> the same F2 F1 F0 to both; the carry out of the low half goes to the carry in of the high half. Thirty-two bits work the same way.</p>
+<p><strong>Organizing the carry.</strong> A 2-to-1 multiplexer (controlled by F/cy) chooses the ALU's carry in: either <strong>1</strong> or the <strong>previous carry out</strong>, stored in a one-bit register <strong>C</strong>. To get a carry in of 0, set C to 0 first. With 1, 0 and "previous carry" all available, the full range of arithmetic can be used. (The lecture asks why not just wire the multiplexer to 1 and 0. Using C also lets a long number be added in 8-bit pieces, each piece using the carry from the last.)</p>
+<div class="widget" data-w="anim-alu"></div>
+<p><span class="bstage ic">Build with ICs</span></p>
+<p>Build it in stages and test after each one:</p>
+<ol>
+<li>Adder: a 74LS283 (module 8).</li>
+<li>Subtract: a 74LS86 on the B inputs with a SUB line into the XORs and pin 7 (module 8). That gives A + B and A − B; swapping A and B gives B − A.</li>
+<li>Logic: a 74LS86 (XOR), 74LS32 (OR) and 74LS08 (AND) on A and B.</li>
+<li>Choose: one <strong>74LS151</strong> (8-to-1) per result bit, inputs D0–D7 wired as in the table (0, B−A, A−B, A+B, XOR, OR, AND, 1), select A, B, C = S0, S1, S2. A fifth 74LS151 chooses the carry out.</li>
+<li>Two of these 4-bit ALUs, carry joined, make the 8-bit ALU. (Ben Eater's design keeps only add and subtract, which is all a first computer needs.)</li>
+</ol>
+<p><span class="bstage tr">Build with transistors</span></p>
+<ul>
+<li>Per bit: a full adder (18), two full subtractors (about 2 × 18), three logic gates (8 + 3 + 3) and an 8-way multiplexer (about 60). That is over 130 transistors per bit, so a transistor ALU is usually trimmed to <strong>add and subtract only</strong>: a full adder + an XOR on B = <strong>26 transistors per bit</strong>, about 104 for 4 bits.</li>
+</ul></div></article>
+<article class="step" id="b-shifter"><h3><a href="#b-shifter">12. The shifter</a></h3><div class="prose"><p><span class="bstage th">Theory</span></p>
+<p>A shift register (module 9) stores its result and needs careful clocking. The processor uses a simpler <strong>shifter</strong> that stores nothing: one multiplexer per bit, so it is purely combinational.</p>
+<figure class="fig"><button type="button" class="zoom" aria-label="Enlarge: The shifts and the four-function shifter circuit"><img src="images/diagrams/theory/th-13-shifter.svg" alt="The shifts and the four-function shifter circuit" loading="lazy"></button><figcaption>The shifts and the four-function shifter circuit</figcaption></figure>
+<p><strong>Four-function shifter</strong> (8 bits in, 8 bits out, carry in, 2 select bits):</p>
+<div class="tablewrap"><table><thead><tr><th>F1 F0</th><th>Function</th></tr></thead><tbody><tr><td>00</td><td>Hold</td></tr><tr><td>01</td><td>Arithmetic shift left (with carry in into the bottom bit)</td></tr><tr><td>10</td><td>Arithmetic shift right (the top bit is copied, keeping the sign)</td></tr><tr><td>11</td><td>Rotate right (the bottom bit wraps round to the top)</td></tr></tbody></table></div>
+<p>Mux inputs A, B, C, D for each output bit: O[7] = I[7], I[6], I[7], I[0]; O[6] = I[6], I[5], I[7], I[7]; … O[0] = I[0], Cin, I[1], I[1].</p>
+<p><strong>More functions.</strong> A programmer might also want a <strong>logical shift right</strong> (0 into the top bit). That could be done with an ALU operation (AND 11111110) and then a rotate right, but that takes more steps and is slow, so the shifter gets more functions instead:</p>
+<div class="tablewrap"><table><thead><tr><th>F2</th><th>F1</th><th>F0</th><th>Shift</th><th>Carry in</th><th>Function</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td></td><td></td><td>unchanged</td></tr><tr><td>0</td><td>0</td><td>1</td><td>left</td><td></td><td>rotate left</td></tr><tr><td>0</td><td>1</td><td>0</td><td>left</td><td>0</td><td>arithmetic left shift</td></tr><tr><td>0</td><td>1</td><td>1</td><td>left</td><td>Cin</td><td>left shift with carry</td></tr><tr><td>1</td><td>0</td><td>0</td><td>right</td><td></td><td>rotate right</td></tr><tr><td>1</td><td>0</td><td>1</td><td>right</td><td>0</td><td>logical right shift</td></tr><tr><td>1</td><td>1</td><td>0</td><td>right</td><td>Input[7]</td><td>arithmetic right shift</td></tr><tr><td>1</td><td>1</td><td>1</td><td>right</td><td>Cin</td><td>shift right with carry</td></tr></tbody></table></div>
+<p>Eight-way mux inputs A–H: O[7] = I[7], I[6], I[6], I[6], I[0], 0, I[7], Cin; O[6] = I[6], I[5], I[5], I[5], I[7], I[7], I[7], I[7]; … O[0] = I[0], I[7], 0, Cin, I[1], I[1], I[1], I[1]. In the 8-bit processor the shifter's carry in is tied to 0.</p>
+<p><span class="bstage ic">Build with ICs</span></p>
+<ul>
+<li>Four-function shifter: four <strong>74LS153</strong> (two 4-to-1 multiplexers each) = eight output bits; S1 S0 on pins 2 and 14 of every chip.</li>
+<li>Eight-function shifter: eight <strong>74LS151</strong>, one per output bit, wired from the table above.</li>
+</ul>
+<p><span class="bstage tr">Build with transistors</span></p>
+<ul>
+<li>One 4-to-1 multiplexer per bit (about 32 transistors) × 8 ≈ <strong>256 transistors</strong> for the four-function shifter. Build one bit, test all four functions, then copy it.</li>
+</ul></div></article>
+<article class="step" id="b-proc8"><h3><a href="#b-proc8">13. The 8-bit manual processor</a></h3><div class="prose"><p><span class="bstage th">Theory</span></p>
+<p><strong>What a processor is.</strong> Data and instructions are both binary numbers. Processing is a sequence of steps timed by a clock. The result is a binary number. The design follows the <strong>von Neumann architecture</strong> (1945): arithmetic units and registers, with one input stream for both data and instructions, working on 8-bit bytes like the processors of the 1970s. Its inputs are "data or instructions" (8 bits), its outputs a result (8 bits) and a carry, and an <strong>Operate</strong> input starts it.</p>
+<p><strong>The example program: (A + B) / 2.</strong> All numbers are 8 bits, so A + B must be less than 256.</p>
+<ol>
+<li>Put the first number on the input lines and store it in register A.</li>
+<li>Put the second number on the input lines and store it in register B.</li>
+<li>Set the arithmetic circuits to add A and B.</li>
+<li>Put the sum back into A.</li>
+<li>Set the shifter to shift A one place right.</li>
+<li>Put the result into the output register RES.</li>
+</ol>
+<p>A processor is a sequential circuit. From the example it needs registers <strong>A</strong> and <strong>B</strong> (input data), <strong>RES</strong> (result), <strong>C</strong> (one-bit carry) and <strong>IR</strong> (the instruction), an <strong>8-bit adder</strong> (the ALU) and an <strong>8-bit shifter</strong>.</p>
+<p><strong>Data path diagram.</strong> It shows only which transfers are possible, not when they happen. The arithmetic and shifting are combinational (no extra registers), the IR bits control them, and the processor cannot work on the result register again.</p>
+<figure class="fig"><button type="button" class="zoom" aria-label="Enlarge: The complete 8-bit data path with every control line"><img src="images/diagrams/theory/th-14-datapath8-control.svg" alt="The complete 8-bit data path with every control line" loading="lazy"></button><figcaption>The complete 8-bit data path with every control line</figcaption></figure>
+<ul>
+<li><strong>A, B, IR and RES</strong> are plain 8-bit registers (8 D flip-flops, one clock). <strong>C</strong> is a single D flip-flop.</li>
+<li>The boxes marked MUX are multiplexers, which you can think of as switches. The one in front of the ALU's carry in is a single switch (R = A·C′ + B·C); the ones in front of A and RES are eight switches on one control line.</li>
+<li>The shifter's carry in is tied to 0.</li>
+</ul>
+<p class="sub"><strong>Instruction format (the IR):</strong></p>
+<div class="tablewrap"><table><thead><tr><th>IR7</th><th>IR6 IR5 IR4</th><th>IR3</th><th>IR2</th><th>IR1</th><th>IR0</th></tr></thead><tbody><tr><td>UN</td><td>F/ALU-SHIFT</td><td>UN</td><td>S/R</td><td>S/C</td><td>S/A</td></tr></tbody></table></div>
+<ul>
+<li><strong>S/A (IR0):</strong> input to register A. 0 = shifter output (the fed-back result), 1 = Data In.</li>
+<li><strong>S/C (IR1):</strong> the ALU's carry in. 0 = logic 1, 1 = the C register.</li>
+<li><strong>S/R (IR2):</strong> input to RES. 0 = shifter, 1 = ALU.</li>
+<li><strong>F/ALU-SHIFT (IR6–IR4):</strong> the function of both the ALU (module 11 table) and the shifter (module 12 table: 000 no shift, 001 rotate left, …).</li>
+<li><strong>IR3 and IR7</strong> are unused, kept for later.</li>
+</ul>
+<p><strong>Execution cycle.</strong> Every instruction takes <strong>five steps</strong>, and an outside program puts the right byte on the Data In lines at each step:</p>
+<ol>
+<li>Load IR.</li>
+<li>Load A.</li>
+<li>Load B and C.</li>
+<li>Load IR.</li>
+<li>Load RES and C.</li>
+</ol>
+<p>So the program in memory is groups of five bytes: operation code 1, data 1, data 2, operation code 2, unused.</p>
+<p><strong>The controller</strong> is a five-state synchronous circuit plus an idle state 0. Input 1 = operate, 0 = idle.</p>
+<figure class="fig"><button type="button" class="zoom" aria-label="Enlarge: Controller state diagram, state code, output logic, next-state equations and clock gating"><img src="images/diagrams/theory/th-15-controller8.svg" alt="Controller state diagram, state code, output logic, next-state equations and clock gating" loading="lazy"></button><figcaption>Controller state diagram, state code, output logic, next-state equations and clock gating</figcaption></figure>
+<div class="tablewrap"><table><thead><tr><th>Operate</th><th>State</th><th>Q2 Q1 Q0</th><th>Next</th><th>D2 D1 D0</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>000</td><td>0</td><td>000</td></tr><tr><td>0</td><td>1</td><td>001</td><td>0</td><td>000</td></tr><tr><td>0</td><td>2</td><td>100</td><td>0</td><td>000</td></tr><tr><td>0</td><td>3</td><td>010</td><td>0</td><td>000</td></tr><tr><td>0</td><td>4</td><td>101</td><td>0</td><td>000</td></tr><tr><td>0</td><td>5</td><td>110</td><td>0</td><td>000</td></tr><tr><td>0</td><td>6 (unused)</td><td>011</td><td>×</td><td>×××</td></tr><tr><td>0</td><td>7 (unused)</td><td>111</td><td>×</td><td>×××</td></tr><tr><td>1</td><td>0</td><td>000</td><td>1</td><td>001</td></tr><tr><td>1</td><td>1</td><td>001</td><td>2</td><td>100</td></tr><tr><td>1</td><td>2</td><td>100</td><td>3</td><td>010</td></tr><tr><td>1</td><td>3</td><td>010</td><td>4</td><td>101</td></tr><tr><td>1</td><td>4</td><td>101</td><td>5</td><td>110</td></tr><tr><td>1</td><td>5</td><td>110</td><td>1</td><td>001</td></tr><tr><td>1</td><td>6 (unused)</td><td>011</td><td>×</td><td>×××</td></tr><tr><td>1</td><td>7 (unused)</td><td>111</td><td>×</td><td>×××</td></tr></tbody></table></div>
+<ul>
+<li>Output logic (the state code was chosen to make this small): <strong>ClkA = Q2·Q1′·Q0′, ClkB = Q2′·Q1, ClkC = Q1, ClkIR = Q0, ClkR = Q2·Q1</strong>.</li>
+<li>Next-state logic from the maps (I = operate): <strong>D2 = I·(Q0 + Q2′·Q1), D1 = I·Q2·Q1′, D0 = I·(Q1 + Q2′·Q0′)</strong>.</li>
+<li>Don't-care check: 011 and 111 go to 0 when idle and to state 4 (101) when operating. Setting OPERATE to 0 always drops the machine into IDLE, which is what we want at switch-on.</li>
+</ul>
+<p><strong>Gating the clock.</strong> Each register must get a clock edge only in its own step, so the system clock is gated: for A, (Q2·Q1′·Q0′) AND clock. But then the state register and the processor registers change on the <strong>same</strong> edge, which is a race. The fix: the state register changes on the <strong>falling</strong> edge, and the processor registers on the next <strong>rising</strong> edge. A NAND gate instead of the AND does exactly that.</p>
+<p class="sub"><strong>Running (A + B)/2 takes two execution cycles:</strong></p>
+<div class="tablewrap"><table><thead><tr><th>Step</th><th>Data In</th><th>What happens</th></tr></thead><tbody><tr><td>0</td><td>–</td><td>OPERATE = 0: the processor goes IDLE.</td></tr><tr><td>1</td><td><code>x000xxx1</code>, OPERATE = 1</td><td>IR loaded. ALU output and Cout = 0; Sel A picks Data In.</td></tr><tr><td>2</td><td>number A</td><td>IR0 = 1, so A ← Data In.</td></tr><tr><td>3</td><td>number B</td><td>B ← Data In; C ← 0.</td></tr><tr><td>4</td><td><code>x011x11x</code></td><td>IR loaded. ALU = A plus B; Sel RES = ALU; Sel C picks C, so Cin = 0.</td></tr><tr><td>5</td><td>–</td><td>RES ← A + B; C shows any overflow.</td></tr><tr><td>1</td><td><code>x011x110</code></td><td>IR loaded. ALU still A plus B; Sel A and Sel RES pick the ALU result.</td></tr><tr><td>2</td><td>–</td><td>A ← A + B.</td></tr><tr><td>3</td><td>–</td><td>B gets whatever is on Data In (not used); C ← ALU carry again.</td></tr><tr><td>4</td><td><code>x110x0xx</code></td><td>IR loaded. Shifter = arithmetic shift right; Sel RES = shifter.</td></tr><tr><td>5</td><td>–</td><td>RES ← (A + B)/2. The carry is not needed (it is 0).</td></tr></tbody></table></div>
+<p>Then set OPERATE = 0 to stop.</p>
+<div class="widget" data-w="anim-exec8"></div>
+<p><span class="bstage ic">Build with ICs</span></p>
+<ol>
+<li>Registers A, B, RES and IR: two 74LS173 each (module 9). C: one flip-flop of a 74LS74.</li>
+<li>ALU: the 8-bit ALU from module 11 (or two 74LS283 + two 74LS86 for add/subtract only).</li>
+<li>Shifter: module 12 (or leave it out at first and only add).</li>
+<li>Sel A and Sel RES: two 74LS157 each (8 bits). Sel Cin: one 74LS157 gate.</li>
+<li>Data In: 8 DIP switches with 10 kΩ pull-downs. Data Out: 8 LEDs on RES.</li>
+<li>Controller: three D flip-flops (74LS74 × 2) clocked on the falling edge (put a 74LS04 on their clock), a 74LS08/74LS32 pair for the D equations, and 74LS00 NAND gates for the five gated clocks.</li>
+<li>First run it fully by hand: give each register's clock its own push button and follow the table above. Then add the controller.</li>
+</ol>
+<p><span class="bstage tr">Build with transistors</span></p>
+<p>Every block above has a transistor version in modules 4–12. A full transistor build is several thousand transistors, so do it block by block: one register bit, then one ALU bit, then one multiplexer bit, and test each against the same block made from chips.</p></div></article>
+<article class="step" id="b-ram"><h3><a href="#b-ram">14. Memory and the fetch cycle</a></h3><div class="prose"><p><span class="bstage th">Theory</span></p>
+<p><strong>One-bit memory.</strong> A D flip-flop stores one bit. To use many of them as memory, each needs a unique <strong>address</strong> (a binary number), and a <strong>decoder</strong> picks it out.</p>
+<figure class="fig"><button type="button" class="zoom" aria-label="Enlarge: A 1-bit static RAM cell, tri-state buffers and the 2-D layout of a RAM chip"><img src="images/diagrams/theory/th-16-ram.svg" alt="A 1-bit static RAM cell, tri-state buffers and the 2-D layout of a RAM chip" loading="lazy"></button><figcaption>A 1-bit static RAM cell, tri-state buffers and the 2-D layout of a RAM chip</figcaption></figure>
+<p><strong>1-bit static RAM cell:</strong> the address goes into a decoder, whose output selects the cell. <strong>Write:</strong> (NOT Read) AND Clock AND select clocks the flip-flop, which stores Data in. <strong>Read:</strong> Q AND Read AND select goes, through an OR, to Data out. Reading is combinational; writing is sequential, and the address and data must be correct when the clock pulse arrives. RAM built like this is <strong>static RAM</strong>; it is big, so it is used only where speed matters.</p>
+<p><strong>Buses</strong> are data highways shared by many circuits: the <strong>address bus</strong>, the <strong>data bus</strong> (grouped into bytes or words) and the <strong>control bus</strong> (read, clock).</p>
+<p><strong>Bi-directional data bus.</strong> In a simple processor data never goes in and out at the same moment, so one bus can do both, which makes the memory smaller. But two ordinary gates driving one wire can fight (one pulling to 1, one to 0: a collision). The answer is the <strong>tri-state buffer</strong>: control C = 0, the output follows the input; C = 1, the output is disconnected. Many sources can share a line as long as only one has C = 0 at a time, and a demultiplexer makes the C lines.</p>
+<p><strong>Physical layout.</strong> A chip is laid out in two dimensions: a row decoder and a column decoder, and a cell is enabled only where its row <strong>and</strong> column are both 1. A 256-bit RAM uses two 4-to-16 decoders. Every cell shares the read/write and data lines, and the data line goes out through a two-way tri-state buffer that only opens when the chip is enabled, so several chips can share a bus.</p>
+<p><strong>Problem from the lecture (with its answers):</strong> with a 32-bit address bus, how many bits and bytes can be addressed, and what size are the row and column decoders? 2³² addresses = <strong>4 GB</strong>; every bit of a byte has the same address, so again <strong>4 GB</strong>; the decoders are both <strong>16 to 64K</strong>, because (64K)² = 4 G.</p>
+<figure class="fig"><button type="button" class="zoom" aria-label="Enlarge: PC, MAR and MDR connect the processor to memory; the three fetch steps"><img src="images/diagrams/theory/th-17-memory-and-fetch.svg" alt="PC, MAR and MDR connect the processor to memory; the three fetch steps" loading="lazy"></button><figcaption>PC, MAR and MDR connect the processor to memory; the three fetch steps</figcaption></figure>
+<p><strong>Connecting RAM to the processor</strong> needs two registers:</p>
+<ul>
+<li><strong>MAR</strong> (memory address register): the address to read or write.</li>
+<li><strong>MDR</strong> (memory data register, or MBR, memory buffer register): data read from memory, and sometimes data to write.</li>
+</ul>
+<p>And two more to run a program:</p>
+<ul>
+<li><strong>PC</strong> (program counter): the address of the next instruction.</li>
+<li><strong>IR</strong> (instruction register): the instruction being executed.</li>
+</ul>
+<p>On the processor side a multiplexer feeds the PC (from the processor, or PC + 1) and another feeds the MAR (from the PC or from the processor). A tri-state buffer puts processor data onto the bus, and the MDR feeds the IR and the other registers.</p>
+<p><strong>The fetch cycle</strong> gets the next instruction into IR in three register transfers:</p>
+<div class="formula">MAR ← PC;   MDR ← RAM[MAR], PC ← PC + 1;   IR ← MDR</div>
+<p>The second step does two transfers at once. Each register transfer needs two things: set the multiplexers for the path, and give the registers that load a falling clock edge. A synchronous controller does both, and the clocks are made by gating the system clock (clock-control logic NANDed with the system clock). The fetch controller goes Execute → LOAD MAR → LOAD MDR → LOAD IR → Execute; in practice "execute" takes more than one state.</p>
+<div class="widget" data-w="anim-fetch"></div>
+<p><span class="bstage ic">Build with ICs</span></p>
+<p>This is how Ben Eater's 8-bit computer does it:</p>
+<ol>
+<li><strong>RAM:</strong> two <strong>74LS189</strong> (16 words × 4 bits each, outputs inverted): address A0–A3 on pins 1, 15, 14, 13; data in on 4, 6, 10, 12; inverted data out on 5, 7, 9, 11 (add a 74LS04 to un-invert); chip select pin 2 and write enable pin 3 (both active low); VCC 16, GND 8.</li>
+<li><strong>MAR:</strong> a 74LS173 (4 bits) on the address pins, with a 74LS157 to choose between the MAR and manual address switches.</li>
+<li><strong>PC:</strong> a <strong>74LS161</strong> 4-bit counter (CLK 2, outputs QA–QD on 14–11, ENP 7 and ENT 10 = count enable, LOAD′ 9 for jumps, CLR′ 1).</li>
+<li><strong>Bus:</strong> a <strong>74LS245</strong> (tri-state, VCC 20, GND 10, OE′ 19, DIR 1) for every register that talks to the bus.</li>
+<li><strong>IR:</strong> two 74LS173.</li>
+<li>Step the fetch by hand: CO + MI (PC out, MAR in), then RO + II (RAM out, IR in) + CE (count). This is the lecture's fetch cycle in Ben's control-line names.</li>
+</ol>
+<p><span class="bstage tr">Build with transistors</span></p>
+<p>One memory bit is a D flip-flop plus its write AND and read AND: about <strong>30 transistors</strong>. A 16 × 8 memory would need about 3,800, which is why even transistor builds use a RAM chip here. Build one or two cells from transistors to see how they work.</p></div></article>
+<article class="step" id="b-proc32"><h3><a href="#b-proc32">15. The 32-bit processor</a></h3><div class="prose"><p><span class="bstage th">Theory</span></p>
+<p><strong>Why the 8-bit machine is not enough.</strong> Joining the manual processor to RAM removes RES (results go straight to memory), but:</p>
+<ul>
+<li>every byte that used to come from the Data In lines must now be fetched, and each fetch takes 3 states, so the controller needs <strong>17 states</strong> instead of 5;</li>
+<li>the result needs an address. Adding it as a fifth byte means another fetch (<strong>20 states</strong>); getting it from the MDR into the MAR means going through A, destroying the result; loading the MAR before the calculation takes two more states (<strong>22 states</strong>). Slow!</li>
+</ul>
+<p><strong>How to speed it up:</strong> make every bus <strong>32 bits</strong> (four times as much per step); add <strong>local registers</strong> for partial results; use as few execution states as possible; drop the elaborate carry by using big integers; and give memory separate <strong>data in</strong> and <strong>data out</strong> buses.</p>
+<figure class="fig"><button type="button" class="zoom" aria-label="Enlarge: The 32-bit processor with every register and control line"><img src="images/diagrams/theory/th-18-datapath32.svg" alt="The 32-bit processor with every register and control line" loading="lazy"></button><figcaption>The 32-bit processor with every register and control line</figcaption></figure>
+<p><strong>Registers:</strong> R0–R6 are for the programmer. A, B, PC, MAR, MDR, IR and C belong to the hardware designer. Most arithmetic no longer needs a carry in, so the controller sets the ALU's carry in directly (F5), for example for an increment.</p>
+<p><strong>Problem from the lecture:</strong> how do you swap R0 and R1? A ← R0; then R1 ← A and A ← R1 <strong>at the same time</strong>; then R0 ← A.</p>
+<p><strong>Control lines:</strong> clocks C0–C6 = R0–R6, C7 = A, C8 = B, C9 = C, C10 = PC, C11 = MAR, C12 = IR, C13 = memory write, C14 = MDR. Functions F2 F1 F0 = ALU, F4 F3 = shifter, F5 = ALU carry in. Selects S2 S1 S0 = register multiplexer (R0–R6 or the bus), S3 = PC multiplexer (bus or incrementer), S6 S5 S4 = internal bus multiplexer.</p>
+<p><strong>The instructions</strong> are a compromise: programmers want few, powerful instructions; hardware designers want simple ones that take few clock pulses.</p>
+<figure class="fig"><button type="button" class="zoom" aria-label="Enlarge: The three instruction formats and the bit mask"><img src="images/diagrams/theory/th-19-instruction-formats.svg" alt="The three instruction formats and the bit mask" loading="lazy"></button><figcaption>The three instruction formats and the bit mask</figcaption></figure>
+<ul>
+<li>Up to 255 instructions, so the <strong>top 8 bits (31–24)</strong> are the opcode.</li>
+<li>The next <strong>4 bits (23–20)</strong> are the destination register Rdest (only 22–20 are used with 7 registers).</li>
+<li><strong>Memory reference</strong> (LOAD Reg, Address; STORE Reg, Address; JUMP Address; CALL Reg, Address): the address is the bottom <strong>20 bits</strong>. The <strong>bit mask</strong> turns it into a 32-bit number by forcing bits 31–20 to 0.</li>
+<li><strong>Indirect</strong> (LOADINDIRECT Reg1, Reg2; STOREINDIRECT Reg1, Reg2; JUMPINDIRECT Reg; CALLINDIRECT Reg1, Reg2): 20 bits only reach 1M words, so the full 32-bit address is kept in a register, named in bits 19–16 (Rsrc). Slower, but easier for programmers.</li>
+<li><strong>One register:</strong> CLEAR, INC, DEC, COMP (complement), ASL, ASR, ROR (Rdest), and RETURN.</li>
+<li><strong>Two registers:</strong> MOVE, ADD, SUBTRACT, AND, OR, XOR, COMPARE (Rdest, Rsrc). COMPARE subtracts without storing the result.</li>
+<li><strong>No register:</strong> SKIPPOSITIVE and SKIPNEGATIVE (after an arithmetic or compare), SKIP and NOP.</li>
+<li><strong>Input and output</strong> use LOAD and STORE: disks, serial ports and so on can be read and written as if they were memory.</li>
+</ul>
+<p>The lecture gives no numbers for the opcodes; the 8-to-256 decoder simply has one output line per instruction.</p>
+<p><strong>Register transfers.</strong> These are the formal specification of the controller. The fetch is always the same; the MDR is the only register on the memory's data-out bus:</p>
+<div class="formula">F1: MAR ← PC; PC ← PC + 1     F2: MDR ← Memory     F3: IR ← MDR</div>
+<p>After F3 the instruction is in both IR and MDR.</p>
+<div class="tablewrap"><table><thead><tr><th>Instruction</th><th>Cycle</th><th>Transfers</th><th>Path</th></tr></thead><tbody><tr><td>LOAD Rdest, Address</td><td>E1</td><td>MAR ← MDR</td><td>via the bit mask</td></tr><tr><td></td><td>E2</td><td>MDR ← Memory</td><td></td></tr><tr><td></td><td>E3</td><td>Rdest ← MDR</td><td>no mask</td></tr><tr><td>STORE Rdest, Address</td><td>E1</td><td>MAR ← MDR; A ← Rdest</td><td>via the bit mask</td></tr><tr><td></td><td>E2</td><td>Memory ← A</td><td>shifter (unchanged)</td></tr><tr><td>JUMP Address</td><td>E1</td><td>PC ← MDR</td><td>via the bit mask</td></tr><tr><td>CALL Rdest, Address</td><td>E1</td><td>PC ← PC + 1</td><td></td></tr><tr><td></td><td>E2</td><td>Rdest ← PC</td><td></td></tr><tr><td></td><td>E3</td><td>PC ← MDR</td><td>via the bit mask</td></tr><tr><td>LOADINDIRECT Rdest, Rsrc</td><td>E1</td><td>A ← Rsrc</td><td></td></tr><tr><td></td><td>E2</td><td>MAR ← A</td><td></td></tr><tr><td></td><td>E3</td><td>MDR ← Memory</td><td></td></tr><tr><td></td><td>E4</td><td>Rdest ← MDR</td><td>no mask</td></tr><tr><td>STOREINDIRECT Rdest, Rsrc</td><td>E1</td><td>A ← Rsrc</td><td></td></tr><tr><td></td><td>E2</td><td>MAR ← A; A ← Rdest</td><td>via the shifter</td></tr><tr><td></td><td>E3</td><td>Memory ← A</td><td>via the shifter</td></tr><tr><td>JUMPINDIRECT Rsrc</td><td>E1</td><td>A ← Rsrc</td><td></td></tr><tr><td></td><td>E2</td><td>PC ← A</td><td>via the shifter</td></tr><tr><td>CALLINDIRECT Rdest, Rsrc</td><td>E1</td><td>PC ← PC + 1; A ← Rsrc</td><td></td></tr><tr><td></td><td>E2</td><td>Rdest ← PC</td><td></td></tr><tr><td></td><td>E3</td><td>PC ← A</td><td>via the shifter</td></tr><tr><td>MOVE Rdest, Rsrc</td><td>E1</td><td>A ← Rsrc</td><td></td></tr><tr><td></td><td>E2</td><td>Rdest ← Shifter</td><td>shifter (unchanged)</td></tr><tr><td>ADD Rdest, Rsrc</td><td>E1</td><td>A ← Rsrc</td><td></td></tr><tr><td></td><td>E2</td><td>B ← Rdest</td><td></td></tr><tr><td></td><td>E3</td><td>Rdest ← ALUres; C ← ALUcout</td><td>ALU = A + B, Cin = 0</td></tr><tr><td>COMPARE Rdest, Rsrc</td><td>E1</td><td>A ← Rsrc</td><td></td></tr><tr><td></td><td>E2</td><td>B ← Rdest</td><td></td></tr><tr><td></td><td>E3</td><td>C ← ALUcout</td><td>ALU = A − B, Cin = 0</td></tr><tr><td>CLEAR Rdest</td><td>E1</td><td>Rdest ← ALUres</td><td>ALU = zero out</td></tr><tr><td>INC Rdest</td><td>E1</td><td>A ← Rdest</td><td></td></tr><tr><td></td><td>E2</td><td>B ← ALUres</td><td>ALU = zero out</td></tr><tr><td></td><td>E3</td><td>Rdest ← ALUres; C ← ALUcout</td><td>ALU = A + B, Cin = 1</td></tr><tr><td>DEC Rdest</td><td>E1</td><td>A ← Rdest</td><td></td></tr><tr><td></td><td>E2</td><td>B ← ALUres</td><td>ALU = −1 out</td></tr><tr><td></td><td>E3</td><td>Rdest ← ALUres; C ← ALUcout</td><td>ALU = A + B, Cin = 0</td></tr><tr><td>COMP Rdest</td><td>E1</td><td>A ← Rdest</td><td></td></tr><tr><td></td><td>E2</td><td>B ← ALUres</td><td>ALU = −1 out</td></tr><tr><td></td><td>E3</td><td>Rdest ← ALUres</td><td>ALU = A XOR B</td></tr><tr><td>ASL Rdest</td><td>E1</td><td>A ← Rdest</td><td></td></tr><tr><td></td><td>E2</td><td>Rdest ← Shifter</td><td>shifter (arithmetic left)</td></tr><tr><td>RETURN Rdest</td><td>E1</td><td>A ← Rdest</td><td></td></tr><tr><td></td><td>E2</td><td>PC ← Shifter</td><td>shifter (unchanged)</td></tr><tr><td>SKIP</td><td>E1</td><td>PC ← PC + 1</td><td></td></tr></tbody></table></div>
+<p>SUBTRACT, AND, OR and XOR follow ADD with their own ALU function; ASR and ROR follow ASL. The conditional skips also take one cycle and add 1 to the PC depending on the carry. NOP has no execute cycle at all.</p>
+<div class="widget" data-w="anim-instr32"></div>
+<p><strong>Designing the controller.</strong> The states are F1, F2, F3 and E1–E4. The problem is the input: a combinational circuit makes one signal <strong>C</strong>: 1 = go on to the next execute state, 0 = finished, fetch the next instruction. Its inputs are the opcode bits and the state.</p>
+<figure class="fig"><button type="button" class="zoom" aria-label="Enlarge: Controller states, state code and next-state logic"><img src="images/diagrams/theory/th-20-controller32.svg" alt="Controller states, state code and next-state logic" loading="lazy"></button><figcaption>Controller states, state code and next-state logic</figcaption></figure>
+<ul>
+<li>An <strong>8-to-256 decoder</strong> on IR31–IR24 gives one line per instruction. Instructions with the same sequence are grouped: <strong>ADDS = ADD + SUBTRACT + AND + OR + XOR, SHIFTS = ASL + ASR + ROR, SKIPS = SKIP + SKIPPOSITIVE + SKIPNEGATIVE</strong>.</li>
+<li>Seven states need three flip-flops: F1 = 000, F2 = 011, F3 = 001, E1 = 010, E2 = 100, E3 = 110, E4 = 111 (101 unused). A <strong>3-to-8 decoder</strong> gives one line per state.</li>
+<li>The machine returns to F1 after E2 for the two-cycle instructions: (E2·(RETURN + SHIFTS + MOVE + JUMPINDIRECT))′, and so on for every state:</li>
+</ul>
+<div class="formula">C = (F3·NOP)′ · (E1·(SKIPS + CLEAR + JUMP))′ · (E2·(RETURN + SHIFTS + MOVE + JUMPINDIRECT))′ · (E3·(COMP + DEC + INC + COMPARE + ADDS + STOREINDIRECT + LOAD))</div>
+<p>(As written on the slide. Following its own pattern, the last bracket should also be inverted, and STORE belongs with the two-cycle group and CALL, CALLINDIRECT with the three-cycle group, as the tables above show.)</p>
+<div class="tablewrap"><table><thead><tr><th>C</th><th>State</th><th>Q2 Q1 Q0</th><th>Next</th><th>D2 D1 D0</th></tr></thead><tbody><tr><td>0</td><td>F1</td><td>000</td><td>F2</td><td>011</td></tr><tr><td>0</td><td>F2</td><td>011</td><td>F3</td><td>001</td></tr><tr><td>0</td><td>F3</td><td>001</td><td>F1</td><td>000</td></tr><tr><td>0</td><td>E1</td><td>010</td><td>F1</td><td>000</td></tr><tr><td>0</td><td>E2</td><td>100</td><td>F1</td><td>000</td></tr><tr><td>0</td><td>E3</td><td>110</td><td>F1</td><td>000</td></tr><tr><td>0</td><td>E4</td><td>111</td><td>F1</td><td>000</td></tr><tr><td>1</td><td>F1</td><td>000</td><td>F2</td><td>011</td></tr><tr><td>1</td><td>F2</td><td>011</td><td>F3</td><td>001</td></tr><tr><td>1</td><td>F3</td><td>001</td><td>E1</td><td>010</td></tr><tr><td>1</td><td>E1</td><td>010</td><td>E2</td><td>100</td></tr><tr><td>1</td><td>E2</td><td>100</td><td>E3</td><td>110</td></tr><tr><td>1</td><td>E3</td><td>110</td><td>E4</td><td>111</td></tr><tr><td>1</td><td>E4</td><td>111</td><td>F1</td><td>000</td></tr></tbody></table></div>
+<p>From the maps: <strong>D2 = C·Q2·Q1′ + C·Q1·Q0′, D1 = C·Q1′ + C·Q2·Q0′ + Q2′·Q1′·Q0′, D0 = Q2′·Q1′·Q0′ + Q2′·Q1·Q0 + C·Q2·Q1·Q0′</strong>. Using the decoded state lines it simplifies further (the slide gives D0 = F1 + F2 + C·E3). The circuit starts safely, and a reset button would be added anyway.</p>
+<p><strong>Output logic.</strong> The inputs are the state and at least the top 16 instruction bits; the outputs are the clocks, function selects and multiplexer selects. That is 28 design problems with 17 inputs each, far too big for Karnaugh maps, so it is done with Boolean algebra straight from the tables. Until now every design was a <strong>Moore</strong> machine (outputs from the state only, safer against spikes); the processor must be a <strong>Mealy</strong> machine, because its outputs depend on which instruction is running.</p>
+<figure class="fig"><button type="button" class="zoom" aria-label="Enlarge: Register selector circuit and the control equations"><img src="images/diagrams/theory/th-21-control-logic32.svg" alt="Register selector circuit and the control equations" loading="lazy"></button><figcaption>Register selector circuit and the control equations</figcaption></figure>
+<ul>
+<li><strong>Clocks:</strong> each register's clock is (condition) NANDed with the system clock. CMAR = F1 + E1·(LOAD + STORE) + E2·(LOADINDIRECT + STOREINDIRECT); since the MAR only has to be right just before the MDR loads, it can take extra pulses: <strong>CMAR = F1 + E1 + E2</strong>. CMDR = F2 + E2·LOAD + E3·LOADINDIRECT, simplified to <strong>CMDR = F2 + E2·LOAD + E3</strong> (CALL needs the MDR loaded in F2 until cycle 3, and only LOADINDIRECT uses it after E3).</li>
+<li><strong>Destination register:</strong> CRdest = E4 + E3·(LOAD + ADDS + ONE) + E2·(SHIFTS + MOVE + CALL + CALLINDIRECT) + E1·CLEAR, where ONE = all one-register instructions. A decoder on IR22–IR20, enabled by (system clock NAND CRdest), sends the pulse to one of c0–c6.</li>
+<li><strong>Shifter:</strong> default "no action". f4 f3 = 00 none, 01 ASL, 10 ASR, 11 ROR, so <strong>f4 = ASR + ROR, f3 = ASL + ROR</strong>.</li>
+<li><strong>ALU:</strong></li>
+</ul>
+<div class="tablewrap"><table><thead><tr><th>When</th><th>Function</th><th>f2 f1 f0</th></tr></thead><tbody><tr><td>default</td><td>zero</td><td>000</td></tr><tr><td>unused</td><td>B − A</td><td>001</td></tr><tr><td>E3·(SUBTRACT + COMPARE)</td><td>A − B</td><td>010</td></tr><tr><td>E3·(DEC + INC + ADD)</td><td>A plus B</td><td>011</td></tr><tr><td>E3·COMP</td><td>A ⊕ B</td><td>100</td></tr><tr><td>E3·OR</td><td>A OR B</td><td>101</td></tr><tr><td>E3·AND</td><td>A AND B</td><td>110</td></tr><tr><td>E2·(DEC + COMP)</td><td>−1</td><td>111</td></tr></tbody></table></div>
+<p><strong>f2 = E3·(COMP + OR + AND) + E2·(COMP + DEC); f1 = E3·(SUBTRACT + COMPARE + DEC + INC + ADD + AND) + E2·(COMP + DEC); f0 = E3·(DEC + INC + ADD + OR) + E2·(COMP + DEC)</strong>. Carry in: <strong>f5 = INC·E3</strong>. The carry out goes to the controller for the conditional skips.</p>
+<ul>
+<li><strong>Multiplexers:</strong></li>
+</ul>
+<div class="tablewrap"><table><thead><tr><th>Register MUX</th><th>s2 s1 s0</th><th>Bus MUX</th><th>s6 s5 s4</th><th>PC MUX</th><th>s3</th></tr></thead><tbody><tr><td>R0</td><td>000</td><td>Shifter</td><td>000</td><td>Bus</td><td>0</td></tr><tr><td>R1</td><td>001</td><td>ALU</td><td>001</td><td>Incrementer</td><td>1</td></tr><tr><td>R2</td><td>010</td><td>PC</td><td>010</td><td></td><td></td></tr><tr><td>R3</td><td>011</td><td>(unused)</td><td>011</td><td></td><td></td></tr><tr><td>R4</td><td>100</td><td>Mask</td><td>100</td><td></td><td></td></tr><tr><td>R5</td><td>101</td><td>MDR</td><td>101</td><td></td><td></td></tr><tr><td>R6</td><td>110</td><td>(unused)</td><td>110</td><td></td><td></td></tr><tr><td>Bus</td><td>111</td><td>(unused)</td><td>111</td><td></td><td></td></tr></tbody></table></div>
+<p>Bus: SPC = E2·(CALL + CALLINDIRECT); SALU = E1·CLEAR + (E2 + E3)·(INC + DEC + COMP) + E3·TWO; SMask = E1·(LOAD + JUMP + STORE) + E3·CALL; SMDR = E3·LOAD + E4; the shifter is the default. So <strong>s4 = SALU + SMDR, s5 = SPC, s6 = SMask + SMDR</strong>. Register select: SRsrc = E1·(INDIRECT + TWO), SBus = E2·ONE, SRdest = (SRsrc + SBus)′. PC: <strong>s3 = F1 + E1·(CALL + CALLINDIRECT)</strong>.</p>
+<p><strong>Improvements the lecture suggests:</strong> pack instructions on byte boundaries (the bottom 16 bits are usually empty); use the three spare bus-multiplexer inputs for a 16-bit multiplier, an incrementer and a decrementer; add a multiplexer so B can be loaded independently of A (many 3-cycle instructions become 2) or a path from the registers to the bus; and make the combinational logic as fast as possible, which needs transistor-level timing models.</p>
+<p><span class="bstage ic">Build with ICs</span></p>
+<p>The 32-bit machine is a design study, not a breadboard build: it would need dozens of 74LS173s, 74LS283s and 74LS151s. Build its ideas in 8 bits instead:</p>
+<ol>
+<li>Add <strong>general-purpose registers</strong> (more 74LS173 pairs) with a 74LS138 choosing which one loads, exactly like the register-transfer circuit in module 10.</li>
+<li>Use the <strong>opcode + register field</strong> idea for your own instruction set: 4 bits of opcode and 4 bits of address is how Ben Eater's 8-bit computer does it.</li>
+<li>Replace the gate-level output logic with <strong>EEPROMs</strong> (28C16): the address is the opcode + step number, and each data bit is one control line. This is the modern shortcut for the "28 design problems with 17 inputs".</li>
+</ol>
+<p><span class="bstage tr">Build with transistors</span></p>
+<p>Not practical for the whole machine (it would need tens of thousands). But every block in it is one you have already built from transistors: registers (module 9), multiplexers and decoders (module 10), the ALU (module 11) and the shifter (module 12). Build the <strong>controller's next-state logic</strong> (three flip-flops plus the D equations, about 120 transistors) to see the fetch–execute sequence step through F1, F2, F3, E1… on LEDs.</p></div></article>
 </section></main>
 </div>
 
@@ -1942,6 +2604,7 @@ $$('.widget[data-w]').forEach(el=>{const f=W[el.dataset.w];if(f)f(el)});
 <script src="views.js"></script>
 <script src="lab.js"></script>
 <script src="lab2.js"></script>
+<script src="notes.js"></script>
 <div id="google_translate_element" hidden></div>
 <script>
 // Language: English is the original; Sinhala and Tamil use Google's automatic translation.
