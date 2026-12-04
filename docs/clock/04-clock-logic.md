@@ -99,6 +99,43 @@ HIGH (above 3.5 V) and LOW (below 1.5 V).
 3. **Unused inputs.** The spare gates' inputs should be tied to ground or
    +5 V so they don't oscillate and waste power.
 
+## Wiring it with chips or with transistors
+
+Steps 30 and 31 of the
+[Instructable](https://www.instructables.com/Build-an-8-Bit-Computer-From-Transistors-Introduct/).
+In every diagram below, pins or wires with the same label connect together,
+and SELECT = 1 picks the astable clock, as in Ben Eater's design.
+
+**Gate symbols with chip pin numbers.** 74LS and 74HC parts share the same
+pinout, so these work for either family.
+
+![Clock logic with chip pin numbers](../../images/diagrams/clock/clock-9-clock-logic-chip-pins.svg)
+
+**Chip-level wiring, AND/OR/NOT version** (74xx04 + 74xx08 + 74xx32). Pin
+numbers match the gate-by-gate table above; the third inverter (pins 5 → 6)
+adds an inverted clock, CLK̅, for the control logic later.
+
+![Clock logic wired with 74xx04, 74xx08 and 74xx32](../../images/diagrams/clock/clock-11-clock-logic-ic-wiring.svg)
+
+**Chip-level wiring, NAND-only version** (two 74xx00). Gate ⑥ gives CLK̅
+for free.
+
+![NAND-only clock logic with two 74xx00 chips](../../images/diagrams/clock/clock-13-nand-version-ic-wiring.svg)
+
+**Built from BC547 transistors.** Every gate uses a 1 kΩ pull-up and a
+10 kΩ base resistor, the same values as the transistor gates in
+[transistors-and-gates.md](../basics/transistors-and-gates.md). Each AND is
+a NAND followed by a NOT and each OR is a NOR followed by a NOT, so every
+stage gives a full 0 V or about 5 V. The NAND-only version is the easier
+build: 11 transistors instead of 14.
+
+![NAND-only clock logic from 11 transistors](../../images/diagrams/clock/clock-14-nand-version-transistors.svg)
+
+![AND/OR/NOT clock logic from 14 transistors](../../images/diagrams/clock/clock-15-and-or-version-transistors.svg)
+
+A 1 kΩ pull-up can only drive a few gate inputs. When CLK feeds every
+register in the computer, buffer it or use the 74xx chips.
+
 ## Timing
 
 A 74HC gate at 5 V adds about **10 ns** of delay. The longest path, NOT → AND
