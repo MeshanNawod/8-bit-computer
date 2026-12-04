@@ -28,6 +28,7 @@ GROUPS = [
     ('ics', 'Integrated circuits and datasheets', 'Steps 32–35', [f'step-{i}' for i in range(32, 36)]),
     ('lab', 'Interactive lab', 'Circuit symbols, gates, potentiometers', ['lab-key', 'lab-gates', 'lab-pots']),
     ('course', 'Step by step to a processor', 'Following Dr. Erunika Dayaratna’s Computer Architecture lectures', ['c-path', 'roadmap', 'c-nand', 'c-kmap', 'c-time', 'c-latches', 'c-adders', 'c-sub', 'c-mux', 'c-decoder', 'c-compare', 'c-registers', 'c-alu', 'c-proc8', 'c-ram', 'c-proc32']),
+    ('guide', 'Build guide from the lecture notes', 'From one transistor to a processor: theory, then ICs, then transistors', ['b-start', 'b-switch', 'b-gates', 'b-kmap', 'b-latch', 'b-flipflop', 'b-counters', 'b-adder', 'b-4bit', 'b-registers', 'b-mux', 'b-alu', 'b-shifter', 'b-proc8', 'b-ram', 'b-proc32']),
 ]
 
 md = markdown.Markdown(extensions=['sane_lists'])
@@ -98,6 +99,12 @@ def parse_block(body):
             i += 1
             continue
         name, arg = m.group(1), m.group(2).strip()
+        if name == 'fig':
+            flush()
+            p, cap = [s.strip() for s in arg.split('|', 1)]
+            parts.append(f'<figure class="fig"><button type="button" class="zoom" aria-label="Enlarge: {html.escape(cap)}"><img src="{p}" alt="{html.escape(cap)}" loading="lazy"></button><figcaption>{html.escape(cap)}</figcaption></figure>')
+            i += 1
+            continue
         if name == 'img':
             p, cap = [s.strip() for s in arg.split('|', 1)]
             imgs.append((p, cap))
