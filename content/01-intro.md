@@ -125,6 +125,7 @@ A breadboard has metal strips hidden under the holes. Each column of 5 holes (a�
 @video https://youtu.be/PE-_rJqvDhQ | Breadboarding tips
 
 ## Step 7: The 4-pin Push Button {#step-7}
+@img images/instructable/push-button-pins.jpg | The 4-pin push button: pins 1–2 and 3–4 are always joined (image from the web)
 @img images/diagrams/basics/basics-5-push-button-inside.svg | Inside the 4-pin push button
 @img images/diagrams/basics/basics-6-push-button-pull-resistors.svg | Push button with pull resistors
 
@@ -162,6 +163,7 @@ Wire one side of the button to +5 V and the other side to the input. Then connec
 @video https://youtu.be/TTqoKcpIWkQ | Why use Resistors with Push buttons and how to use them without resistor with Arduino
 
 ## Step 10: Diode and Transistor Basics {#step-10}
+@img images/instructable/npn-pnp-symbols.jpg | NPN and PNP transistor symbols (image from the web)
 @img images/diagrams/basics/theory-1-diode-iv-curve.png | Diode I–V curve
 @img images/diagrams/basics/theory-2-transistor-input-curve.png | Transistor input curve
 @img images/diagrams/basics/theory-3-transistor-output-load-line.png | Transistor output curves and load line

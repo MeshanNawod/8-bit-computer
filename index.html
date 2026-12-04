@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://meshannawod.github.io/8-bit-computer/images/instructable/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#fbfaf8;--paper:#ffffff;--ink:#16171d;--ink2:#4a4c57;--muted:#7a7c88;--line:#e8e6e1;--soft:#f4f2ee;
@@ -38,7 +38,56 @@ img{max-width:100%;display:block}
 .bar .cta{background:var(--red);color:#fff;padding:7px 14px;border-radius:999px;font-weight:600;font-size:.88rem}
 .bar .cta:hover{background:var(--red2);text-decoration:none}
 .progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--red);width:0}
-@media(max-width:860px){.bar nav{display:none}.bar .cta{margin-left:auto}}
+.lang{display:flex;align-items:center;gap:6px;color:#c9cad3;font-size:.9rem}
+.lang select{width:auto;margin:0;background:#1d1f27;color:#fff;border:1px solid #3a3d4a;border-radius:999px;padding:5px 10px;font:600 .85rem Inter,"Noto Sans Sinhala","Noto Sans Tamil",sans-serif}
+@media(max-width:860px){.bar nav{display:none}.lang{margin-left:auto}.bar .cta{display:none}}
+html[lang=si] body,html[lang=ta] body{font-family:"Noto Sans Sinhala","Noto Sans Tamil",Inter,sans-serif}
+.mt-note{background:#fff7e0;border-bottom:1px solid #f0dca0;color:#6b4e00;font-size:.9rem;text-align:center;padding:8px 16px}
+.mt-note a{color:#6b4e00;font-weight:700;text-decoration:underline;cursor:pointer}
+iframe.skiptranslate,.goog-te-banner-frame,#goog-gt-tt,.goog-te-balloon-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd{display:none!important}
+body{top:0!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
+/* lab */
+.gategrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:14px}
+.gcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.gcard p{font-size:.85rem;color:var(--ink2);margin:6px 0 8px;line-height:1.45}
+.gtop{display:flex;justify-content:space-between;align-items:baseline}
+.gtop b{font-size:1.05rem}.gtop span{font:600 .72rem var(--mono);color:var(--muted)}
+.gexpr{font:600 .9rem var(--mono);color:var(--blue)}
+table.tt{width:auto;font:500 .82rem var(--mono);margin:6px 0 10px;border:1px solid var(--line)}
+table.tt th,table.tt td{padding:3px 10px;text-align:center}
+table.tt tr.cur td{background:#fde9e7;color:var(--red);font-weight:700}
+.potrow{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin:14px 0}
+.knob{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--muted);font-size:.78rem}
+.dial{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5b5f6d,#1d1f27);position:relative;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.dial i{position:absolute;left:30px;top:6px;width:4px;height:24px;background:#fff;border-radius:2px;transform-origin:2px 26px}
+.led.big i{width:34px;height:34px}
+.ledbig{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:.78rem}
+.ledbig i{width:42px;height:42px;border-radius:50% 50% 45% 45%;background:#d8d4cc;transition:.1s}
+.scope{width:100%;height:auto;border-radius:10px;display:block}
+input[type=range]{padding:0;accent-color:var(--red)}
+.region{min-width:220px}.region b{display:block;font-size:1.15rem}.region span{font-size:.85rem;color:var(--ink2)}
+.rbar{height:8px;background:var(--soft);border-radius:4px;margin:8px 0 4px;overflow:hidden}.rbar i{display:block;height:100%;background:var(--red)}
+.region small{color:var(--muted);font-size:.75rem}
+.meter{position:relative;height:28px;background:var(--soft);border-radius:8px;margin:12px 0;overflow:hidden}
+.meter i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#2a78d6,#ef4e45)}
+.meter b{position:absolute;right:10px;top:4px;font:700 .9rem var(--mono)}
+.ltabs{margin-top:6px}.ltabs .tog{font-size:.82rem;padding:6px 10px}
+.lgrid{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;margin-top:8px}
+.lin{margin-bottom:12px}.tog.clk[aria-pressed="true"]{background:var(--blue);border-color:var(--blue)}
+.bad{color:var(--red);font-size:.85rem;font-weight:600;margin:10px 0 0;max-width:320px}
+.wave{width:100%;max-width:640px;height:auto;margin-top:12px;background:#fbfaf8;border:1px solid var(--line);border-radius:8px}
+.addgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.adder4{font-family:var(--mono)}
+.arow{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}
+.arow>span{width:56px;color:var(--muted);font-size:.85rem}
+.arow em{font-style:normal;color:var(--ink2);margin-left:8px}
+.bit{width:38px;height:38px;border-radius:8px;border:1px solid #d9d6cf;background:#fff;font:700 1rem var(--mono);cursor:pointer}
+.bit[aria-pressed="true"]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.arow.carry i{width:38px;text-align:center;font-style:normal;font-size:.8rem;color:var(--muted)}.arow.carry i.on{color:var(--red);font-weight:700}
+.arow.carry{margin-left:46px}
+.arow.sum b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#e9e5de;font-size:1rem}
+.arow.sum b.on{background:var(--red2);color:#fff;box-shadow:0 0 12px rgba(255,107,94,.6)}
 
 /* hero */
 .hero{background:radial-gradient(1200px 500px at 80% 0,#2a1d22 0,transparent 60%),var(--dark);color:#fff;padding:64px 0 72px}
@@ -211,8 +260,10 @@ dialog .x{position:fixed;top:14px;right:14px;width:42px;height:42px;border-radiu
     <a href="#g-gates">Gates</a>
     <a href="#g-clock">Clock</a>
     <a href="#g-ics">ICs</a>
+    <a href="#g-lab">Lab</a>
     <a href="#files">Files</a>
   </nav>
+  <label class="lang"><span aria-hidden="true">🌐</span><select id="lang" aria-label="Language"><option value="en">English</option><option value="si">සිංහල</option><option value="ta">தமிழ்</option></select></label>
   <a class="cta" href="https://www.instructables.com/Build-an-8-Bit-Computer-From-Transistors-Introduct/" target="_blank" rel="noopener">Instructable ↗</a>
   <div class="progress" id="prog"></div>
 </div></div>
@@ -251,7 +302,8 @@ dialog .x{position:fixed;top:14px;right:14px;width:42px;height:42px;border-radiu
 <li class="tg"><a href="#g-basics">Know your components</a><ol><li><a href="#step-1"><span>1</span>How a Computer Is Built, Layer by Layer</a></li><li><a href="#step-2"><span>2</span>Know Your Components</a></li><li><a href="#step-3"><span>3</span>Resistor Colour Code</a></li><li><a href="#step-4"><span>4</span>Polarity: Finding + and −</a></li><li><a href="#step-5"><span>5</span>Circuit Symbols</a></li><li><a href="#step-6"><span>6</span>Breadboard and Jumper Wires</a></li><li><a href="#step-7"><span>7</span>The 4-pin Push Button</a></li><li><a href="#step-8"><span>8</span>Why a Capacitor Is Sometimes Added</a></li><li><a href="#step-9"><span>9</span>Why a Button Needs a Resistor</a></li><li><a href="#step-10"><span>10</span>Diode and Transistor Basics</a></li><li><a href="#step-11"><span>11</span>The LED: How Current Flows Through It</a></li><li><a href="#step-12"><span>12</span>Which Resistor Goes Where? (Read This First)</a></li></ol></li>
 <li class="tg"><a href="#g-gates">Parts 1–2: Switch and logic gates</a><ol><li><a href="#step-13"><span>13</span>Transistor Switch</a></li><li><a href="#step-14"><span>14</span>Transistor As a Switch: NPN and PNP</a></li><li><a href="#step-15"><span>15</span>From Switch to Logic Gate</a></li><li><a href="#step-16"><span>16</span>AND Gate</a></li><li><a href="#step-17"><span>17</span>Why Each Push Button Needs a Resistor to GND (Pull-Down)</a></li><li><a href="#step-18"><span>18</span>OR Gate</a></li><li><a href="#step-19"><span>19</span>NOT Gate (Inverter)</a></li></ol></li>
 <li class="tg"><a href="#g-clock">Part 3: The clock</a><ol><li><a href="#step-20"><span>20</span>The Clock: the Heartbeat of the Computer</a></li><li><a href="#step-21"><span>21</span>Meet the 555 Timer</a></li><li><a href="#step-22"><span>22</span>How R and C Set the Clock Speed</a></li><li><a href="#step-23"><span>23</span>Why the Extra Capacitors, and Why Pin 4 Goes to +5 V</a></li><li><a href="#step-24"><span>24</span>Clock Part 1A: the Astable 555 Timer (Automatic Clock)</a></li><li><a href="#step-25"><span>25</span>Clock Part 1B: Adding a Speed Knob</a></li><li><a href="#step-26"><span>26</span>Clock Part 2: the Monostable 555 (Manual Step Button)</a></li><li><a href="#step-27"><span>27</span>Clock Part 3: the Bistable 555 (Bounce-Free Mode Switch)</a></li><li><a href="#step-28"><span>28</span>Clock Part 4A: Putting the Clocks Together</a></li><li><a href="#step-29"><span>29</span>All Three 555s on One Board</a></li><li><a href="#step-30"><span>30</span>Clock Part 4B: Clock Logic</a></li><li><a href="#step-31"><span>31</span>Clock Selector and Halt Logic</a></li></ol></li>
-<li class="tg"><a href="#g-ics">Integrated circuits and datasheets</a><ol><li><a href="#step-32"><span>32</span>What Is an IC? (Integrated Circuits From A to Z)</a></li><li><a href="#step-33"><span>33</span>How to Find the Pins and Read the Part Number</a></li><li><a href="#step-34"><span>34</span>Biasing: Giving Every Part the Right Voltage</a></li><li><a href="#step-35"><span>35</span>How to Read a Datasheet</a></li></ol></li></ol>
+<li class="tg"><a href="#g-ics">Integrated circuits and datasheets</a><ol><li><a href="#step-32"><span>32</span>What Is an IC? (Integrated Circuits From A to Z)</a></li><li><a href="#step-33"><span>33</span>How to Find the Pins and Read the Part Number</a></li><li><a href="#step-34"><span>34</span>Biasing: Giving Every Part the Right Voltage</a></li><li><a href="#step-35"><span>35</span>How to Read a Datasheet</a></li></ol></li>
+<li class="tg"><a href="#g-lab">Interactive lab and what comes next</a><ol><li><a href="#lab-gates"><span>•</span>Every logic gate</a></li><li><a href="#lab-pots"><span>•</span>Potentiometer circuits</a></li><li><a href="#lab-latches"><span>•</span>Latches and flip-flops</a></li><li><a href="#lab-adders"><span>•</span>Adders</a></li><li><a href="#roadmap"><span>•</span>What&#x27;s next: the build plan</a></li></ol></li></ol>
   </aside>
   <button class="toc-btn" id="tocBtn" aria-controls="toc" aria-expanded="false">☰ Steps</button>
   <main><section class="group" id="g-start"><header class="ghead"><span class="gnum">The series, my files and the supplies</span><h2>Getting started</h2></header>
@@ -338,7 +390,7 @@ dialog .x{position:fixed;top:14px;right:14px;width:42px;height:42px;border-radiu
 <article class="step" id="step-5"><span class="snum">Step 5</span><h3><a href="#step-5">Circuit Symbols</a></h3><div class="gallery n1"><figure class="g-main"><button type="button" class="zoom" aria-label="Enlarge: Circuit symbols"><img src="images/diagrams/basics/basics-3-circuit-symbols.svg" alt="Circuit symbols" loading="lazy"></button><figcaption>Circuit symbols</figcaption></figure></div><div class="prose"><p>Circuit diagrams (schematics) use standard symbols instead of pictures. A dot means wires are joined; wires that cross without a dot are not connected.</p></div></article>
 <article class="step" id="step-6"><span class="snum">Step 6</span><h3><a href="#step-6">Breadboard and Jumper Wires</a></h3><div class="gallery n1"><figure class="g-main"><button type="button" class="zoom" aria-label="Enlarge: Breadboard and jumper wires"><img src="images/diagrams/basics/basics-4-breadboard-and-jumper-wires.svg" alt="Breadboard and jumper wires" loading="lazy"></button><figcaption>Breadboard and jumper wires</figcaption></figure></div><div class="prose"><p>A breadboard has metal strips hidden under the holes. Each column of 5 holes (a–e, or f–j) is one strip, and the long rails along the edges carry +5 V and GND. Use male–male jumpers or cut solid-core wire for neat connections.</p>
 <div class="chips"><a class="chip yt" href="https://youtu.be/NREtn59WPho" target="_blank" rel="noopener"><i>▶</i>How To Use a Breadboard - Breadboard Basics</a><a class="chip yt" href="https://youtu.be/PE-_rJqvDhQ" target="_blank" rel="noopener"><i>▶</i>Breadboarding tips</a></div></div></article>
-<article class="step" id="step-7"><span class="snum">Step 7</span><h3><a href="#step-7">The 4-pin Push Button</a></h3><div class="gallery n2"><figure class="g-main"><button type="button" class="zoom" aria-label="Enlarge: Inside the 4-pin push button"><img src="images/diagrams/basics/basics-5-push-button-inside.svg" alt="Inside the 4-pin push button" loading="lazy"></button><figcaption>Inside the 4-pin push button</figcaption></figure><figure class="g-thumb"><button type="button" class="zoom" aria-label="Enlarge: Push button with pull resistors"><img src="images/diagrams/basics/basics-6-push-button-pull-resistors.svg" alt="Push button with pull resistors" loading="lazy"></button><figcaption>Push button with pull resistors</figcaption></figure></div><div class="prose"><p>A push button is a momentary switch: it only connects while you hold it down. Inside are metal contacts that are pressed together when you push the button, letting current flow.</p>
+<article class="step" id="step-7"><span class="snum">Step 7</span><h3><a href="#step-7">The 4-pin Push Button</a></h3><div class="gallery n3"><figure class="g-main"><button type="button" class="zoom" aria-label="Enlarge: The 4-pin push button: pins 1–2 and 3–4 are always joined (image from the web)"><img src="images/instructable/push-button-pins.jpg" alt="The 4-pin push button: pins 1–2 and 3–4 are always joined (image from the web)" loading="lazy"></button><figcaption>The 4-pin push button: pins 1–2 and 3–4 are always joined (image from the web)</figcaption></figure><figure class="g-thumb"><button type="button" class="zoom" aria-label="Enlarge: Inside the 4-pin push button"><img src="images/diagrams/basics/basics-5-push-button-inside.svg" alt="Inside the 4-pin push button" loading="lazy"></button><figcaption>Inside the 4-pin push button</figcaption></figure><figure class="g-thumb"><button type="button" class="zoom" aria-label="Enlarge: Push button with pull resistors"><img src="images/diagrams/basics/basics-6-push-button-pull-resistors.svg" alt="Push button with pull resistors" loading="lazy"></button><figcaption>Push button with pull resistors</figcaption></figure></div><div class="prose"><p>A push button is a momentary switch: it only connects while you hold it down. Inside are metal contacts that are pressed together when you push the button, letting current flow.</p>
 <p class="sub"><strong>Four legs, but only one switch</strong></p>
 <p>The legs that face each other straight across the body (1–2 and 3–4) are always joined by a metal strip inside. Pressing the button links the two strips together. So electrically there are only two connections: the 1–2 side and the 3–4 side.</p>
 <p class="sub"><strong>Placing it on the breadboard</strong></p>
@@ -354,7 +406,7 @@ dialog .x{position:fixed;top:14px;right:14px;width:42px;height:42px;border-radiu
 <div class="chips"><a class="chip yt" href="https://youtu.be/L0MxGScnlaU" target="_blank" rel="noopener"><i>▶</i>Why Buttons Bounce and How to Fix It | Real Test</a></div></div></article>
 <article class="step" id="step-9"><span class="snum">Step 9</span><h3><a href="#step-9">Why a Button Needs a Resistor</a></h3><div class="gallery n1"><figure class="g-main"><button type="button" class="zoom" aria-label="Enlarge: Why a button needs a pull-down resistor"><img src="images/diagrams/basics/basics-10-why-pull-down-resistor.svg" alt="Why a button needs a pull-down resistor" loading="lazy"></button><figcaption>Why a button needs a pull-down resistor</figcaption></figure></div><div class="prose"><p>Wire one side of the button to +5 V and the other side to the input. Then connect that input to GND through a large resistor (10 kΩ). Without it, the input is floating: when the button is not pressed it is connected to nothing and reads 0 or 1 at random. The resistor holds the input LOW (0) until the button is pressed; then the input is connected to +5 V and reads HIGH (1). This is a pull-down resistor. A pull-up does the opposite. Because the resistor is large, only 5 V ÷ 10 kΩ = 0.5 mA flows when pressed.</p>
 <div class="chips"><a class="chip yt" href="https://youtu.be/TTqoKcpIWkQ" target="_blank" rel="noopener"><i>▶</i>Why use Resistors with Push buttons and how to use them without resistor with Arduino</a></div></div></article>
-<article class="step" id="step-10"><span class="snum">Step 10</span><h3><a href="#step-10">Diode and Transistor Basics</a></h3><div class="gallery n4"><figure class="g-main"><button type="button" class="zoom" aria-label="Enlarge: Diode I–V curve"><img src="images/diagrams/basics/theory-1-diode-iv-curve.png" alt="Diode I–V curve" loading="lazy"></button><figcaption>Diode I–V curve</figcaption></figure><figure class="g-thumb"><button type="button" class="zoom" aria-label="Enlarge: Transistor input curve"><img src="images/diagrams/basics/theory-2-transistor-input-curve.png" alt="Transistor input curve" loading="lazy"></button><figcaption>Transistor input curve</figcaption></figure><figure class="g-thumb"><button type="button" class="zoom" aria-label="Enlarge: Transistor output curves and load line"><img src="images/diagrams/basics/theory-3-transistor-output-load-line.png" alt="Transistor output curves and load line" loading="lazy"></button><figcaption>Transistor output curves and load line</figcaption></figure><figure class="g-thumb"><button type="button" class="zoom" aria-label="Enlarge: Transistor switching curve"><img src="images/diagrams/basics/theory-4-transistor-switching-curve.png" alt="Transistor switching curve" loading="lazy"></button><figcaption>Transistor switching curve</figcaption></figure><figure class="g-thumb"><button type="button" class="zoom" aria-label="Enlarge: Finding C, B and E with a multimeter"><img src="images/diagrams/basics/theory-5-find-c-b-e-with-multimeter.svg" alt="Finding C, B and E with a multimeter" loading="lazy"></button><figcaption>Finding C, B and E with a multimeter</figcaption></figure></div><div class="prose"><p class="sub"><strong>Finding the collector, base and emitter</strong></p>
+<article class="step" id="step-10"><span class="snum">Step 10</span><h3><a href="#step-10">Diode and Transistor Basics</a></h3><div class="gallery n4"><figure class="g-main"><button type="button" class="zoom" aria-label="Enlarge: NPN and PNP transistor symbols (image from the web)"><img src="images/instructable/npn-pnp-symbols.jpg" alt="NPN and PNP transistor symbols (image from the web)" loading="lazy"></button><figcaption>NPN and PNP transistor symbols (image from the web)</figcaption></figure><figure class="g-thumb"><button type="button" class="zoom" aria-label="Enlarge: Diode I–V curve"><img src="images/diagrams/basics/theory-1-diode-iv-curve.png" alt="Diode I–V curve" loading="lazy"></button><figcaption>Diode I–V curve</figcaption></figure><figure class="g-thumb"><button type="button" class="zoom" aria-label="Enlarge: Transistor input curve"><img src="images/diagrams/basics/theory-2-transistor-input-curve.png" alt="Transistor input curve" loading="lazy"></button><figcaption>Transistor input curve</figcaption></figure><figure class="g-thumb"><button type="button" class="zoom" aria-label="Enlarge: Transistor output curves and load line"><img src="images/diagrams/basics/theory-3-transistor-output-load-line.png" alt="Transistor output curves and load line" loading="lazy"></button><figcaption>Transistor output curves and load line</figcaption></figure><figure class="g-thumb"><button type="button" class="zoom" aria-label="Enlarge: Transistor switching curve"><img src="images/diagrams/basics/theory-4-transistor-switching-curve.png" alt="Transistor switching curve" loading="lazy"></button><figcaption>Transistor switching curve</figcaption></figure><figure class="g-thumb"><button type="button" class="zoom" aria-label="Enlarge: Finding C, B and E with a multimeter"><img src="images/diagrams/basics/theory-5-find-c-b-e-with-multimeter.svg" alt="Finding C, B and E with a multimeter" loading="lazy"></button><figcaption>Finding C, B and E with a multimeter</figcaption></figure></div><div class="prose"><p class="sub"><strong>Finding the collector, base and emitter</strong></p>
 <p class="sub"><strong>Method A: Use the datasheet (always check this first)</strong></p>
 <p>Search the part number printed on the flat face (for example BC547) on DigiKey or SnapEDA and open its datasheet. Find the package drawing (TO-92) and the pin numbers. Check which way the drawing is viewed. Usually it shows the flat face toward you with the legs pointing down.</p>
 <p>Pin order, from left to right (flat face toward you, legs down):</p>
@@ -1383,7 +1435,7 @@ dialog .x{position:fixed;top:14px;right:14px;width:42px;height:42px;border-radiu
 <div class="chips"><a class="chip more" href="https://github.com/MeshanNawod/8-bit-computer/blob/main/docs/clock/04-clock-logic.md" target="_blank" rel="noopener"><i>📄</i>Full write-up: gate-by-gate wiring, timing and the transistor versions</a></div></div></article>
 </section>
 <section class="group" id="g-ics"><header class="ghead"><span class="gnum">Steps 32–35</span><h2>Integrated circuits and datasheets</h2></header>
-<article class="step" id="step-32"><span class="snum">Step 32</span><h3><a href="#step-32">What Is an IC? (Integrated Circuits From A to Z)</a></h3><div class="gallery n1"><figure class="g-main"><button type="button" class="zoom" aria-label="Enlarge: Anatomy of an IC: pins and part number"><img src="images/diagrams/ics/ic-1-anatomy-pins-part-number.svg" alt="Anatomy of an IC: pins and part number" loading="lazy"></button><figcaption>Anatomy of an IC: pins and part number</figcaption></figure></div><div class="prose"><p class="sub"><strong>What it is</strong></p>
+<article class="step" id="step-32"><span class="snum">Step 32</span><h3><a href="#step-32">What Is an IC? (Integrated Circuits From A to Z)</a></h3><div class="gallery n2"><figure class="g-main"><button type="button" class="zoom" aria-label="Enlarge: DIP integrated circuits (image from the web)"><img src="images/instructable/ic-chips.jpg" alt="DIP integrated circuits (image from the web)" loading="lazy"></button><figcaption>DIP integrated circuits (image from the web)</figcaption></figure><figure class="g-thumb"><button type="button" class="zoom" aria-label="Enlarge: Anatomy of an IC: pins and part number"><img src="images/diagrams/ics/ic-1-anatomy-pins-part-number.svg" alt="Anatomy of an IC: pins and part number" loading="lazy"></button><figcaption>Anatomy of an IC: pins and part number</figcaption></figure></div><div class="prose"><p class="sub"><strong>What it is</strong></p>
 <p>An <strong>integrated circuit (IC)</strong>, or "chip," is a complete circuit built on a tiny piece of <strong>silicon</strong>. It contains transistors, resistors and diodes, all made together in one piece. The silicon "die" sits inside a plastic or ceramic package. Thin gold wires connect it to the metal legs (pins) you push into the breadboard.</p>
 <p>Earlier in this series we built a NOT gate from one BC547 and a resistor, and an AND gate from two transistors. A <strong>74LS08</strong> contains <strong>four</strong> AND gates like that, made microscopically small, in a package smaller than a fingernail. <strong>An IC is the circuits we've been building, shrunk onto silicon.</strong></p>
 <p class="sub"><strong>Why use ICs?</strong></p>
@@ -1603,6 +1655,24 @@ dialog .x{position:fixed;top:14px;right:14px;width:42px;height:42px;border-radiu
 </ul>
 <p>Ben Eater's modules often drive LEDs straight from LS outputs to GND with a resistor. It works, but it pushes the outputs beyond their rated HIGH current, so the LEDs are dim. Now you know why!</p>
 <div class="chips"><a class="chip dl" href="https://content.instructables.com/FYE/U3PQ/MX82PN9P/FYEU3PQMX82PN9P.pdf" target="_blank" rel="noopener"><i>⤓</i>sn7400.pdf</a><a class="chip dl" href="https://content.instructables.com/FI1/1I8F/MX82PN14/FI11I8FMX82PN14.pdf" target="_blank" rel="noopener"><i>⤓</i>sn7402.pdf</a><a class="chip dl" href="https://content.instructables.com/F4M/DSRC/MX82PNE1/F4MDSRCMX82PNE1.pdf" target="_blank" rel="noopener"><i>⤓</i>sn74hc86.pdf</a><a class="chip dl" href="https://content.instructables.com/FKO/P0KK/MX82PMWV/FKOP0KKMX82PMWV.pdf" target="_blank" rel="noopener"><i>⤓</i>sn74ls08.pdf</a><a class="chip dl" href="https://content.instructables.com/F3C/IH0A/MX82PN5E/F3CIH0AMX82PN5E.pdf" target="_blank" rel="noopener"><i>⤓</i>sn74ls32.pdf</a></div></div></article>
+</section>
+<section class="group" id="g-lab"><header class="ghead"><span class="gnum">Gates, potentiometers, latches, adders, plan</span><h2>Interactive lab and what comes next</h2></header>
+<article class="step" id="lab-gates"><h3><a href="#lab-gates">Every logic gate</a></h3><div class="prose"><p>Steps 15–19 built NOT, AND, OR, NAND and NOR from transistors. Here are all eight basic gates side by side, with the 74-series chip that contains each one. XOR is the new one to notice: it is the heart of every adder.</p>
+<div class="widget" data-w="lab-gates"></div></div></article>
+<article class="step" id="lab-pots"><h3><a href="#lab-pots">Potentiometer circuits</a></h3><div class="prose"><p>A potentiometer is a resistor with a knob (Step 25). Turn the knobs below to see what one does in four different circuits from this guide.</p>
+<div class="widget" data-w="lab-pot555"></div>
+<div class="widget" data-w="lab-pottransistor"></div>
+<div class="widget" data-w="lab-potled"></div>
+<div class="widget" data-w="lab-divider"></div></div></article>
+<article class="step" id="lab-latches"><h3><a href="#lab-latches">Latches and flip-flops</a></h3><div class="prose"><p>Feed a gate's output back into its own input and the circuit can <strong>remember</strong> (Step 1, layer 4). This is the next part of the series. Every type of latch and flip-flop is here to try before we build them: first from transistors and gates, then with chips.</p>
+<div class="widget" data-w="lab-latches"></div>
+<p><strong>From latch to register:</strong> a gated D latch fixes the SR latch's invalid state, and an edge-triggered D flip-flop only listens at the instant the clock rises. Eight D flip-flops sharing one clock make an 8-bit <strong>register</strong>, the memory inside the computer (74LS173).</p></div></article>
+<article class="step" id="lab-adders"><h3><a href="#lab-adders">Adders</a></h3><div class="prose"><p>After memory comes arithmetic. A half adder adds two bits, a full adder adds a carry too, and four full adders in a row make a 4-bit adder.</p>
+<div class="widget" data-w="lab-half"></div>
+<div class="widget" data-w="lab-adder4"></div></div></article>
+<article class="step" id="roadmap"><h3><a href="#roadmap">What&#x27;s next: the build plan</a></h3><div class="prose"><p>Every module is built <strong>twice</strong>: first with a chip, to see it work, then from transistors, to see how it works inside.</p>
+<div class="tablewrap"><table><thead><tr><th>Order</th><th>Module</th><th>Built with</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>Transistor switch</td><td>BC547, BC557</td><td>class="sub"><strong>Done</strong></td></tr><tr><td>2</td><td>Logic gates: NOT, AND, OR, NAND, NOR</td><td>Transistors</td><td>class="sub"><strong>Done</strong></td></tr><tr><td>3</td><td>Clock: astable, monostable, bistable, halt</td><td>3 × 555, 74LS04/08/32</td><td>class="sub"><strong>Done</strong></td></tr><tr><td>4</td><td>Latches and flip-flops: SR, D, JK, T</td><td>Transistors and gates, then 74LS00/02, 74LS75, 74LS74, 74LS76</td><td>Next</td></tr><tr><td>5</td><td>4-bit adder</td><td>74LS283 chip</td><td>Planned</td></tr><tr><td>6</td><td>4-bit adder</td><td>Transistors only</td><td>Planned</td></tr><tr><td>7</td><td>XOR gate and subtraction (two's complement)</td><td>74LS86, then transistors</td><td>Planned</td></tr><tr><td>8</td><td>8-bit register</td><td>74LS173 × 2, 74LS245</td><td>Planned</td></tr><tr><td>9</td><td>8-bit ALU</td><td>74LS283 × 2, 74LS86 × 2</td><td>Planned</td></tr><tr><td>10</td><td>RAM and program counter</td><td>74LS189, 74LS161</td><td>Planned</td></tr><tr><td>11</td><td>Output display and control logic</td><td>28C16 EEPROMs</td><td>Planned</td></tr></tbody></table></div>
+<p>Each new module will be added to the Instructable and to this site, with Tinkercad simulations, photos of the real breadboard and the calculations.</p></div></article>
 </section></main>
 </div>
 
@@ -1739,5 +1809,23 @@ W['levels']=el=>{el.classList.add('levels');const sc=v=>300-v*52;const bar=(x,la
 $$('.widget[data-w]').forEach(el=>{const f=W[el.dataset.w];if(f)f(el)});
 </script>
 <script src="site.js"></script>
+<script src="lab.js"></script>
+<div id="google_translate_element" hidden></div>
+<script>
+// Language: English is the original; Sinhala and Tamil use Google's automatic translation.
+(()=>{const sel=document.getElementById('lang');
+ const cur=(document.cookie.match(/googtrans=\/en\/(\w+)/)||[])[1]||'en';sel.value=cur;
+ const keep='.formula,.tt,svg,.row,.leds,.out,.adder4,.gtop,.gexpr,.results,.chip.tk,.brand,.lang,.partno,.wtag';
+ const mark=()=>document.querySelectorAll(keep).forEach(e=>e.classList.add('notranslate'));
+ sel.onchange=()=>{const v=sel.value,h=location.hostname,exp=v==='en'?';expires=Thu, 01 Jan 1970 00:00:00 GMT':'';
+   ['',';domain='+h,';domain=.'+h].forEach(d=>document.cookie='googtrans='+(v==='en'?'':'/en/'+v)+';path=/'+d+exp);location.reload()};
+ if(cur!=='en'){mark();document.documentElement.lang=cur;
+   const n=document.createElement('div');n.className='mt-note notranslate';
+   n.innerHTML=(cur==='si'?'මෙම පිටුව ස්වයංක්‍රීයව සිංහලට පරිවර්තනය කර ඇත. තාක්ෂණික වචන වල දෝෂ තිබිය හැක. ':'இந்தப் பக்கம் தானாக தமிழில் மொழிபெயர்க்கப்பட்டுள்ளது. ')+'<a id="toEn">English (original)</a>';
+   document.body.prepend(n);document.getElementById('toEn').onclick=()=>{sel.value='en';sel.onchange()};
+   window.googleTranslateElementInit=()=>new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'si,ta,en',autoDisplay:false},'google_translate_element');
+   const s=document.createElement('script');s.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';document.body.append(s);}
+})();
+</script>
 </body>
 </html>

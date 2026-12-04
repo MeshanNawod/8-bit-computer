@@ -26,6 +26,7 @@ GROUPS = [
     ('gates', 'Parts 1–2: Switch and logic gates', 'Steps 13–19', [f'step-{i}' for i in range(13, 20)]),
     ('clock', 'Part 3: The clock', 'Steps 20–31', [f'step-{i}' for i in range(20, 32)]),
     ('ics', 'Integrated circuits and datasheets', 'Steps 32–35', [f'step-{i}' for i in range(32, 36)]),
+    ('lab', 'Interactive lab and what comes next', 'Gates, potentiometers, latches, adders, plan', ['lab-gates', 'lab-pots', 'lab-latches', 'lab-adders', 'roadmap']),
 ]
 
 md = markdown.Markdown(extensions=['sane_lists'])
@@ -88,7 +89,7 @@ def parse_block(body):
 
     while i < len(lines):
         ln = lines[i]
-        m = re.match(r'^@(\w+)\s*(.*)$', ln)
+        m = re.match(r'^@([\w-]+)\s*(.*)$', ln)
         if not m:
             if chips and ln.strip():
                 flush()

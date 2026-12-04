@@ -133,6 +133,7 @@ That's **7 NAND gates** in total, which fit in two 74LS00 chips. This is the sam
 @more docs/clock/04-clock-logic.md | Full write-up: gate-by-gate wiring, timing and the transistor versions
 
 ## Step 32: What Is an IC? (Integrated Circuits From A to Z) {#step-32}
+@img images/instructable/ic-chips.jpg | DIP integrated circuits (image from the web)
 @img images/diagrams/ics/ic-1-anatomy-pins-part-number.svg | Anatomy of an IC: pins and part number
 
 **What it is**
