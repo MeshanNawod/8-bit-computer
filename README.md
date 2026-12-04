@@ -148,3 +148,11 @@ More diagrams made for the Instructable, all as SVG:
 
 Documentation and simulations: [MIT](LICENSE). The original 8-bit computer
 design belongs to Ben Eater; see his site for his terms.
+
+## Website
+
+The site at <https://meshannawod.github.io/8-bit-computer/> contains the full text of all 35 Instructable steps, plus interactive calculators, charts and simulations. The text lives in `content/*.md`; rebuild `index.html` with:
+
+```bash
+python3 tools/build.py
+```
