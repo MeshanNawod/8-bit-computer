@@ -4,7 +4,7 @@
 // circuit or data-path diagram and a two-level explanation: plain words, then engineering detail.
 (() => {
 const $ = (el, s) => el.querySelector(s);
-const { svg, wire, dot, T, pill, gate, box, ON, OFF, INK, MUTE } = window.CKT.h;
+const { svg, wire, wireW, dot, T, pill, gate, box, ON, OFF, INK, MUTE } = window.CKT.h;
 const head = (tag, title, sub) => `<span class="wtag">${tag}</span><h4>${title}</h4><p class="sm">${sub}</p>`;
 const led = (name, on) => `<div class="led ${on ? 'on' : ''}"><i></i>${name}</div>`;
 const tog = (id, label, v) => `<button class="tog" data-k="${id}" aria-pressed="${!!v}">${label} = <b>${v ? 1 : 0}</b></button>`;
@@ -65,58 +65,106 @@ W['lab-nand'] = el => {
   draw();
 };
 
-/* ---------- canonical forms and Karnaugh maps (3 variables) ---------- */
-function minimise(ones) {
-  // all 27 cubes over A,B,C: each var is 0, 1 or '-'
-  const cubes = [];
+/* ---------- canonical forms and Karnaugh maps (3 variables, with don't cares) — Lecture 2 ---------- */
+function minimise(ones, dc = []) {
+  const ok = [...ones, ...dc], cubes = [];
   for (let a of [0, 1, 2]) for (let b of [0, 1, 2]) for (let c of [0, 1, 2]) {
     const ms = [];
     for (let m = 0; m < 8; m++) { const v = [m >> 2 & 1, m >> 1 & 1, m & 1]; if ([a, b, c].every((x, i) => x === 2 || x === v[i])) ms.push(m); }
-    if (ms.every(m => ones.includes(m))) cubes.push({ t: [a, b, c], ms });
+    if (ms.every(m => ok.includes(m)) && ms.some(m => ones.includes(m))) cubes.push({ t: [a, b, c], ms });
   }
   const primes = cubes.filter(c => !cubes.some(d => d !== c && d.ms.length > c.ms.length && c.ms.every(m => d.ms.includes(m))));
   if (!ones.length) return [];
   let best = null;
+  const lits = s => s.reduce((n, p) => n + p.t.filter(x => x !== 2).length, 0);
   for (let mask = 1; mask < 1 << primes.length; mask++) {
     const sel = primes.filter((_, i) => mask >> i & 1);
     if (best && sel.length > best.length) continue;
-    if (ones.every(m => sel.some(p => p.ms.includes(m)))) {
-      const lits = s => s.reduce((n, p) => n + p.t.filter(x => x !== 2).length, 0);
-      if (!best || sel.length < best.length || lits(sel) < lits(best)) best = sel;
-    }
+    if (ones.every(m => sel.some(p => p.ms.includes(m))) && (!best || sel.length < best.length || lits(sel) < lits(best))) best = sel;
   }
   return best;
 }
 const term = t => t.every(x => x === 2) ? '1' : t.map((x, i) => x === 2 ? '' : x ? 'ABC'[i] : `<span class="ov">${'ABC'[i]}</span>`).join('');
 W['lab-kmap'] = el => {
   let out = [0, 1, 0, 1, 0, 1, 1, 1];
-  const COL = ['#ef4e45', '#2a78d6', '#1f9d63', '#b26be0', '#e08a1e'];
-  el.innerHTML = head('Simulator', 'Truth table → canonical form → Karnaugh map → fewest gates', 'Click the Y column to write any 3-input function. The site writes its canonical forms, draws its Karnaugh map, finds the biggest groups and gives the simplest circuit.') +
-    `<div class="row"><button class="tog" data-p="maj">Example: majority vote</button><button class="tog" data-p="sum">Example: adder Sum</button><button class="tog" data-p="carry">Example: adder Carry</button><button class="tog" data-p="clr">Clear</button></div><div class="kgrid"><div class="ktt"></div><div class="kmw"></div></div><div class="kres"></div>` +
-    explain('A truth table lists every possible input and what the output should be. The Karnaugh map is the same table rearranged so that neighbouring boxes differ by only one input. Circle neighbouring 1s in groups of 1, 2 or 4: inside a group, any input that changes does not matter, so you can drop it. Bigger groups mean fewer gates.',
-      '<p>Canonical sum of products (SOP) = OR of minterms m<sub>i</sub> where Y = 1; canonical product of sums (POS) = AND of maxterms M<sub>i</sub> where Y = 0. The map uses Gray-code order (00, 01, 11, 10) so that adjacent cells, including the wrap-around edges, differ in one variable; a group of 2<sup>k</sup> cells eliminates k variables (X·Y + X·Ȳ = X). The tool enumerates all implicants, keeps the prime ones, then searches for a minimum cover (fewest terms, then fewest literals), the same result as Quine–McCluskey with Petrick’s method for this size. The minimal SOP maps onto a 2-level NAND-NAND circuit.</p>');
+  const COL = ['#ef4e45', '#2a78d6', '#1f9d63', '#b26be0', '#e08a1e'], show = v => v === 2 ? 'X' : v;
+  el.innerHTML = head('Simulator', 'Truth table → canonical form → Karnaugh map → fewest gates', 'Click the R column to write any 3-input function: each click goes 0 → 1 → X (don’t care) → 0. The site writes the canonical minterm and maxterm forms, draws the Karnaugh map, circles the biggest groups and gives the smallest sum of products.') +
+    `<div class="row"><button class="tog" data-p="ex">Lecture example: R = C + A·B</button><button class="tog" data-p="maj">Majority vote</button><button class="tog" data-p="sum">Full adder SUM</button><button class="tog" data-p="dc">With don’t cares</button><button class="tog" data-p="clr">Clear</button></div><div class="kgrid"><div class="ktt"></div><div class="kmw"></div></div><div class="kres"></div>` +
+    explain('A truth table lists every possible input and what the output should be. The Karnaugh map is the same table rearranged so that neighbouring boxes differ by only one input. Circle neighbouring 1s in groups of 1, 2 or 4 (never 3): inside a group, any input that changes does not matter, so you can drop it. Bigger groups mean fewer gates. An X is an input that will never happen, so you may count it as a 1 if that makes a group bigger.',
+      '<p>Canonical minterm form: OR together the minterm of every row where R = 1 (e.g. A′·B·C is 1 only for A = 0, B = 1, C = 1). Canonical maxterm form: AND together the maxterm of every row where R = 0, using the variable where the input is 0 and its complement where it is 1. The map uses the order 00, 01, 11, 10 so adjacent cells, including the wrap-around edges, differ in one variable; a circle of 2<sup>k</sup> cells drops k variables because X·Y + X·Y′ = X. Rules from the lecture: a circle covers only 1s (or Xs), its size in each direction is a power of 2, and larger is better. Don’t cares inside a circle become 1, outside become 0, and the finished circuit must then be checked for every input (Lecture 4’s counter and the traffic-light case study show why). The tool finds all prime implicants and the smallest cover, which is what the hand method aims for. Finally, AND-OR becomes NAND-NAND to save size (gate sizes from the lecture: inverter 3, NAND/NOR 4, AND/OR 6, XOR 8).</p>');
   const draw = () => {
-    const ones = out.map((v, i) => v ? i : -1).filter(i => i >= 0), zeros = out.map((v, i) => v ? -1 : i).filter(i => i >= 0);
-    const best = minimise(ones) || [];
-    $(el, '.ktt').innerHTML = `<table class="tt"><tr><th>#</th><th>A</th><th>B</th><th>C</th><th>Y</th></tr>${out.map((v, m) => `<tr><td class="mu">m${m}</td><td>${m >> 2 & 1}</td><td>${m >> 1 & 1}</td><td>${m & 1}</td><td><button class="bit" data-m="${m}" aria-pressed="${!!v}">${v}</button></td></tr>`).join('')}</table>`;
+    const ones = [], zeros = [], dcs = [];
+    out.forEach((v, i) => (v === 1 ? ones : v === 2 ? dcs : zeros).push(i));
+    const best = minimise(ones, dcs) || [];
+    $(el, '.ktt').innerHTML = `<table class="tt"><tr><th>#</th><th>A</th><th>B</th><th>C</th><th>R</th></tr>${out.map((v, m) => `<tr><td class="mu">m${m}</td><td>${m >> 2 & 1}</td><td>${m >> 1 & 1}</td><td>${m & 1}</td><td><button class="bit" data-m="${m}" aria-pressed="${v === 1}">${show(v)}</button></td></tr>`).join('')}</table>`;
     const order = [0, 1, 3, 2];
     let g = '<table class="kmap"><tr><th class="corner">A \\ BC</th>' + order.map(o => `<th>${bin(o, 2)}</th>`).join('') + '</tr>';
     for (let a = 0; a < 2; a++) {
       g += `<tr><th>${a}</th>` + order.map(bc => {
         const m = a * 4 + bc, tags = best.map((p, i) => p.ms.includes(m) ? `<i style="background:${COL[i % 5]}"></i>` : '').join('');
-        return `<td class="${out[m] ? 'one' : ''}"><b>${out[m]}</b><small>m${m}</small><span class="gr">${tags}</span></td>`;
+        return `<td class="${out[m] === 1 ? 'one' : out[m] === 2 ? 'dc' : ''}"><b>${show(out[m])}</b><small>m${m}</small><span class="gr">${tags}</span></td>`;
       }).join('') + '</tr>';
     }
-    $(el, '.kmw').innerHTML = g + '</table><p class="sm">Coloured bars show which group each 1 belongs to.</p>';
-    const sop = ones.length ? 'Σm(' + ones.join(', ') + ')' : '0', pos = zeros.length ? 'ΠM(' + zeros.join(', ') + ')' : '1';
+    $(el, '.kmw').innerHTML = g + '</table><p class="sm">Coloured bars show which circle (group) each cell is in.</p>';
+    const minterm = ones.length ? ones.map(m => [0, 1, 2].map(i => (m >> (2 - i) & 1) ? 'ABC'[i] : 'ABC'[i] + '′').join('·')).join(' + ') : '0';
+    const maxterm = zeros.length ? zeros.map(m => '(' + [0, 1, 2].map(i => (m >> (2 - i) & 1) ? 'ABC'[i] + '′' : 'ABC'[i]).join('+') + ')').join('·') : '1';
     const minimal = !ones.length ? '0' : best.map((p, i) => `<span style="color:${COL[i % 5]}">${term(p.t)}</span>`).join(' + ');
     const lits = best.reduce((n, p) => n + p.t.filter(x => x !== 2).length, 0);
-    $(el, '.kres').innerHTML = `<div class="out"><div><b>Y = ${sop}</b><span>canonical sum of products (${ones.length} terms, ${ones.length * 3} literals)</span></div><div><b>Y = ${pos}</b><span>canonical product of sums</span></div><div class="ok"><b>Y = ${minimal}</b><span>minimal: ${best.length} term${best.length === 1 ? '' : 's'}, ${lits} literal${lits === 1 ? '' : 's'}</span></div></div>`;
-    el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { out[+b.dataset.m] ^= 1; draw(); });
+    $(el, '.kres').innerHTML = `<div class="out"><div><b>R = Σm(${ones.join(', ')})${dcs.length ? ' + d(' + dcs.join(', ') + ')' : ''}</b><span>minterm form: ${minterm}</span></div><div><b>R = ΠM(${zeros.join(', ')})</b><span>maxterm form: ${maxterm}</span></div><div class="ok"><b>R = ${minimal}</b><span>smallest: ${best.length} term${best.length === 1 ? '' : 's'}, ${lits} literal${lits === 1 ? '' : 's'}</span></div></div>`;
+    el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { out[+b.dataset.m] = (out[+b.dataset.m] + 1) % 3; draw(); });
   };
-  const P = { maj: [0, 0, 0, 1, 0, 1, 1, 1], sum: [0, 1, 1, 0, 1, 0, 0, 1], carry: [0, 0, 0, 1, 0, 1, 1, 1], clr: [0, 0, 0, 0, 0, 0, 0, 0] };
-  P.carry = [0, 0, 0, 1, 0, 1, 1, 1];
+  const P = { ex: [0, 1, 0, 1, 0, 1, 1, 1], maj: [0, 0, 0, 1, 0, 1, 1, 1], sum: [0, 1, 1, 0, 1, 0, 0, 1], dc: [2, 0, 1, 1, 2, 0, 1, 1], clr: [0, 0, 0, 0, 0, 0, 0, 0] };
   el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { out = [...P[b.dataset.p]]; draw(); });
+  draw();
+};
+
+/* ---------- subtraction (borrow and payback) and the 2-bit multiplier — Lecture 3 ---------- */
+W['lab-sub'] = el => {
+  const st = { a: 1, b: 0, p: 1 }, A = [1, 0, 0, 1, 1], B = [0, 1, 1, 0, 1];
+  el.innerHTML = head('Simulator', 'Full subtractor and a 5-bit subtraction', 'The lecture’s borrow-and-payback method: DIFFERENCE = A ⊕ B ⊕ P and BORROW = B·P + A′·(B ⊕ P). Below it, the lecture exercise 11001 − 10110, worked bit by bit.') +
+    `<div class="row">${tog('a', 'A', 1)}${tog('b', 'B', 0)}${tog('p', 'P (borrow in)', 1)}</div><div class="ck"></div><div class="adder4 sb5"></div>` +
+    explain('Subtracting in binary is like subtracting on paper. When the top digit is too small, you borrow 1 from the next column, and that column has to pay it back. P is the borrow coming in from the column on the right; BORROW is the one this column passes to the left.',
+      '<p>Truth table (Lecture 3): DIFFERENCE is the same XOR chain as the adder’s SUM. BORROW = B·P + A′·(B + P), and B + P may be replaced by B ⊕ P because the case B = P = 1 is already covered by B·P; that lets the XOR be shared, saving one gate. The lecture also gives the alternative that most chips use: A − B = A + (two’s complement of B) = A + B′ + 1, i.e. invert B and set the adder’s carry in to 1, so one adder does both jobs.</p>');
+  const draw = () => {
+    sync(); const { a, b, p } = st, x = b ^ p, d = a ^ x, na = +!a, g1 = na & x, g2 = b & p, bo = g1 | g2;
+    $(el, '.ck').innerHTML = fig(svg(520, 235, pill(4, 30, 'A', a) + wire(a, [46, 30], [230, 30]) + dot(70, 30, a) + wire(a, [70, 30], [70, 80], [140, 80]) + gate('NOT', 140, 80, na) + wire(na, [186, 80], [245, 80], [245, 120], [260, 120]) +
+      pill(4, 90, 'B', b) + wire(b, [46, 90], [130, 90]) + dot(100, 90, b) + wire(b, [100, 90], [100, 180], [260, 180]) +
+      pill(4, 200, 'P', p) + wire(p, [46, 200], [115, 200], [115, 110], [130, 110]) + dot(115, 200, p) + wire(p, [115, 200], [260, 200]) +
+      gate('XOR', 130, 100, x) + wire(x, [178, 100], [200, 100]) + dot(200, 100, x) + wire(x, [200, 100], [200, 50], [230, 50]) + wire(x, [200, 100], [200, 140], [260, 140]) + T(204, 114, 'B⊕P', { s: 9, f: MUTE }) +
+      gate('XOR', 230, 40, d) + wire(d, [278, 40], [380, 40]) + T(386, 44, 'DIFFERENCE = ' + d, { b: 1, f: d ? ON : INK }) +
+      gate('AND', 260, 130, g1) + gate('AND', 260, 190, g2) + wire(g1, [308, 130], [320, 130], [320, 145], [340, 145]) + wire(g2, [308, 190], [320, 190], [320, 165], [340, 165]) +
+      gate('OR', 340, 155, bo) + wire(bo, [388, 155], [400, 155]) + T(404, 159, 'BORROW = ' + bo, { b: 1, f: bo ? ON : INK }), 'Full subtractor'), 'One-bit full subtractor, drawn as in Lecture 3 (with the B ⊕ P form).');
+    let pin = 0; const D = [], Bo = [];
+    for (let i = 0; i < 5; i++) { const t = A[i] - B[i] - pin; D[i] = t & 1; Bo[i] = +(t < 0); pin = Bo[i]; }
+    const va = val(A), vb = val(B);
+    $(el, '.sb5').innerHTML = `<div class="arow"><span>A</span>${bitBtns('A', A, 5)}<em>= ${va}</em></div><div class="arow"><span>B</span>${bitBtns('B', B, 5)}<em>= ${vb}</em></div>
+      <div class="arow carry"><span>borrow</span>${[4, 3, 2, 1, 0].map(i => `<i class="${Bo[i] ? 'on' : ''}">${Bo[i]}</i>`).join('')}</div>
+      <div class="arow sum"><span>A − B</span>${[4, 3, 2, 1, 0].map(i => `<b class="${D[i] ? 'on' : ''}">${D[i]}</b>`).join('')}<em>= ${val(D)}${Bo[4] ? ' (final borrow 1: A < B, the answer wrapped round)' : ''}</em></div>`;
+    el.querySelectorAll('.sb5 .bit').forEach(bt => bt.onclick = () => { (bt.dataset.r === 'A' ? A : B)[+bt.dataset.i] ^= 1; draw(); });
+  };
+  const sync = toggles(el, st, () => draw()); draw();
+};
+W['lab-mul2'] = el => {
+  const A = [1, 1], B = [0, 1];
+  el.innerHTML = head('Simulator', '2-bit multiplier', 'For single bits, × is just AND, and × 2 is a shift left done by wiring. Four AND gates and two half adders multiply two 2-bit numbers (Lecture 3).') +
+    `<div class="adder4 m2"></div><div class="ck"></div>` +
+    explain('Multiplying in binary is long multiplication with only 0s and 1s. 1 × 1 = 1 and anything × 0 = 0, which is exactly what an AND gate does. The partial answers are then added, each moved one place left, just like on paper.',
+      '<p>a1a0 × b1b0 = (a1·b1)·2² + (a0·b1)·2 + (a1·b0)·2 + a0·b0. op0 = A0·B0; the two middle products go into a half adder (S → op1, carry up); A1·B1 and that carry go into a second half adder (S → op2, C → op3). A 4-bit multiplier uses four of these 2-bit multipliers (base-4 digits) and three 4-bit adders; 8 bits uses four 4-bit multipliers and three 8-bit adders, and so on. This handles unsigned numbers only.</p>');
+  const draw = () => {
+    const p11 = A[1] & B[1], p01 = A[0] & B[1], p10 = A[1] & B[0], p00 = A[0] & B[0], s1 = p01 ^ p10, c1 = p01 & p10, s2 = p11 ^ c1, c2 = p11 & c1;
+    $(el, '.m2').innerHTML = `<div class="arow"><span>A</span>${bitBtns('A', A, 2)}<em>= ${val(A)}</em></div><div class="arow"><span>B</span>${bitBtns('B', B, 2)}<em>= ${val(B)}</em></div><div class="arow sum"><span>A×B</span>${[c2, s2, s1, p00].map(v => `<b class="${v ? 'on' : ''}">${v}</b>`).join('')}<em>= ${val(A) * val(B)}</em></div>`;
+    el.querySelectorAll('.m2 .bit').forEach(bt => bt.onclick = () => { (bt.dataset.r === 'A' ? A : B)[+bt.dataset.i] ^= 1; draw(); });
+    const ins = (x, y, n1, v1, n2, v2) => wire(v1, [x - 30, y - 10], [x, y - 10]) + T(x - 34, y - 6, n1, { s: 10, a: 'end', b: 1, f: v1 ? ON : INK }) + wire(v2, [x - 30, y + 10], [x, y + 10]) + T(x - 34, y + 14, n2, { s: 10, a: 'end', b: 1, f: v2 ? ON : INK });
+    const ha = (x, y, a, b2, s, c) => box(x, y, 80, 60, 'Half adder', '') + T(x + 4, y + 18, 'A', { s: 9, f: MUTE }) + T(x + 4, y + 50, 'B', { s: 9, f: MUTE }) + T(x + 70, y + 18, 'S', { s: 9, f: MUTE }) + T(x + 70, y + 50, 'C', { s: 9, f: MUTE });
+    let s = ins(80, 40, 'A1', A[1], 'B1', B[1]) + gate('AND', 80, 40, p11) + ins(80, 110, 'A0', A[0], 'B1', B[1]) + gate('AND', 80, 110, p01) +
+      ins(80, 170, 'A1', A[1], 'B0', B[0]) + gate('AND', 80, 170, p10) + ins(80, 240, 'A0', A[0], 'B0', B[0]) + gate('AND', 80, 240, p00) +
+      ha(220, 110, p01, p10, s1, c1) + wire(p01, [128, 110], [190, 110], [190, 125], [220, 125]) + wire(p10, [128, 170], [190, 170], [190, 155], [220, 155]) +
+      ha(370, 20, p11, c1, s2, c2) + wire(p11, [128, 40], [370, 40]) + wire(c1, [300, 155], [330, 155], [330, 70], [370, 70]) +
+      wire(s1, [300, 125], [470, 125]) + T(476, 129, 'op1 = ' + s1, { b: 1, f: s1 ? ON : INK }) + wire(s2, [450, 35], [470, 35]) + T(476, 39, 'op2 = ' + s2, { b: 1, f: s2 ? ON : INK }) +
+      wire(c2, [450, 65], [470, 65]) + T(476, 69, 'op3 = ' + c2, { b: 1, f: c2 ? ON : INK }) + wire(p00, [128, 240], [470, 240]) + T(476, 244, 'op0 = ' + p00, { b: 1, f: p00 ? ON : INK }) +
+      T(160, 30, 'A1·B1', { s: 9, f: MUTE }) + T(140, 104, 'A0·B1', { s: 9, f: MUTE }) + T(140, 184, 'A1·B0', { s: 9, f: MUTE }) + T(140, 234, 'A0·B0', { s: 9, f: MUTE });
+    $(el, '.ck').innerHTML = fig(svg(560, 270, s, '2-bit multiplier: four AND gates and two half adders'), `${val(A)} × ${val(B)} = ${val(A) * val(B)} = ${c2}${s2}${s1}${p00} in binary.`);
+  };
   draw();
 };
 
@@ -178,14 +226,14 @@ W['lab-comparator'] = el => {
   const st = { a: 0, b: 0 }, A = [1, 0, 1, 0], B = [0, 1, 1, 0];
   el.innerHTML = head('Simulator', 'Comparator: bigger, equal or smaller?', 'A 1-bit comparator from gates, then a 4-bit comparator like the 74LS85, which checks from the most significant bit down.') +
     `<div class="row">${tog('a', 'A', 0)}${tog('b', 'B', 0)}</div><div class="ck"></div><div class="adder4 cmp4"></div>` +
-    explain('To compare two numbers you look at the biggest digit first. If they are different, you already know which number is bigger. If they are the same, you move to the next digit. The 1-bit circuit does one digit: A is bigger only if A is 1 and B is 0, and they are equal when both are the same (that is the XNOR gate).',
+    explain('To compare two numbers you look at the biggest digit first. If they are different, you already know which number is bigger. If they are the same, you move to the next digit. The 1-bit circuit does one digit: A is bigger only if A is 1 and B is 0, and they are equal when neither of those is true, so a NOR gate on the other two outputs gives A = B.',
       '<p>1-bit: G = A·B̄, L = Ā·B, E = ¬(A ⊕ B) = A⊙B, and G + E + L = 1 always. n-bit equality: E = Π (A<sub>i</sub> ⊙ B<sub>i</sub>). Greater-than: G = A<sub>3</sub>B̄<sub>3</sub> + E<sub>3</sub>A<sub>2</sub>B̄<sub>2</sub> + E<sub>3</sub>E<sub>2</sub>A<sub>1</sub>B̄<sub>1</sub> + E<sub>3</sub>E<sub>2</sub>E<sub>1</sub>A<sub>0</sub>B̄<sub>0</sub>. The 74LS85 adds cascade inputs (A&gt;B, A=B, A&lt;B in) so chips chain for 8 bits. An ALU often does this instead by subtracting: A − B gives zero ⇒ equal, and the borrow ⇒ A &lt; B (unsigned). Jump-if-zero and jump-if-carry instructions use exactly those flags.</p>');
   const draw = () => {
     sync(); const { a, b } = st, na = +!a, nb = +!b, gt = a & nb, lt = na & b, eq = +(a === b);
-    const cl = fig(svg(380, 200, pill(4, 30, 'A', a) + wire(a, [46, 30], [200, 30]) + dot(80, 30, a) + wire(a, [80, 30], [80, 90], [200, 90]) + dot(80, 90, a) + wire(a, [80, 90], [80, 150], [110, 150]) + gate('NOT', 110, 150, na) + wire(na, [156, 150], [200, 150]) +
-      pill(4, 170, 'B', b) + wire(b, [46, 170], [200, 170]) + dot(60, 170, b) + wire(b, [60, 170], [60, 110], [200, 110]) + dot(60, 110, b) + wire(b, [60, 110], [60, 50], [110, 50]) + gate('NOT', 110, 50, nb) + wire(nb, [156, 50], [200, 50]) +
-      gate('AND', 200, 40, gt) + gate('XNOR', 200, 100, eq) + gate('AND', 200, 160, lt) +
-      wire(gt, [248, 40], [290, 40]) + T(296, 44, 'A>B = ' + gt, { b: 1, f: gt ? ON : INK }) + wire(eq, [258, 100], [290, 100]) + T(296, 104, 'A=B = ' + eq, { b: 1, f: eq ? ON : INK }) + wire(lt, [248, 160], [290, 160]) + T(296, 164, 'A<B = ' + lt, { b: 1, f: lt ? ON : INK }), '1-bit comparator'), '1-bit comparator: exactly one output is 1.');
+    const cl = fig(svg(470, 200, pill(4, 30, 'A', a) + wire(a, [46, 30], [200, 30]) + dot(80, 30, a) + wire(a, [80, 30], [80, 150], [110, 150]) + gate('NOT', 110, 150, na) + wire(na, [156, 150], [200, 150]) +
+      pill(4, 170, 'B', b) + wire(b, [46, 170], [200, 170]) + dot(60, 170, b) + wire(b, [60, 170], [60, 50], [110, 50]) + gate('NOT', 110, 50, nb) + wire(nb, [156, 50], [200, 50]) +
+      gate('AND', 200, 40, gt) + gate('AND', 200, 160, lt) + dot(270, 40, gt) + dot(270, 160, lt) + wire(gt, [270, 40], [270, 90], [290, 90]) + wire(lt, [270, 160], [270, 110], [290, 110]) + gate('NOR', 290, 100, eq) +
+      wire(gt, [248, 40], [370, 40]) + T(376, 44, 'A>B = ' + gt, { b: 1, f: gt ? ON : INK }) + wire(eq, [348, 100], [370, 100]) + T(376, 104, 'A=B = ' + eq, { b: 1, f: eq ? ON : INK }) + wire(lt, [248, 160], [370, 160]) + T(376, 164, 'A<B = ' + lt, { b: 1, f: lt ? ON : INK }), '1-bit comparator'), '1-bit comparator as in Lecture 5: A&gt;B = A·B′, A&lt;B = A′·B, and A=B = NOR of the other two.');
     const cv = V.mod.comparator(a, b, A, B);
     V.render($(el, '.ck'), { logic: cl, ic: cv.ic, tr: cv.tr });
     const va = val(A), vb = val(B); let at = -1;
@@ -198,40 +246,51 @@ W['lab-comparator'] = el => {
   const sync = toggles(el, st, () => draw()); draw();
 };
 
-/* ---------- 4-bit ALU ---------- */
+/* ---------- 4-bit ALU — function table exactly as in Lecture 6/7 ---------- */
+const subN = (x, y, ci, m) => { const d = x - y - ci; return { r: d & m, c: +(d < 0) }; };
 const ALUF = [
-  ['A + B', (a, b) => a + b, 'adder'], ['A − B', (a, b) => a + (~b & 15) + 1, 'adder, B inverted, carry in = 1'], ['B − A', (a, b) => b + (~a & 15) + 1, 'adder, A inverted, carry in = 1'],
-  ['A AND B', (a, b) => a & b, '74LS08'], ['A OR B', (a, b) => a | b, '74LS32'], ['A XOR B', (a, b) => a ^ b, '74LS86'], ['NOT A', a => ~a & 15, '74LS04'], ['A', a => a, 'pass A through'],
+  ['0', () => ({ r: 0, c: 0 }), 'constant 0'],
+  ['B − A', (a, b, ci, m) => subN(b, a, ci, m), 'subtractor (B − A)'],
+  ['A − B', (a, b, ci, m) => subN(a, b, ci, m), 'subtractor (A − B)'],
+  ['A plus B', (a, b, ci, m) => { const s = a + b + ci; return { r: s & m, c: +(s > m) }; }, 'adder'],
+  ['A XOR B', (a, b) => ({ r: a ^ b, c: 0 }), 'XOR gates'],
+  ['A OR B', (a, b) => ({ r: a | b, c: 0 }), 'OR gates'],
+  ['A AND B', (a, b) => ({ r: a & b, c: 0 }), 'AND gates'],
+  ['−1', (a, b, ci, m) => ({ r: m, c: 0 }), 'constant 1111 (−1)'],
 ];
-function aluSVG(A, B, sel) {
-  let s = T(10, 14, 'A = ' + bin(A, 4) + '   B = ' + bin(B, 4), { s: 11, b: 1 });
+function aluSVG(A, B, sel, ci) {
+  let s = T(10, 14, 'A = ' + bin(A, 4) + '   B = ' + bin(B, 4) + '   Cin = ' + ci, { s: 11, b: 1 });
   ALUF.forEach(([n, f], i) => {
-    const y = 26 + i * 34, r = f(A, B) & 15, on = i === sel;
-    s += `<rect x="20" y="${y}" width="170" height="26" rx="6" fill="${on ? 'rgba(239,78,69,.1)' : '#fff'}" stroke="${on ? ON : INK}" stroke-width="${on ? 2.2 : 1.4}"/>` + T(30, y + 17, bin(i, 3) + '  ' + n, { s: 11, b: on }) + T(182, y + 17, bin(r, 4), { s: 11, a: 'end', f: on ? ON : MUTE, b: 1 }) +
-      wire(on, [190, y + 13], [250, y + 13]);
+    const y = 26 + i * 34, r = f(A, B, ci, 15), on = i === sel;
+    s += `<rect x="20" y="${y}" width="190" height="26" rx="6" fill="${on ? 'rgba(239,78,69,.1)' : '#fff'}" stroke="${on ? ON : INK}" stroke-width="${on ? 2.2 : 1.4}"/>` + T(30, y + 17, bin(i, 3) + '  ' + n, { s: 11, b: on }) + T(202, y + 17, bin(r.r, 4) + (i >= 1 && i <= 3 ? ' c' + r.c : ''), { s: 11, a: 'end', f: on ? ON : MUTE, b: 1 }) +
+      wire(on, [210, y + 13], [250, y + 13]);
   });
-  s += `<path d="M250 20 L300 50 L300 266 L250 296 Z" fill="#fff" stroke="${INK}" stroke-width="2"/>` + T(275, 162, 'MUX', { s: 11, a: 'middle', b: 1 }) + T(275, 176, '8:1', { s: 10, a: 'middle', f: MUTE });
-  const r = ALUF[sel][1](A, B) & 15;
-  s += wire(1, [300, 158], [360, 158]) + T(366, 154, 'F = ' + bin(r, 4), { b: 1, f: ON }) + T(366, 170, '= ' + r, { s: 11, f: MUTE }) +
-    [0, 1, 2].map(k => wire(sel >> (2 - k) & 1, [262 + k * 13, 300 + 10], [262 + k * 13, 288 - k * 0])).join('') + T(252, 324, 'S2 S1 S0 = ' + bin(sel, 3), { s: 10, b: 1 });
-  return svg(460, 330, s, '4-bit ALU: eight results computed at once, a multiplexer chooses one');
+  s += `<path d="M250 20 L300 50 L300 266 L250 296 Z" fill="#fff" stroke="${INK}" stroke-width="2"/>` + T(275, 158, 'MPX', { s: 11, a: 'middle', b: 1 }) + T(275, 172, '8 to 1', { s: 9, a: 'middle', f: MUTE }) + T(275, 186, '× 4 bits', { s: 9, a: 'middle', f: MUTE });
+  const r = ALUF[sel][1](A, B, ci, 15);
+  s += wire(1, [300, 158], [350, 158]) + T(356, 154, 'Res = ' + bin(r.r, 4), { b: 1, f: ON }) + T(356, 170, '= ' + r.r, { s: 11, f: MUTE }) +
+    `<path d="M330 214 L360 228 L360 262 L330 276 Z" fill="#fff" stroke="${INK}" stroke-width="1.6"/>` + T(345, 249, 'MPX', { s: 8, a: 'middle', b: 1 }) + wire(r.c, [360, 245], [390, 245]) + T(394, 249, 'Cout = ' + r.c, { s: 11, b: 1, f: r.c ? ON : INK }) +
+    T(312, 290, 'carry MPX: 0, Cout(B−A),', { s: 8, f: MUTE }) + T(312, 300, 'Cout(A−B), Cout(A+B), 0, 0, 0, 0', { s: 8, f: MUTE }) +
+    [0, 1, 2].map(k => wire(sel >> (2 - k) & 1, [262 + k * 13, 318], [262 + k * 13, 288])).join('') + T(232, 332, 'S2 S1 S0 = ' + bin(sel, 3), { s: 10, b: 1 });
+  return svg(480, 340, s, '4-bit ALU: every function calculated at once, a multiplexer per bit chooses one');
 }
 W['lab-alu'] = el => {
-  const A = [1, 0, 1, 0], B = [1, 1, 0, 0]; let sel = 0;
-  el.innerHTML = head('Simulator', '4-bit ALU: eight functions, one select code', 'Set A and B, then choose the function with S2 S1 S0. Every function is calculated all the time; a multiplexer picks which result comes out. Two of these joined by their carry make the 8-bit ALU.') +
-    `<div class="adder4 alu4"></div><div class="row">${ALUF.map((f, i) => `<button class="tog" data-s="${i}" aria-pressed="${!i}">${bin(i, 3)} ${f[0]}</button>`).join('')}</div><div class="ck"></div><div class="out"></div>` +
-    explain('The ALU (arithmetic logic unit) is the calculator inside the computer. It does all its sums at the same time: add, subtract, AND, OR and so on. Then a multiplexer, which works like a TV remote choosing a channel, picks the one answer the program asked for. The three select wires are the channel number.',
-      '<p>Structure from the lectures: an adder, subtractors and bitwise logic in parallel, with a per-bit 8:1 MUX on the output controlled by S2 S1 S0. Subtraction uses two’s complement: A − B = A + B̄ + 1, so one adder serves ADD and SUB with XOR gates on B and C<sub>in</sub> = SUB (74LS86 + 74LS283). Flags: C (carry out of bit 3; for SUB, C = 1 means no borrow, i.e. A ≥ B unsigned), Z (NOR of all result bits), and for signed numbers V = C<sub>3</sub> ⊕ C<sub>4</sub>. Ripple-chaining two 4-bit ALUs (C<sub>out</sub> → C<sub>in</sub>) gives 8 bits. The 74LS181 is a commercial 4-bit ALU with 32 functions selected by S3–S0 and M. The function order here is an example; your course table may list them in a different order.</p>');
+  const A = [1, 0, 1, 0], B = [1, 1, 0, 0]; let sel = 3, ci = 0;
+  el.innerHTML = head('Simulator', '4-bit ALU (the table from the lectures)', 'Set A and B, choose the function with S2 S1 S0, and set the carry in. Every function is calculated all the time; one multiplexer per bit picks the result, and one more multiplexer picks the carry out. Two of these, carry out to carry in, make the 8-bit ALU.') +
+    `<div class="adder4 alu4"></div><div class="row">${ALUF.map((f, i) => `<button class="tog" data-s="${i}">${bin(i, 3)} ${f[0]}</button>`).join('')}</div><div class="row"><button class="tog cin"></button></div><div class="ck"></div><div class="out"></div>` +
+    explain('The ALU (arithmetic logic unit) is the calculator inside the computer. It works out all eight answers at the same time: zero, two subtractions, the sum, XOR, OR, AND and −1. Then a multiplexer, which works like a TV remote choosing a channel, lets only the answer the program asked for come out. The three select wires S2 S1 S0 are the channel number.',
+      '<p>Lecture 6/7 design: A and B feed a 4-bit subtractor for B − A, a second subtractor for A − B and a 4-bit adder; XOR, OR and AND gates make the logic functions. Each result bit Ri comes from an 8-input MPX: A ← 0, B ← Ri(B−A), C ← Ri(A−B), D ← Ri(A+B), E ← XOR, F ← OR, G ← AND, H ← 1. A ninth MPX picks Cout: 0, Cout(B−A), Cout(A−B), Cout(A+B), then 0 for the logic functions. Cin feeds the arithmetic blocks, so with Cin = 1 three functions change: 011 gives A plus B plus 1, 010 gives A − B − 1 and 001 gives B − A − 1 (for subtraction Cin acts as a borrow, and Cout is the borrow out). Two 4-bit ALUs with the low ALU’s Cout wired to the high ALU’s Cin make 8 bits; F2 F1 F0 drive S2 S1 S0 of both. 000 (zero) and 111 (−1 = 1111) look useless, but the 32-bit processor uses them for CLEAR, INC, DEC and COMP.</p>');
   const draw = () => {
-    const a = val(A), b = val(B), raw = ALUF[sel][1](a, b), r = raw & 15, c = sel < 3 ? +(raw > 15) : 0;
+    const a = val(A), b = val(B), r = ALUF[sel][1](a, b, ci, 15);
     $(el, '.alu4').innerHTML = `<div class="arow"><span>A</span>${bitBtns('A', A, 4)}<em>= ${a}</em></div><div class="arow"><span>B</span>${bitBtns('B', B, 4)}<em>= ${b}</em></div>`;
     el.querySelectorAll('.alu4 .bit').forEach(bt => bt.onclick = () => { (bt.dataset.r === 'A' ? A : B)[+bt.dataset.i] ^= 1; draw(); });
     el.querySelectorAll('[data-s]').forEach(x => x.setAttribute('aria-pressed', +x.dataset.s === sel));
-    const av = V.mod.alu(A, B, sel, ALUF.map(f => f[1](a, b) & 15));
-    V.render($(el, '.ck'), { logic: fig(aluSVG(a, b, sel), `Selected: ${ALUF[sel][0]} (built with ${ALUF[sel][2]}).`), ic: av.ic, tr: '<p class="sm">Transistor level of <b>bit 0 of the adder/subtractor</b> (the arithmetic part). The logic functions use the gate circuits from the Gates simulator, and the selector is a multiplexer like the one above.</p>' + av.tr });
-    $(el, '.out').innerHTML = `<div class="ok"><b>${bin(r, 4)} = ${r}</b><span>result F</span></div><div><b>${c}</b><span>carry flag C${sel === 1 || sel === 2 ? ' (1 = no borrow)' : ''}</span></div><div><b>${+(r === 0)}</b><span>zero flag Z</span></div>`;
+    const cb = $(el, '.cin'); cb.innerHTML = `Cin = <b>${ci}</b>`; cb.setAttribute('aria-pressed', !!ci);
+    const av = V.mod.alu(A, B, sel, ALUF.map(f => f[1](a, b, ci, 15).r), ci);
+    V.render($(el, '.ck'), { logic: fig(aluSVG(a, b, sel, ci), `Selected ${bin(sel, 3)}: ${ALUF[sel][0]} (from the ${ALUF[sel][2]}).`), ic: av.ic, tr: '<p class="sm">Transistor level of <b>bit 0 of the arithmetic part</b> (adder, or subtractor as adder + inverted B). The logic functions use the gate circuits from the Gates simulator, and the selector is a multiplexer like the one above.</p>' + av.tr });
+    $(el, '.out').innerHTML = `<div class="ok"><b>${bin(r.r, 4)} = ${r.r}</b><span>Res (as a signed number: ${r.r > 7 ? r.r - 16 : r.r})</span></div><div><b>${r.c}</b><span>Cout${sel === 1 || sel === 2 ? ' (here: borrow out)' : ''}</span></div><div><b>${+(r.r === 0)}</b><span>is the result zero?</span></div>`;
   };
   el.querySelectorAll('[data-s]').forEach(x => x.onclick = () => { sel = +x.dataset.s; draw(); });
+  $(el, '.cin').onclick = () => { ci ^= 1; draw(); };
   draw();
 };
 
@@ -258,103 +317,117 @@ W['lab-delay'] = el => {
   kn.oninput = draw; draw();
 };
 
-/* ---------- registers ---------- */
+/* ---------- registers: the four-function shift register of Lecture 5 ---------- */
+const RMODE = [['00', 'Hold'], ['01', 'Shift right'], ['10', 'Shift left'], ['11', 'Parallel load']];
 W['lab-register'] = el => {
-  const D = [1, 0, 1, 1], Q = [0, 0, 0, 0]; let mode = 'load', sin = 0, clk = 0;
-  el.innerHTML = head('Simulator', '4-bit register with load and shift', 'Four D flip-flops share one clock. A multiplexer in front of each decides what it stores at the next clock edge: its own value (hold), a new input (load) or its neighbour (shift).') +
-    `<div class="adder4 rg"></div><div class="row"><button class="tog" data-md="hold">Hold</button><button class="tog" data-md="load">Load</button><button class="tog" data-md="shift">Shift right</button><button class="tog" data-sin="1"></button><button class="tog clkb">Clock pulse ↑</button></div><div class="ck"></div>` +
-    explain('A register is a row of memory boxes, one per bit, that all listen to the same clock. Each tick, every box does the same job at the same moment: keep its number, take a new number, or pass its number to its neighbour. Eight boxes hold one byte. The computer’s A and B registers are exactly this.',
-      '<p>Each bit: D<sub>i</sub> = MUX(mode; Q<sub>i</sub>, IN<sub>i</sub>, Q<sub>i+1</sub>) feeding an edge-triggered D flip-flop, so all bits update synchronously at ↑CLK. Hold via a feedback MUX is preferred to clock gating (ANDing the clock with LOAD), which causes skew and glitches; the lecture’s "clock enable" lines are this MUX select. 74LS173: 4-bit D register with two load-enable inputs (G̅1, G̅2) and tri-state outputs for a shared bus; two make an 8-bit register. 74LS194: 4-bit bidirectional universal shift register (hold, shift left, shift right, parallel load).</p>');
+  const D = [1, 0, 1, 1], Q = [0, 0, 0, 0]; let mode = 3, sin = 0, clk = 0;
+  el.innerHTML = head('Simulator', '4-bit four-function shift register', 'Four D flip-flops share one clock. A 4-way multiplexer in front of each one chooses what it stores at the next clock edge, using the lecture’s codes: 00 hold, 01 shift right, 10 shift left, 11 parallel load.') +
+    `<div class="adder4 rg"></div><div class="row">${RMODE.map((m, i) => `<button class="tog" data-md="${i}">${m[0]} ${m[1]}</button>`).join('')}</div><div class="row"><button class="tog" data-sin="1"></button><button class="tog clkb">Clock pulse</button></div><div class="ck"></div>` +
+    explain('A register is a row of memory boxes, one per bit, that all listen to the same clock. On each tick, every box does the same job at the same moment: keep its number, take a new number, or pass its number to its neighbour. Shifting left doubles the number and shifting right halves it. Eight boxes hold one byte; the computer’s A and B registers are exactly this.',
+      '<p>Stage i: MPX(S1 S0) with inputs Ai ← Qi (hold), Bi ← Q of stage i+1 (shift right), Ci ← Q of stage i−1 (shift left), Di ← PIi (parallel load), feeding the D flip-flop of that stage. The 4-way MPX itself is a binary-to-unary converter (decoder) on S1 S0 driving four AND gates into one OR. Serial in enters bit 3 when shifting right and bit 0 when shifting left. Used as a serial-to-parallel converter, each bit is read on a falling clock edge, and the first bit sent ends up in b0. Shift left = × 2 (the top bit is lost if it was 1: overflow); shift right = ÷ 2 (the bottom bit is lost). The 74LS194 is this exact circuit in one chip, with the same S1 S0 codes.</p>');
+  const nextOf = i => mode === 0 ? Q[i] : mode === 1 ? (i === 3 ? sin : Q[i + 1]) : mode === 2 ? (i === 0 ? sin : Q[i - 1]) : D[i];
   const draw = () => {
-    $(el, '.rg').innerHTML = `<div class="arow"><span>IN</span>${bitBtns('D', D, 4)}<em>= ${val(D)}</em></div><div class="arow sum"><span>Q</span>${[3, 2, 1, 0].map(i => `<b class="${Q[i] ? 'on' : ''}">${Q[i]}</b>`).join('')}<em>= ${val(Q)}</em></div>`;
+    $(el, '.rg').innerHTML = `<div class="arow"><span>PI</span>${bitBtns('D', D, 4)}<em>= ${val(D)}</em></div><div class="arow sum"><span>Q</span>${[3, 2, 1, 0].map(i => `<b class="${Q[i] ? 'on' : ''}">${Q[i]}</b>`).join('')}<em>= ${val(Q)}</em></div>`;
     el.querySelectorAll('.rg .bit').forEach(b => b.onclick = () => { D[+b.dataset.i] ^= 1; draw(); });
-    el.querySelectorAll('[data-md]').forEach(b => b.setAttribute('aria-pressed', b.dataset.md === mode));
+    el.querySelectorAll('[data-md]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.md === mode));
     const sb = $(el, '[data-sin]'); sb.innerHTML = `serial in = <b>${sin}</b>`; sb.setAttribute('aria-pressed', !!sin);
     let s = '';
     for (let k = 0; k < 4; k++) {
-      const i = 3 - k, x = 30 + k * 120, nd = mode === 'hold' ? Q[i] : mode === 'load' ? D[i] : (i === 3 ? sin : Q[i + 1]);
-      s += wire(D[i], [x + 20, 10], [x + 20, 40]) + T(x + 26, 22, 'IN' + i, { s: 9, f: MUTE }) +
-        `<path d="M${x} 40 H${x + 60} L${x + 50} 70 H${x + 10} Z" fill="#fff" stroke="${INK}" stroke-width="1.8"/>` + T(x + 30, 60, 'MUX', { s: 9, a: 'middle', b: 1 }) +
-        wire(nd, [x + 30, 70], [x + 30, 100]) + T(x + 36, 90, 'D=' + nd, { s: 9, f: nd ? ON : MUTE, b: 1 }) +
-        box(x, 100, 60, 46, 'D FF', '') + wire(Q[i], [x + 30, 146], [x + 30, 186]) + T(x + 30, 200, 'Q' + i + '=' + Q[i], { s: 11, a: 'middle', b: 1, f: Q[i] ? ON : INK }) +
-        dot(x + 30, 170, Q[i]) + wire(Q[i], [x + 30, 170], [x + 72, 170], [x + 72, 50], [x + 56, 50]) +
-        (k < 3 ? wire(Q[i], [x + 30, 160], [x + 100, 160], [x + 100, 30], [x + 160, 30], [x + 160, 42]) : '') +
-        wire(clk, [x + 4, 136], [x - 10, 136], [x - 10, 214]);
+      const i = 3 - k, x = 40 + k * 120, nd = nextOf(i);
+      s += wire(D[i], [x + 45, 10], [x + 45, 40]) + T(x + 50, 22, 'PI' + i, { s: 9, f: MUTE }) +
+        `<path d="M${x} 40 H${x + 64} L${x + 54} 74 H${x + 10} Z" fill="#fff" stroke="${INK}" stroke-width="1.8"/>` + T(x + 32, 56, 'MPX', { s: 9, a: 'middle', b: 1 }) + T(x + 32, 68, 'A B C D', { s: 7, a: 'middle', f: MUTE }) +
+        wire(nd, [x + 32, 74], [x + 32, 100]) + T(x + 38, 92, 'D=' + nd, { s: 9, f: nd ? ON : MUTE, b: 1 }) +
+        box(x + 2, 100, 60, 46, 'D FF', '') + wire(Q[i], [x + 32, 146], [x + 32, 186]) + T(x + 32, 200, 'Q' + i + '=' + Q[i], { s: 11, a: 'middle', b: 1, f: Q[i] ? ON : INK }) +
+        dot(x + 32, 166, Q[i]) + wire(Q[i], [x + 32, 166], [x + 80, 166], [x + 80, 32], [x + 8, 32], [x + 8, 40]) +
+        wire(clk, [x + 6, 136], [x - 10, 136], [x - 10, 214]);
     }
-    s += wire(clk, [20, 214], [500, 214]) + T(500, 228, 'CLK', { s: 10, a: 'end', b: 1, f: clk ? ON : MUTE }) + wire(sin, [10, 30], [30 + 40, 30], [30 + 40, 42]) +
-      T(4, 24, 'serial', { s: 8, f: MUTE }) + T(240, 244, 'Mode: ' + mode + ' (the MUX select lines)', { s: 10, a: 'middle', f: MUTE });
-    V.render($(el, '.ck'), { logic: fig(svg(520, 250, s, '4-bit register: a multiplexer and a D flip-flop per bit'), 'Each MUX shows the value its flip-flop will store at the next clock edge.'), ic: V.mod.register(D, Q, mode, clk),
-      tr: '<p class="sm">Each bit is a 2-to-1 multiplexer (4 gates, 7 transistors; see the Multiplexer simulator) feeding a D flip-flop (10 gates, 18 transistors; see the Latches simulator, D flip-flop tab, Transistor circuit). One bit = 25 transistors, so this 4-bit register needs 100 and an 8-bit register 200.</p>' });
+    s += wire(clk, [20, 214], [510, 214]) + T(510, 228, 'CLK', { s: 10, a: 'end', b: 1, f: clk ? ON : MUTE }) +
+      T(270, 244, 'S1 S0 = ' + RMODE[mode][0] + ' (' + RMODE[mode][1] + '). Feedback lines: each Q goes back to its own MPX (A, hold) and to the neighbours’ B and C inputs.', { s: 9, a: 'middle', f: MUTE });
+    V.render($(el, '.ck'), { logic: fig(svg(540, 252, s, '4-bit shift register: a 4-way multiplexer and a D flip-flop per bit'), 'Each MPX shows the value its flip-flop will store at the next clock edge.'), ic: V.mod.register(D, Q, mode, clk, sin),
+      tr: '<p class="sm">Each bit is a 4-way multiplexer (a 2-to-4 decoder shared by all bits, plus 4 AND gates and an OR: about 14 transistors per bit when built from NAND gates) feeding a D flip-flop (10 gates, 18 transistors; see the Latches simulator, D flip-flop tab, Transistor circuit). A 4-bit shift register is about 130 transistors; an 8-bit one about 260.</p>' });
   };
-  el.querySelectorAll('[data-md]').forEach(b => b.onclick = () => { mode = b.dataset.md; draw(); });
+  el.querySelectorAll('[data-md]').forEach(b => b.onclick = () => { mode = +b.dataset.md; draw(); });
   $(el, '[data-sin]').onclick = () => { sin ^= 1; draw(); };
-  $(el, '.clkb').onclick = () => {
-    const n = [0, 1, 2, 3].map(i => mode === 'hold' ? Q[i] : mode === 'load' ? D[i] : (i === 3 ? sin : Q[i + 1]));
-    clk = 1; n.forEach((v, i) => Q[i] = v); draw(); setTimeout(() => { clk = 0; draw(); }, 300);
-  };
+  $(el, '.clkb').onclick = () => { const n = [0, 1, 2, 3].map(nextOf); clk = 1; n.forEach((v, i) => Q[i] = v); draw(); setTimeout(() => { clk = 0; draw(); }, 300); };
   draw();
 };
 
-/* ---------- 8-bit manual processor ---------- */
-const PF = [['A + B', (a, b) => a + b], ['A − B', (a, b) => a + (~b & 255) + 1], ['A AND B', (a, b) => a & b], ['A OR B', (a, b) => a | b], ['A XOR B', (a, b) => a ^ b], ['NOT A', a => ~a & 255], ['A', a => a], ['B', (a, b) => b]];
-const SH = [['A × 2 (shift left)', a => (a << 1)], ['A ÷ 2 (shift right)', a => a >> 1]];
+/* ---------- the 8-bit manual processor — Lecture 6/7, exactly as in the notes ---------- */
+const SH8 = ['unchanged', 'rotate left', 'arithmetic left shift', 'left shift with carry', 'rotate right', 'logical right shift', 'arithmetic right shift', 'shift right with carry'];
+function shift8(x, f, cin = 0) {
+  switch (f) {
+    case 0: return x; case 1: return ((x << 1) | (x >> 7)) & 255; case 2: return (x << 1) & 255; case 3: return ((x << 1) | cin) & 255;
+    case 4: return ((x >> 1) | ((x & 1) << 7)) & 255; case 5: return x >> 1; case 6: return (x >> 1) | (x & 128); default: return (x >> 1) | (cin << 7);
+  }
+}
+const CTRL = [['0', 'none (idle)'], ['1', 'ClkIR'], ['2', 'ClkA'], ['3', 'ClkB, ClkC'], ['4', 'ClkIR'], ['5', 'ClkRES, ClkC']];
+const QCODE = ['000', '001', '100', '010', '101', '110'];
 W['lab-proc'] = el => {
-  const R = { A: 0, B: 0, RES: 0, C: 0 };
-  const ctl = { IN: 5, sa: 0, sb: 0, f: 0, sh: 0, sr: 0, CA: 0, CB: 0, CR: 0, CC: 0 };
-  const PROG = [
-    ['Load 5 into A', 'A ← IN', { IN: 5, sa: 0, CA: 1 }], ['Load 3 into B', 'B ← IN', { IN: 3, sb: 0, CB: 1 }],
-    ['Add them', 'RES ← A + B, C ← carry', { f: 0, sr: 0, CR: 1, CC: 1 }], ['Copy the answer into A', 'A ← RES', { sa: 1, CA: 1 }],
-    ['Double it with the shifter', 'RES ← A × 2', { sh: 0, sr: 1, CR: 1 }], ['Subtract B', 'A ← RES; then RES ← A − B', { sa: 1, CA: 1 }], ['…', 'RES ← A − B, C ← no-borrow', { f: 1, sr: 0, CR: 1, CC: 1 }],
-  ];
-  let pstep = 0, flash = null;
-  el.innerHTML = head('Simulator', 'The 8-bit manual processor', 'You are the controller. Set the multiplexers and the ALU function, tick the registers that should load, then press Clock. Or press "Next step" to run a short program one register transfer at a time.') +
-    `<div class="pgrid"><div class="pctl"></div><div class="ck"></div></div><div class="prog"></div>` +
-    explain('This is a tiny computer with no program memory yet: a person plays the part of the control unit. Registers A and B are boxes holding numbers. The ALU does the maths on them, and the answer goes into RES. Each press of Clock does one small move, like "copy RES into A". Every program a computer runs is made of long lists of moves like these.',
-      '<p>Data path from the lectures: registers A and B feed the ALU and a shifter; a MUX selects which result is written to RES; C latches the ALU carry; input MUXes choose whether A and B load external data (IN) or the fed-back result. Each register has a clock-enable (C<sub>A</sub>, C<sub>B</sub>, C<sub>RES</sub>, C<sub>C</sub>) and all enabled registers load simultaneously on the same edge, so A ← RES and RES ← f(A, B) in one step both use the old values (that is register-transfer semantics, made safe by edge-triggered flip-flops). The controller’s job, automated in the next stage, is to produce the sequence of (select, function, enable) words, one per clock. Notation: A ← A + B means "on this clock edge, A loads the ALU output".</p>');
-  const draw = () => {
-    const alu = PF[ctl.f][1](R.A, R.B), aluV = alu & 255, carry = +(alu > 255), shv = SH[ctl.sh][1](R.A) & 255, rin = ctl.sr ? shv : aluV;
-    const ain = ctl.sa ? R.RES : ctl.IN, bin_ = ctl.sb ? R.RES : ctl.IN;
-    $(el, '.pctl').innerHTML = `<label>IN (switches) = <b>${ctl.IN}</b><input type="range" min="0" max="255" value="${ctl.IN}" data-c="IN"></label>
-      <label>A loads from<select data-c="sa"><option value="0">IN</option><option value="1">RES</option></select></label>
-      <label>B loads from<select data-c="sb"><option value="0">IN</option><option value="1">RES</option></select></label>
-      <label>ALU function<select data-c="f">${PF.map((p, i) => `<option value="${i}">${p[0]}</option>`).join('')}</select></label>
-      <label>Shifter<select data-c="sh">${SH.map((p, i) => `<option value="${i}">${p[0]}</option>`).join('')}</select></label>
-      <label>RES takes<select data-c="sr"><option value="0">ALU</option><option value="1">shifter</option></select></label>
-      <div class="row">${['CA', 'CB', 'CR', 'CC'].map(k => `<button class="tog" data-e="${k}" aria-pressed="${!!ctl[k]}">${{ CA: 'clock A', CB: 'clock B', CR: 'clock RES', CC: 'clock C' }[k]}</button>`).join('')}</div>
-      <div class="row"><button class="tog clkb">Clock ↑</button><button class="tog nx">Next step ▶</button><button class="tog rs">Reset</button></div>`;
-    ['sa', 'sb', 'f', 'sh', 'sr'].forEach(k => $(el, `[data-c="${k}"]`).value = ctl[k]);
-    // data path drawing
-    const hot = (k) => flash && flash.includes(k);
-    const reg = (x, y, w, name, v, k) => `<rect x="${x}" y="${y}" width="${w}" height="40" rx="7" fill="${hot(k) ? 'rgba(239,78,69,.14)' : '#fff'}" stroke="${ctl['C' + k[0]] || (k === 'RES' && ctl.CR) ? ON : INK}" stroke-width="2"/>` + T(x + 8, y + 16, name, { s: 10, f: MUTE, b: 1 }) + T(x + w - 8, y + 30, v + '', { s: 13, a: 'end', b: 1 });
-    const mx = (x, y, lab) => `<path d="M${x} ${y} H${x + 60} L${x + 50} ${y + 26} H${x + 10} Z" fill="#fff" stroke="${INK}" stroke-width="1.8"/>` + T(x + 30, y + 17, lab, { s: 9, a: 'middle', b: 1 });
-    const pa = ctl.CA, pb = ctl.CB, pr = ctl.CR;
-    let s = `<rect x="110" y="10" width="140" height="34" rx="7" fill="#1d1f27"/>` + T(118, 32, 'IN = ' + ctl.IN, { s: 12, f: '#fff', b: 1 }) +
-      wire(pa && !ctl.sa || pb && !ctl.sb, [180, 44], [180, 60]) + wire(pa && !ctl.sa, [180, 60], [75, 60], [75, 84]) + wire(pb && !ctl.sb, [180, 60], [255, 60], [255, 84]) + dot(180, 60, (pa && !ctl.sa) || (pb && !ctl.sb)) +
-      mx(40, 84, 'MUX A') + mx(220, 84, 'MUX B') + wire(pa, [70, 110], [70, 130]) + wire(pb, [250, 110], [250, 130]) +
-      reg(30, 130, 90, 'A', R.A, 'A') + reg(210, 130, 90, 'B', R.B, 'B') +
-      wire(pr && !ctl.sr || ctl.CC, [75, 170], [75, 210]) + wire(pr && !ctl.sr || ctl.CC, [255, 170], [255, 190], [160, 190], [160, 210]) + dot(75, 190, pr && ctl.sr) + wire(pr && ctl.sr, [75, 190], [40, 190], [40, 260], [20, 260]) +
-      `<path d="M50 210 H190 L170 254 H70 Z" fill="#fff" stroke="${INK}" stroke-width="2"/>` + T(120, 230, 'ALU', { s: 12, a: 'middle', b: 1 }) + T(120, 246, PF[ctl.f][0], { s: 10, a: 'middle', f: MUTE }) +
-      `<rect x="250" y="214" width="90" height="36" rx="6" fill="#fff" stroke="${INK}" stroke-width="2"/>` + T(295, 236, 'shifter', { s: 11, a: 'middle', b: 1 }) +
-      wire(pr && ctl.sr, [20, 260], [20, 200], [230, 200], [230, 232], [250, 232]) +
-      wire(pr && !ctl.sr, [120, 254], [120, 276], [175, 276], [175, 290]) + wire(pr && ctl.sr, [295, 250], [295, 276], [215, 276], [215, 290]) + mx(165, 290, 'MUX R') +
-      wire(ctl.CC, [80, 254], [80, 300], [70, 300], [70, 330]) + reg(30, 330, 80, 'C', R.C, 'C') +
-      wire(pr, [195, 316], [195, 330]) + reg(150, 330, 100, 'RES', R.RES, 'RES') +
-      wire((pa && ctl.sa) || (pb && ctl.sb), [200, 370], [200, 390], [360, 390], [360, 97], [282, 97]) + wire(pa && ctl.sa, [200, 390], [10, 390], [10, 97], [42, 97]) + dot(200, 390, (pa && ctl.sa) || (pb && ctl.sb)) +
-      T(262, 346, 'ALU = ' + aluV + (PF[ctl.f][0].includes('+') || PF[ctl.f][0].includes('−') ? ', carry ' + carry : ''), { s: 10, f: MUTE }) + T(262, 362, 'shifter = ' + shv, { s: 10, f: MUTE }) + T(212, 405, 'result bus (RES fed back)', { s: 9, f: MUTE });
-    $(el, '.ck').innerHTML = fig(svg(380, 412, s, '8-bit manual processor data path'), 'Red paths will be used at the next clock edge. A register with a red outline has its clock enabled.');
-    const p = PROG[pstep % PROG.length];
-    $(el, '.prog').innerHTML = `<ol class="psteps">${PROG.map((q, i) => `<li class="${i === pstep % PROG.length ? 'cur' : i < pstep ? 'done' : ''}"><b>${q[0]}</b> <code>${q[1]}</code></li>`).join('')}</ol>`;
-    el.querySelectorAll('[data-c]').forEach(x => x.oninput = x.onchange = () => { ctl[x.dataset.c] = +x.value; draw(); });
-    el.querySelectorAll('[data-e]').forEach(x => x.onclick = () => { ctl[x.dataset.e] ^= 1; draw(); });
-    $(el, '.clkb').onclick = () => {
-      const changed = [];
-      const nA = ain, nB = bin_, nR = rin, nC = carry;
-      if (ctl.CA) { R.A = nA; changed.push('A'); } if (ctl.CB) { R.B = nB; changed.push('B'); } if (ctl.CR) { R.RES = nR; changed.push('RES'); } if (ctl.CC) { R.C = nC; changed.push('C'); }
-      flash = changed; draw(); setTimeout(() => { flash = null; draw(); }, 500);
-    };
-    $(el, '.nx').onclick = () => { Object.assign(ctl, { CA: 0, CB: 0, CR: 0, CC: 0 }, PROG[pstep % PROG.length][2]); draw(); $(el, '.clkb').onclick(); Object.assign(ctl, { CA: 0, CB: 0, CR: 0, CC: 0 }); pstep++; if (pstep >= PROG.length) pstep = 0; };
-    $(el, '.rs').onclick = () => { Object.assign(R, { A: 0, B: 0, RES: 0, C: 0 }); pstep = 0; Object.assign(ctl, { CA: 0, CB: 0, CR: 0, CC: 0 }); draw(); };
+  const R = { A: 0, B: 0, RES: 0, C: 0, IR: 0 }; let state = 0, operate = 0, din = 1, prog = null, pi = 0, flash = [];
+  el.innerHTML = head('Simulator', 'The 8-bit manual processor (Lecture 6/7)', 'Everything comes in on the 8-bit Data In lines: first an instruction, then data, then a second instruction. A 5-state controller loads one group of registers per clock. Press "Load the (A+B)/2 program" and then "Next step" to watch the lecture’s worked example, or set Data In and press Clock yourself.') +
+    `<div class="row"><label class="sm">A = <input type="number" class="pa" min="0" max="255" value="10" style="width:70px"></label><label class="sm">B = <input type="number" class="pb" min="0" max="255" value="6" style="width:70px"></label><button class="tog ld">Load the (A+B)/2 program</button><button class="tog nx">Next step ▶</button></div>
+    <div class="adder4 dinrow"></div><div class="row"><button class="tog op"></button><button class="tog clkb">Clock (falling edge)</button><button class="tog rs">Reset</button></div>
+    <div class="pgrid"><div class="ck"></div><div class="side"></div></div><div class="plog"></div>` +
+    explain('This is a tiny computer that has no memory for programs yet. A person (or a list of bytes) puts each byte on the Data In switches at the right moment. The controller counts 1, 2, 3, 4, 5: at 1 it reads an instruction, at 2 it reads the first number into A, at 3 the second number into B, at 4 a second instruction, and at 5 it stores the answer in RES. The instruction byte sets the switches (multiplexers) that decide which way the numbers flow.',
+      '<p>Data path (Lecture 6/7): Data In feeds the IR, register B and input S=1 of the Sel A MPX; S=0 of Sel A is the fed-back output of the Sel RES MPX. A feeds the ALU and the eight-function shifter (shifter Cin = 0); B feeds the ALU. IR6 IR5 IR4 set both the ALU function and the shifter function. IR2 (S/R) picks RES ← shifter (0) or ALU (1); IR1 (S/C) picks Cin = 1 (0) or Cin = C (1); IR0 (S/A) picks A ← fed-back result (0) or Data In (1); IR7 and IR3 are unused. Controller: states 0–5, Operate = 1 runs 0→1→2→3→4→5→1, Operate = 0 returns to 0. State codes Q2Q1Q0: 0 = 000, 1 = 001, 2 = 100, 3 = 010, 4 = 101, 5 = 110, giving ClkA = Q2Q1′Q0′, ClkB = Q2′Q1, ClkC = Q1, ClkIR = Q0, ClkRES = Q2Q1, and next state D2 = I(Q0 + Q2′Q1), D1 = I·Q2·Q1′, D0 = I(Q1 + Q2′Q0′). The register clocks are made by NANDing these with the system clock, so the state register changes on the falling edge and the processor registers on the next rising edge: this avoids a race hazard.</p>');
+  const comb = () => {
+    const f = R.IR >> 4 & 7, cin = (R.IR >> 1 & 1) ? R.C : 1, alu = ALUF[f][1](R.A, R.B, cin, 255), sh = shift8(R.A, f, 0), res = (R.IR >> 2 & 1) ? alu.r : sh;
+    return { f, cin, alu, sh, res, ain: (R.IR & 1) ? din : res };
   };
+  const clock = () => {
+    const c = comb(), next = operate ? (state === 5 ? 1 : state + 1) : 0;
+    state = next; flash = [];
+    if (state === 1 || state === 4) { R.IR = din; flash = ['IR']; }
+    if (state === 2) { R.A = c.ain; flash = ['A']; }
+    if (state === 3) { R.B = din; R.C = c.alu.c; flash = ['B', 'C']; }
+    if (state === 5) { R.RES = c.res; R.C = c.alu.c; flash = ['RES', 'C']; }
+    draw();
+  };
+  const draw = () => {
+    const c = comb(), nextState = operate ? (state === 5 ? 1 : state + 1) : 0, will = { 1: ['IR'], 4: ['IR'], 2: ['A'], 3: ['B', 'C'], 5: ['RES', 'C'] }[nextState] || [];
+    $(el, '.dinrow').innerHTML = `<div class="arow"><span>Data In</span>${[7, 6, 5, 4, 3, 2, 1, 0].map(i => `<button class="bit" data-d="${i}" aria-pressed="${!!(din >> i & 1)}">${din >> i & 1}</button>`).join('')}<em>= ${din}</em></div>`;
+    el.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { din ^= 1 << +b.dataset.d; draw(); });
+    const ob = $(el, '.op'); ob.innerHTML = `Operate = <b>${operate}</b>`; ob.setAttribute('aria-pressed', !!operate);
+    const on = k => will.includes(k), hot = k => flash.includes(k);
+    const reg = (x, y, w, n, v) => `<rect x="${x}" y="${y}" width="${w}" height="36" rx="7" fill="${hot(n) ? 'rgba(239,78,69,.16)' : '#fff'}" stroke="${on(n) ? ON : INK}" stroke-width="${on(n) ? 2.6 : 2}"/>` + T(x + 7, y + 14, n, { s: 9, f: MUTE, b: 1 }) + T(x + w - 7, y + 27, v + '', { s: 12, a: 'end', b: 1 });
+    const mx = (x, y, n, sel, l0, l1) => `<path d="M${x} ${y} H${x + 70} L${x + 58} ${y + 26} H${x + 12} Z" fill="#fff" stroke="${INK}" stroke-width="1.8"/>` + T(x + 35, y + 12, n, { s: 8, a: 'middle', b: 1 }) + T(x + 35, y + 22, 'S=' + sel, { s: 8, a: 'middle', f: ON, b: 1 });
+    const fb = on('A') && !(R.IR & 1);
+    let s = T(4, 16, 'Data In', { s: 10, b: 1 }) + wire(on('IR') || on('B') || (on('A') && R.IR & 1), [22, 22], [22, 392]) +
+      wire(on('A') && (R.IR & 1), [22, 50], [70, 50], [70, 62]) + mx(40, 62, 'Sel A MPX', R.IR & 1) + T(28, 76, '1', { s: 8, f: MUTE }) + T(118, 76, '0', { s: 8, f: MUTE }) +
+      wire(on('A'), [75, 88], [75, 112]) + reg(30, 112, 90, 'A', R.A) +
+      wire(on('B'), [22, 96], [255, 96], [255, 112]) + reg(210, 112, 90, 'B', R.B) +
+      wire(on('RES') && !(R.IR >> 2 & 1) || fb && !(R.IR >> 2 & 1), [60, 148], [60, 190]) + `<rect x="20" y="190" width="100" height="36" rx="6" fill="#fff" stroke="${INK}" stroke-width="2"/>` + T(70, 206, 'Shifter', { s: 10, a: 'middle', b: 1 }) + T(70, 219, SH8[c.f].slice(0, 16), { s: 8, a: 'middle', f: MUTE }) +
+      wire(on('RES') || on('C') || fb, [95, 148], [95, 166], [200, 166], [200, 186]) + wire(on('RES') || on('C') || fb, [255, 148], [255, 186]) +
+      `<path d="M170 186 H310 L290 228 H190 Z" fill="#fff" stroke="${INK}" stroke-width="2"/>` + T(240, 204, 'ALU', { s: 11, a: 'middle', b: 1 }) + T(240, 218, bin(c.f, 3) + ' ' + ALUF[c.f][0], { s: 8, a: 'middle', f: MUTE }) +
+      mx(330, 190, 'Sel Cin MPX', R.IR >> 1 & 1) + T(338, 184, '1', { s: 8, f: MUTE }) + T(392, 184, 'C', { s: 8, f: MUTE }) + wire(on('RES') || on('C'), [365, 216], [365, 230], [312, 230], [304, 214]) + T(318, 244, 'Cin=' + c.cin, { s: 8, f: MUTE }) +
+      wire(on('C'), [280, 228], [280, 256], [420, 256], [420, 268]) + reg(380, 268, 70, 'C', R.C) + wire(0, [450, 286], [470, 286], [470, 178], [392, 178], [392, 190]) +
+      wire((on('RES') || fb) && !(R.IR >> 2 & 1), [70, 226], [70, 252], [150, 252], [150, 270]) + wire((on('RES') || fb) && (R.IR >> 2 & 1), [240, 228], [240, 252], [190, 252], [190, 270]) +
+      mx(135, 270, 'Sel RES MPX', R.IR >> 2 & 1) + wire(on('RES') || fb, [170, 296], [170, 312]) + dot(170, 304, fb) +
+      wire(fb, [170, 304], [490, 304], [490, 36], [105, 36], [105, 62]) + reg(125, 312, 90, 'RES', R.RES) + wire(0, [215, 330], [250, 330]) + T(254, 334, 'Data Out = ' + R.RES, { s: 10, b: 1 }) +
+      wire(on('IR'), [22, 376], [40, 376]) + reg(40, 358, 170, 'IR', bin(R.IR, 8)) +
+      `<rect x="250" y="352" width="230" height="46" rx="8" fill="#1d1f27"/>` + T(262, 370, 'Controller: state ' + state + ' (' + QCODE[state] + ')', { s: 10, f: '#fff', b: 1 }) + T(262, 388, 'next clock → state ' + nextState + ': ' + CTRL[nextState][1], { s: 9, f: '#ffb3ab' });
+    $(el, '.ck').innerHTML = fig(svg(500, 404, s, 'Data path of the 8-bit manual processor'), 'Red paths and red outlines show what the next clock will load. A register that just loaded is shaded.');
+    const b = i => R.IR >> i & 1;
+    $(el, '.side').innerHTML = `<table class="tt irt"><tr><th>bit</th><th>name</th><th>value</th><th>meaning now</th></tr>
+      <tr><td>7</td><td>UN</td><td>${b(7)}</td><td>unused</td></tr><tr><td>6–4</td><td>F/ALU-SHIFT</td><td>${bin(c.f, 3)}</td><td>ALU: ${ALUF[c.f][0]} · shifter: ${SH8[c.f]}</td></tr>
+      <tr><td>3</td><td>UN</td><td>${b(3)}</td><td>unused</td></tr><tr><td>2</td><td>S/R</td><td>${b(2)}</td><td>RES ← ${b(2) ? 'ALU' : 'shifter'}</td></tr>
+      <tr><td>1</td><td>S/C</td><td>${b(1)}</td><td>ALU Cin ← ${b(1) ? 'C (= ' + R.C + ')' : 'logic 1'}</td></tr><tr><td>0</td><td>S/A</td><td>${b(0)}</td><td>A ← ${b(0) ? 'Data In' : 'fed-back result'}</td></tr></table>
+      <div class="ring">${CTRL.map((s2, i) => `<span class="${i === state ? 'cur' : ''}">${s2[0]}<small>${s2[1]}</small></span>`).join('')}</div>`;
+    $(el, '.plog').innerHTML = prog ? `<ol class="psteps">${prog.map((p, i) => `<li class="${i === pi ? 'cur' : i < pi ? 'done' : ''}">Step ${p[2]}: Data In = <code>${p[0] === null ? '–' : p[3] || p[0]}</code> → ${p[1]}</li>`).join('')}</ol>` : '';
+  };
+  $(el, '.op').onclick = () => { operate ^= 1; draw(); };
+  $(el, '.clkb').onclick = clock;
+  $(el, '.rs').onclick = () => { Object.assign(R, { A: 0, B: 0, RES: 0, C: 0, IR: 0 }); state = 0; operate = 0; prog = null; pi = 0; flash = []; draw(); };
+  $(el, '.ld').onclick = () => {
+    const a = +$(el, '.pa').value & 255, bb = +$(el, '.pb').value & 255;
+    Object.assign(R, { A: 0, B: 0, RES: 0, C: 0, IR: 0 }); state = 0; operate = 1; pi = 0; flash = [];
+    prog = [[0b00000001, 'IR ← x000xxx1: ALU gives 0 and Cout 0; Sel A picks Data In', 1, 'x000xxx1'], [a, 'A ← Data In (IR0 = 1)', 2, '' + a], [bb, 'B ← Data In; C ← Cout = 0', 3, '' + bb],
+      [0b00110110, 'IR ← x011x11x: ALU = A plus B, RES ← ALU, Cin ← C (0)', 4, 'x011x11x'], [null, 'RES ← A plus B; C shows any overflow', 5],
+      [0b00110110, 'IR ← x011x110: same, but now Sel A picks the fed-back ALU result', 1, 'x011x110'], [null, 'A ← A plus B (through the feedback bus)', 2], [null, 'B ← whatever is on Data In (not used); C ← Cout', 3],
+      [0b01100000, 'IR ← x110x0xx: shifter = arithmetic right shift, RES ← shifter', 4, 'x110x0xx'], [null, 'RES ← (A plus B)/2. Done: set Operate = 0', 5]];
+    din = prog[0][0]; draw();
+  };
+  $(el, '.nx').onclick = () => { if (!prog) $(el, '.ld').onclick(); if (pi >= prog.length) { operate = 0; clock(); return; } if (prog[pi][0] !== null) din = prog[pi][0]; clock(); pi++; if (pi < prog.length && prog[pi][0] !== null) din = prog[pi][0]; draw(); };
   draw();
 };
 
@@ -376,7 +449,7 @@ const PROGS = {
 W['lab-fetch'] = el => {
   let S, prog = 'add', timer = null;
   const reset = () => { S = { PC: 0, MAR: 0, MDR: 0, IR: 0, A: 0, B: 0, OUT: null, C: 0, RAM: [...PROGS[prog].ram], step: 0, last: null, halt: 0, log: [] }; };
-  el.innerHTML = head('Simulator', 'Adding RAM: fetch and execute', 'The program now lives in memory. Every instruction is fetched in three clock steps (F1–F3), then executed in a few more. Press Step to move one clock, or Run.') +
+  el.innerHTML = head('Simulator', 'Adding RAM: fetch and execute', 'The program now lives in memory. Every instruction is fetched in three clock steps, exactly as in Lecture 8: MAR ← PC; MDR ← RAM[MAR], PC ← PC+1; IR ← MDR. Lecture 8 stops at the fetch, so the small instruction set used here to execute (LDA, ADD, SUB, STA, JMP, OUT, HLT, as in Ben Eater’s design) is my illustration, not from the notes.') +
     `<div class="row">${Object.entries(PROGS).map(([k, p]) => `<button class="tog" data-pg="${k}">${p.name}</button>`).join('')}</div><div class="row"><button class="tog st">Step ▶</button><button class="tog rn">Run</button><button class="tog rs">Reset</button></div><div class="pgrid"><div class="ck"></div><div class="ramw"></div></div><div class="flog"></div>` +
     explain('The computer keeps its instructions in memory, like a recipe written on numbered lines. The program counter (PC) is a finger pointing at the next line. To fetch, the computer reads the line under the finger, moves the finger down one line, and puts the instruction where it can read it (IR). Then it does what the line says. Fetch, do, fetch, do: that is all a computer ever does, billions of times a second.',
       '<p>Fetch, as in the lectures: F1 MAR ← PC; F2 MDR ← M[MAR], PC ← PC + 1; F3 IR ← MDR. The opcode (IR[7:4] here) is decoded, and execute steps E1… follow, e.g. ADD: MAR ← IR.addr; MDR ← M[MAR]; B ← MDR; A ← A + B. Every step is one register transfer on the shared bus, so the control unit is a step counter (T-states) plus a decoder, and each control line = Σ(opcode<sub>i</sub> · T<sub>k</sub>). This is the von Neumann model: program and data share one memory and one bus, which is also its bottleneck. This 8-bit version uses a 4-bit opcode and a 4-bit address (16 bytes of RAM, 74LS189 × 2), the same scheme as Ben Eater’s design; the 32-bit lecture machine widens every field.</p>');
@@ -432,27 +505,159 @@ W['lab-fetch'] = el => {
   reset(); draw();
 };
 
-/* ---------- 32-bit instruction format ---------- */
-W['lab-instr32'] = el => {
-  el.innerHTML = head('Simulator', 'The 32-bit instruction word', 'Type an instruction in hexadecimal (8 digits). The fields light up: operation code, destination register, source register and memory address, as in the 32-bit manual processor.') +
-    `<label>Instruction (hex): <input class="hx" value="0x01530020" spellcheck="false" style="font-family:monospace;max-width:180px"></label><div class="ck"></div><div class="out"></div>` +
-    explain('An instruction is just a number, but different parts of the number mean different things, like a postal address: country, city, street, house. The first part says what to do, the next two say which registers to use, and the last part says where in memory.',
-      '<p>Fields: bits 31–24 opcode (256 possible operations), 23–20 destination register, 19–16 source register (4 bits each, enough for R0–R6 plus spares), 15–0 address (64 K words). The controller decodes the opcode and steps through register transfers, for ADD: A ← R<sub>dest</sub>; B ← R<sub>src</sub>; R<sub>dest</sub> ← ALU, C ← carry. A bit mask (AND with 0x0000FFFF) extracts the address field onto the bus. The lecture design drives 15 clock-enables (C0–C14), 7 MUX selects (S0–S6) and 5 ALU function lines (F0–F4) from this decoder and a step counter. Same idea as the 8-bit machine, only wider.</p>');
-  const COLS = [['opcode', 24, 8, '#ef4e45'], ['dest', 20, 4, '#2a78d6'], ['src', 16, 4, '#1f9d63'], ['address', 0, 16, '#b26be0']];
-  const draw = () => {
-    let v = parseInt($(el, '.hx').value.replace(/^0x/i, ''), 16); if (!Number.isFinite(v)) v = 0; v = v >>> 0;
-    let s = '';
-    for (let b = 31; b >= 0; b--) {
-      const x = 10 + (31 - b) * 17, bit = v >>> b & 1, col = COLS.find(c => b >= c[1] && b < c[1] + c[2])[3];
-      s += `<rect x="${x}" y="30" width="16" height="26" rx="3" fill="${bit ? col : '#fff'}" stroke="${col}" stroke-width="1.5"/>` + T(x + 8, 48, bit, { s: 11, a: 'middle', b: 1, f: bit ? '#fff' : col }) + (b % 4 === 0 || b === 31 ? T(x + 8, 22, b, { s: 8, a: 'middle', f: MUTE }) : '');
-    }
-    COLS.forEach(([n, lo, w, col]) => { const x1 = 10 + (31 - (lo + w - 1)) * 17, x2 = 10 + (31 - lo) * 17 + 16; s += `<path d="M${x1} 64 V70 H${x2} V64" fill="none" stroke="${col}" stroke-width="2"/>` + T((x1 + x2) / 2, 86, n, { s: 11, a: 'middle', b: 1, f: col }); });
-    $(el, '.ck').innerHTML = fig(svg(570, 96, s, '32-bit instruction fields'));
-    const op = v >>> 24, d = v >>> 20 & 15, sr = v >>> 16 & 15, ad = v & 0xffff;
-    $(el, '.out').innerHTML = `<div><b>${op} (0x${op.toString(16).padStart(2, '0')})</b><span>opcode</span></div><div><b>R${d}</b><span>destination</span></div><div><b>R${sr}</b><span>source</span></div><div><b>${ad} (0x${ad.toString(16).padStart(4, '0')})</b><span>address</span></div>
-      <div class="ok" style="grid-column:1/-1"><b>If this opcode is ADD: A ← R${d} · B ← R${sr} · R${d} ← A + B, C ← carry</b><span>three clock steps after the fetch</span></div>`;
+/* ---------- the 32-bit manual processor with RAM — Lecture 9/10 ---------- */
+// Register transfers exactly as in the lecture tables. Tokens: dest<-src.
+const I32 = {
+  LOAD: { f: 1, steps: [['MAR<-MASK'], ['MDR<-MEM'], ['RD<-MDR']] },
+  STORE: { f: 1, steps: [['MAR<-MASK', 'A<-RD'], ['MEM<-A']] },
+  JUMP: { f: 1, steps: [['PC<-MASK']] },
+  CALL: { f: 1, steps: [['PC<-PC+1'], ['RD<-PC'], ['PC<-MASK']] },
+  LOADINDIRECT: { f: 2, steps: [['A<-RS'], ['MAR<-A'], ['MDR<-MEM'], ['RD<-MDR']] },
+  STOREINDIRECT: { f: 2, steps: [['A<-RS'], ['MAR<-A', 'A<-RD'], ['MEM<-A']] },
+  JUMPINDIRECT: { f: 2, steps: [['A<-RS'], ['PC<-A']] },
+  CALLINDIRECT: { f: 2, steps: [['PC<-PC+1', 'A<-RS'], ['RD<-PC'], ['PC<-A']] },
+  CLEAR: { f: 1, steps: [['RD<-ALU:0']] },
+  INC: { f: 1, steps: [['A<-RD'], ['B<-ALU:0'], ['RD<-ALU:3:1', 'C<-COUT:3:1']] },
+  DEC: { f: 1, steps: [['A<-RD'], ['B<-ALU:7'], ['RD<-ALU:3', 'C<-COUT:3']] },
+  COMP: { f: 1, steps: [['A<-RD'], ['B<-ALU:7'], ['RD<-ALU:4']] },
+  ASL: { f: 1, steps: [['A<-RD'], ['RD<-SH:1']] },
+  ASR: { f: 1, steps: [['A<-RD'], ['RD<-SH:2']] },
+  ROR: { f: 1, steps: [['A<-RD'], ['RD<-SH:3']] },
+  RETURN: { f: 1, steps: [['A<-RD'], ['PC<-SH:0']] },
+  MOVE: { f: 2, steps: [['A<-RS'], ['RD<-SH:0']] },
+  ADD: { f: 2, steps: [['A<-RS'], ['B<-RD'], ['RD<-ALU:3', 'C<-COUT:3']] },
+  SUBTRACT: { f: 2, steps: [['A<-RS'], ['B<-RD'], ['RD<-ALU:2', 'C<-COUT:2']] },
+  AND: { f: 2, steps: [['A<-RS'], ['B<-RD'], ['RD<-ALU:6', 'C<-COUT:6']] },
+  OR: { f: 2, steps: [['A<-RS'], ['B<-RD'], ['RD<-ALU:5', 'C<-COUT:5']] },
+  XOR: { f: 2, steps: [['A<-RS'], ['B<-RD'], ['RD<-ALU:4', 'C<-COUT:4']] },
+  COMPARE: { f: 2, steps: [['A<-RS'], ['B<-RD'], ['C<-COUT:2']] },
+  SKIP: { f: 3, steps: [['PC<-PC+1']] },
+  SKIPPOSITIVE: { f: 3, steps: [['PC<-PC+1?P']] },
+  SKIPNEGATIVE: { f: 3, steps: [['PC<-PC+1?N']] },
+  NOP: { f: 3, steps: [] },
+};
+const FETCH32 = [['MAR<-PC', 'PC<-PC+1'], ['MDR<-MEM'], ['IR<-MDR']];
+const SH4 = ['No action', 'Arithmetic shift left', 'Arithmetic shift right', 'Rotate right'];
+const M32 = 0xffffffff;
+function sh32(x, f) { x >>>= 0; return f === 1 ? (x << 1) >>> 0 : f === 2 ? ((x >>> 1) | (x & 0x80000000)) >>> 0 : f === 3 ? ((x >>> 1) | ((x & 1) << 31)) >>> 0 : x; }
+function alu32(a, b, f, ci) {
+  a >>>= 0; b >>>= 0;
+  if (f === 3) { const s = a + b + ci; return { r: s >>> 0, c: +(s > M32) }; }
+  if (f === 2) { const d = a - b - ci; return { r: d >>> 0, c: +(d < 0) }; }
+  if (f === 1) { const d = b - a - ci; return { r: d >>> 0, c: +(d < 0) }; }
+  return { r: [0, 0, 0, 0, a ^ b, a | b, a & b, M32][f] >>> 0, c: 0 };
+}
+const disp = v => { v >>>= 0; return v > 0x7fffffff ? `${v - 4294967296}` : `${v}`; };
+// control signals for one state, from its transfers (names as in the lecture: C0–C14, S0–S6, F0–F5)
+function signals(tok, ins) {
+  const c = new Set(); let bus = null, rsel = null, s3 = null, alu = 0, sh = 0, f5 = 0;
+  const rd = ins ? ins.rd : 0, rs = ins ? ins.rs : 0;
+  tok.forEach(t => {
+    const [d, src] = t.split('<-'), [s, a1, a2] = src.split(':');
+    if (d === 'RD') c.add('C' + rd); else c.add({ A: 'C7', B: 'C8', C: 'C9', PC: 'C10', MAR: 'C11', IR: 'C12', MEM: 'C13', MDR: 'C14' }[d]);
+    if (s === 'RD' || s === 'RS') rsel = s === 'RD' ? 'R' + rd + ' (Rdest)' : 'R' + rs + ' (Rsrc)';
+    if (s.startsWith('PC+1')) s3 = '1 (incrementer)';
+    if (d === 'PC' && !s.startsWith('PC+1')) s3 = '0 (bus)';
+    if (s === 'MASK') bus = 'Mask'; if (s === 'MDR' && d !== 'IR') bus = 'MDR'; if (s === 'PC' && d !== 'PC') bus = 'PC';
+    if (s === 'A' || s === 'SH') { bus = 'Shifter'; sh = +(a1 || 0); }
+    if (s === 'ALU') { bus = 'ALU'; alu = +a1; f5 = +(a2 || 0); if (d === 'B') rsel = 'Bus'; }
+    if (s === 'COUT') { alu = +a1; f5 = +(a2 || 0); }
+  });
+  const busCode = { Shifter: '000', ALU: '001', PC: '010', Mask: '100', MDR: '101' }[bus];
+  return { clk: [...c], bus, busCode, rsel, s3, alu, sh, f5 };
+}
+W['lab-proc32'] = el => {
+  const names = Object.keys(I32);
+  let S, ins = { op: 'ADD', rd: 1, rs: 2, addr: 12 }, timer = null;
+  const reset = () => {
+    S = { R: [0, 5, 3, 7, 0, 0, 12], A: 0, B: 0, C: 0, PC: 0, MAR: 0, MDR: 0, IR: null, MEM: Array(16).fill(0), st: 0, last: null, log: [], done: false };
+    S.MEM[0] = { ...ins }; S.MEM[1] = { op: 'NOP', rd: 0, rs: 0, addr: 0 }; S.MEM[12] = 42; S.MEM[13] = 99;
   };
-  $(el, '.hx').oninput = draw; draw();
+  el.innerHTML = head('Simulator', 'The 32-bit processor: fetch and execute, step by step', 'Pick an instruction and its registers. Every clock runs one state: F1, F2, F3 fetch the instruction, then E1–E4 carry it out, exactly following the register-transfer tables of Lecture 9/10. The control lines the controller must set are listed for every state.') +
+    `<div class="row p32c"><label class="sm">Instruction <select class="iop">${names.map(n => `<option>${n}</option>`).join('')}</select></label><label class="sm">Rdest <select class="ird">${[0, 1, 2, 3, 4, 5, 6].map(i => `<option value="${i}">R${i}</option>`).join('')}</select></label><label class="sm">Rsrc <select class="irs">${[0, 1, 2, 3, 4, 5, 6].map(i => `<option value="${i}">R${i}</option>`).join('')}</select></label><label class="sm">Address <input type="number" class="iad" min="0" max="15" value="12" style="width:60px"></label></div>
+    <div class="ck iw"></div><div class="row"><button class="tog st">Clock: next state ▶</button><button class="tog rn">Run</button><button class="tog rs">Reset</button></div>
+    <div class="pgrid"><div class="ck dp"></div><div class="side"></div></div><div class="sig"></div>` +
+    explain('Now the computer is bigger (32 bits) and has seven registers, R0 to R6, that a program can use for its own numbers. Every instruction is done in small moves called register transfers, one move (or two at once) per clock tick. First three ticks fetch the instruction from memory (F1, F2, F3). Then one to four more ticks do the work (E1 to E4). The controller is the part that, on every tick, turns on exactly the right switches and loads exactly the right registers.',
+      '<p>Data path: R0–R6 (clocks C0–C6) feed a register-select MPX (S2 S1 S0: R0–R6, or 111 = Bus) whose output loads A (C7) and B (C8). A feeds the four-function shifter (F4 F3: 00 no action, 01 ASL, 10 ASR, 11 ROR) and the ALU (F2 F1 F0, same table as the 8-bit ALU; Cin = F5); Cout loads C (C9), which goes to the controller. The internal-bus MPX (S6 S5 S4: 000 shifter, 001 ALU, 010 PC, 100 bit mask, 101 MDR) drives R0–R6, the register-select MPX, the PC MPX (S3: 0 bus, 1 incrementer), the MAR (C11) and the memory Din. Memory Dout → MDR (C14) → IR (C12), bit mask and bus. The bit mask passes I0–I19 and ties O20–O31 to 0, turning the 20-bit address field into a 32-bit address. Fetch: F1 MAR ← PC; PC ← PC+1, F2 MDR ← Memory, F3 IR ← MDR. Instruction words: Format 1 Opcode (31–24) | Rdest (23–20) | Address (19–0); Format 2 Opcode | Rdest | Rscr (19–16) | unused; Format 3 Opcode | unused. Rdest uses IR22–20 with 7 registers. The notes give no numeric opcode values, so the opcode field here shows the name only. The controller has 7 states (F1 000, F2 011, F3 001, E1 010, E2 100, E3 110, E4 111) and one input C = "continue", built from the opcode decoder (8 to 256) and the state decoder (3 to 8); it is a Mealy machine because the output logic needs the instruction.</p>');
+  const steps = op => [...FETCH32, ...I32[op].steps];
+  const stName = i => i < 3 ? 'F' + (i + 1) : 'E' + (i - 2);
+  const exec = () => {
+    if (S.done) return;
+    const ir = S.IR, list = steps(ir ? ir.op : 'NOP');
+    if (S.st >= 3 && (!ir || S.st >= list.length)) { S.st = 0; }
+    const toks = S.st < 3 ? FETCH32[S.st] : list[S.st];
+    const old = { ...S, R: [...S.R], MEM: [...S.MEM] }, cur = S.st < 3 ? null : ir, rd = cur ? cur.rd : 0, rs = cur ? cur.rs : 0;
+    const mask = old.MDR && typeof old.MDR === 'object' ? old.MDR.addr : (old.MDR >>> 0) & 0xfffff;
+    const getv = src => {
+      const [s, a1, a2] = src.split(':');
+      if (s === 'PC') return old.PC; if (s === 'MASK') return mask; if (s === 'MDR') return old.MDR; if (s === 'MEM') return old.MEM[old.MAR & 15];
+      if (s === 'RD') return old.R[rd]; if (s === 'RS') return old.R[rs]; if (s === 'A') return old.A; if (s === 'SH') return sh32(old.A, +a1);
+      if (s === 'ALU') return alu32(old.A, old.B, +a1, +(a2 || 0)).r; if (s === 'COUT') return alu32(old.A, old.B, +a1, +(a2 || 0)).c;
+    };
+    toks.forEach(t => {
+      const [d, src] = t.split('<-');
+      if (src.startsWith('PC+1')) { const cond = src.split('?')[1]; if (!cond || (cond === 'N' ? old.C === 1 : old.C === 0)) S.PC = (old.PC + 1) & 15; return; }
+      const v = getv(src);
+      if (d === 'RD') S.R[rd] = v; else if (d === 'MEM') S.MEM[old.MAR & 15] = v; else if (d === 'PC') S.PC = v & 15; else if (d === 'MAR') S.MAR = v & 15; else S[d] = v;
+    });
+    S.last = { st: S.st, toks, ins: cur }; S.log.unshift(stName(S.st) + ': ' + toks.join('; ').replace(/<-/g, ' ← '));
+    S.log = S.log.slice(0, 8);
+    S.st++;
+    const nlist = steps(S.IR ? S.IR.op : 'NOP');
+    if (S.st >= 3 && S.st >= nlist.length) { S.st = 0; if (S.IR && S.IR.op === 'NOP') { S.done = true; stop(); } }
+    draw();
+  };
+  const stop = () => { clearInterval(timer); timer = null; const r = $(el, '.rn'); if (r) r.textContent = 'Run'; };
+  const word = w => {
+    if (!w || typeof w !== 'object') return '';
+    const f = I32[w.op].f, cells = [];
+    for (let b = 31; b >= 0; b--) {
+      let col, bit;
+      if (b >= 24) { col = '#ef4e45'; bit = '·'; }
+      else if (f !== 3 && b >= 20) { col = '#2a78d6'; bit = w.rd >> (b - 20) & 1; }
+      else if (f === 2 && b >= 16) { col = '#1f9d63'; bit = w.rs >> (b - 16) & 1; }
+      else if (f === 1) { col = '#b26be0'; bit = w.addr >> b & 1; }
+      else { col = '#c9cad3'; bit = 0; }
+      const x = 10 + (31 - b) * 17;
+      cells.push(`<rect x="${x}" y="22" width="16" height="24" rx="3" fill="#fff" stroke="${col}" stroke-width="1.5"/>` + T(x + 8, 39, bit, { s: 10, a: 'middle', b: 1, f: col }) + (b % 4 === 3 || b === 0 ? T(x + 8, 16, b, { s: 7, a: 'middle', f: MUTE }) : ''));
+    }
+    const lab = f === 1 ? [['Opcode: ' + w.op, 31, 24, '#ef4e45'], ['Rdest', 23, 20, '#2a78d6'], ['Address = ' + w.addr, 19, 0, '#b26be0']] : f === 2 ? [['Opcode: ' + w.op, 31, 24, '#ef4e45'], ['Rdest', 23, 20, '#2a78d6'], ['Rscr', 19, 16, '#1f9d63'], ['unused', 15, 0, '#9aa0ad']] : [['Opcode: ' + w.op, 31, 24, '#ef4e45'], ['unused', 23, 0, '#9aa0ad']];
+    return svg(570, 80, cells.join('') + lab.map(([n, hi, lo, col]) => { const x1 = 10 + (31 - hi) * 17, x2 = 10 + (31 - lo) * 17 + 16; return `<path d="M${x1} 52 V58 H${x2} V52" fill="none" stroke="${col}" stroke-width="2"/>` + T((x1 + x2) / 2, 72, n, { s: 10, a: 'middle', b: 1, f: col }); }).join(''), 'Instruction word');
+  };
+  const draw = () => {
+    $(el, '.iw').innerHTML = fig(word(ins), `Format ${I32[ins.op].f}. The notes give no numeric opcode values, so the opcode bits are shown as dots.`);
+    const L = S.last, sig = L ? signals(L.toks, L.ins) : null, act = new Set();
+    if (L) L.toks.forEach(t => { const [d, s] = t.split('<-'); act.add(d === 'RD' ? 'R' + L.ins.rd : d); const s0 = s.split(':')[0].split('?')[0]; act.add(s0 === 'RD' ? 'R' + L.ins.rd : s0 === 'RS' ? 'R' + L.ins.rs : s0 === 'SH' ? 'Shifter' : s0 === 'COUT' ? 'ALU' : s0 === 'PC+1' ? '+1' : s0 === 'MASK' ? 'Mask' : s0 === 'MEM' ? 'Memory' : s0); if (s0 === 'A' && d !== 'A') act.add('Shifter'); if (d === 'MEM') act.add('Memory'); });
+    const bx = (x, y, w, h, n, v, key) => { const k = key || n, on = act.has(k); return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${on ? 'rgba(239,78,69,.13)' : '#fff'}" stroke="${on ? ON : INK}" stroke-width="${on ? 2.4 : 1.6}"/>` + T(x + 6, y + 13, n, { s: 9, b: 1, f: MUTE }) + (v !== undefined ? T(x + w - 6, y + h - 7, v, { s: 11, a: 'end', b: 1 }) : ''); };
+    let s = '';
+    S.R.forEach((v, i) => s += bx(10, 10 + i * 34, 80, 28, 'R' + i, disp(v)));
+    s += `<path d="M110 40 L140 55 L140 200 L110 215 Z" fill="#fff" stroke="${INK}" stroke-width="1.6"/>` + T(125, 130, 'MPX', { s: 8, a: 'middle', b: 1 }) + T(125, 228, 'S2–S0', { s: 8, a: 'middle', f: MUTE });
+    s += bx(165, 40, 80, 30, 'A', disp(S.A)) + bx(165, 150, 80, 30, 'B', disp(S.B)) + bx(270, 20, 90, 34, 'Shifter', '', 'Shifter') + T(315, 48, 'F4 F3', { s: 8, a: 'middle', f: MUTE }) +
+      `<path d="M270 90 H360 L345 140 H285 Z" fill="${act.has('ALU') ? 'rgba(239,78,69,.13)' : '#fff'}" stroke="${act.has('ALU') ? ON : INK}" stroke-width="1.8"/>` + T(315, 112, 'ALU', { s: 10, a: 'middle', b: 1 }) + T(315, 126, 'F2–F0, F5', { s: 8, a: 'middle', f: MUTE }) +
+      bx(290, 160, 50, 28, 'C', S.C);
+    s += `<path d="M390 20 L420 35 L420 250 L390 265 Z" fill="#fff" stroke="${INK}" stroke-width="1.6"/>` + T(405, 140, 'BUS', { s: 8, a: 'middle', b: 1 }) + T(405, 152, 'MPX', { s: 8, a: 'middle', b: 1 }) + T(405, 278, 'S6–S4', { s: 8, a: 'middle', f: MUTE }) +
+      wireW(sig ? ON : OFF, sig && sig.bus ? 3.5 : 2, [420, 142], [440, 142], [440, 300], [5, 300], [5, 10]) + T(12, 314, 'internal bus' + (sig && sig.bus ? ' = ' + sig.bus : ''), { s: 9, f: sig && sig.bus ? ON : MUTE, b: 1 });
+    s += bx(460, 10, 90, 30, 'PC', S.PC) + bx(460, 50, 40, 26, '+1') + bx(460, 90, 90, 30, 'MAR', S.MAR) + bx(460, 135, 90, 56, 'Memory', '16 words') + bx(460, 205, 90, 30, 'MDR', typeof S.MDR === 'object' ? S.MDR.op : disp(S.MDR)) +
+      bx(460, 248, 90, 30, 'IR', S.IR ? S.IR.op : '–') + bx(320, 232, 60, 26, 'Mask', '') + T(350, 270, 'bit mask', { s: 8, a: 'middle', f: MUTE });
+    s += `<rect x="460" y="292" width="90" height="34" rx="6" fill="#1d1f27"/>` + T(505, 306, 'Controller', { s: 9, a: 'middle', f: '#fff', b: 1 }) + T(505, 320, 'next: ' + (S.done ? 'stopped' : stName(S.st)), { s: 9, a: 'middle', f: '#ffb3ab' });
+    $(el, '.dp').innerHTML = fig(svg(560, 330, s, '32-bit processor data path'), L ? `Just ran ${stName(L.st)}: ${L.toks.join('; ').replace(/<-/g, ' ← ').replace(/:\d(:\d)?/g, '').replace(/\?[PN]/, ' (if the condition holds)').replace(/\bRD\b/g, 'R' + (L.ins ? L.ins.rd : '')).replace(/\bRS\b/g, 'R' + (L.ins ? L.ins.rs : '')).replace('COUT', 'ALU Cout').replace(/\bSH\b/, 'shifter').replace('MASK', 'MDR (via the bit mask)').replace(/\bMEM\b/g, 'Memory')}` : 'Press Clock to run F1.');
+    const list = steps(S.IR ? S.IR.op : ins.op);
+    $(el, '.side').innerHTML = `<p class="sm"><b>${(S.IR || ins).op}</b>: ${list.length - 3} execute state${list.length - 3 === 1 ? '' : 's'}</p><ol class="psteps">${list.map((t, i) => `<li class="${S.last && S.last.st === i ? 'cur' : ''}"><code>${stName(i)}</code> ${t.join('; ').replace(/<-/g, ' ← ').replace(/ALU:0/, 'ALU (zero out)').replace(/ALU:7/, 'ALU (−1 out)').replace(/(ALU|COUT|SH):\d(:\d)?/g, '$1').replace('COUT', 'ALU Cout').replace('SH', 'Shifter').replace('MASK', 'MDR via the bit mask').replace(/\?[PN]/, ' (if…)').replace('RD', 'Rdest').replace('RS', 'Rsrc').replace('RD', 'Rdest').replace('MEM', 'Memory').replace('MEM', 'Memory')}</li>`).join('')}</ol>
+      <table class="tt ram"><tr><th>addr</th><th>word</th></tr>${S.MEM.map((v, i) => `<tr class="${i === S.PC ? 'cur' : ''} ${i === S.MAR ? 'mar' : ''}"><td>${i}</td><td>${typeof v === 'object' ? v.op + (I32[v.op].f !== 3 ? ' R' + v.rd : '') + (I32[v.op].f === 2 ? ', R' + v.rs : '') + (I32[v.op].f === 1 && !['CLEAR', 'INC', 'DEC', 'COMP', 'ASL', 'ASR', 'ROR', 'RETURN'].includes(v.op) ? ', ' + v.addr : '') : disp(v)}</td></tr>`).join('')}</table>`;
+    $(el, '.sig').innerHTML = sig ? `<table class="tt sigt"><tr><th>Control line</th><th>Value in ${stName(L.st)}</th><th>Meaning</th></tr>
+      <tr><td>C0–C14 (clocks)</td><td>${sig.clk.join(', ')}</td><td>${sig.clk.map(c => ({ C7: 'A', C8: 'B', C9: 'C', C10: 'PC', C11: 'MAR', C12: 'IR', C13: 'Memory write', C14: 'MDR' }[c] || 'R' + c.slice(1))).join(', ')} load on this edge</td></tr>
+      <tr><td>S6 S5 S4</td><td>${sig.busCode || '000 (default)'}</td><td>internal bus = ${sig.bus || 'shifter (default)'}</td></tr>
+      <tr><td>S3</td><td>${sig.s3 || '–'}</td><td>PC input</td></tr><tr><td>S2 S1 S0</td><td>${sig.rsel ? (sig.rsel === 'Bus' ? '111' : bin(+sig.rsel[1], 3)) : '–'}</td><td>register select = ${sig.rsel || 'not used'}</td></tr>
+      <tr><td>F2 F1 F0</td><td>${bin(sig.alu, 3)}</td><td>ALU = ${ALUF[sig.alu][0]}${sig.alu ? '' : ' (default)'}</td></tr><tr><td>F4 F3</td><td>${bin(sig.sh, 2)}</td><td>shifter = ${SH4[sig.sh]}</td></tr><tr><td>F5</td><td>${sig.f5}</td><td>ALU carry in</td></tr></table>
+      <p class="sm"><b>Last states:</b> ${S.log.map(x => `<code>${x}</code>`).join(' ← ')}</p>` : '';
+  };
+  const setIns = () => { ins = { op: $(el, '.iop').value, rd: +$(el, '.ird').value, rs: +$(el, '.irs').value, addr: +$(el, '.iad').value & 15 }; stop(); reset(); draw(); };
+  $(el, '.iop').value = ins.op; $(el, '.ird').value = ins.rd; $(el, '.irs').value = ins.rs;
+  ['.iop', '.ird', '.irs', '.iad'].forEach(k => $(el, k).onchange = setIns);
+  $(el, '.st').onclick = () => { stop(); exec(); };
+  $(el, '.rn').onclick = () => { if (timer) return stop(); $(el, '.rn').textContent = 'Pause'; timer = setInterval(exec, 600); };
+  $(el, '.rs').onclick = () => { stop(); reset(); draw(); };
+  reset(); draw();
 };
 
 document.querySelectorAll('.widget[data-w^="lab-"]').forEach(el => { const f = W[el.dataset.w]; if (f) f(el); });

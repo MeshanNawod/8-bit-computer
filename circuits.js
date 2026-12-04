@@ -7,7 +7,7 @@ const svg = (w, h, body, label) => `<svg class="ckt" viewBox="0 0 ${w} ${h}" rol
 const wire = (v, ...p) => `<polyline points="${p.map(q => q.join(',')).join(' ')}" fill="none" stroke="${c(v)}" stroke-width="${v ? 3 : 2.2}" stroke-linejoin="round" stroke-linecap="round"/>`;
 const wireW = (col, w, ...p) => `<polyline points="${p.map(q => q.join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
 const dot = (x, y, v) => `<circle cx="${x}" cy="${y}" r="3.5" fill="${c(v)}"/>`;
-const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.s || 12}" font-family="${o.m === false ? 'Inter,sans-serif' : 'JetBrains Mono,monospace'}" text-anchor="${o.a || 'start'}" fill="${o.f || INK}" font-weight="${o.b ? 700 : 500}">${t}</text>`;
+const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.s || 12}" font-family="${o.m === false ? 'Inter,sans-serif' : 'JetBrains Mono,monospace'}" text-anchor="${o.a || 'start'}" fill="${o.f || INK}" font-weight="${o.b ? 700 : 500}">${String(t).replace(/</g, '&lt;')}</text>`;
 const pill = (x, y, name, v) => `<g><rect x="${x}" y="${y - 11}" width="${name.length * 8 + 34}" height="22" rx="11" fill="${v ? '#16171d' : '#fff'}" stroke="#16171d" stroke-width="1.5"/>${T(x + 10, y + 4, name + '=' + (v ? 1 : 0), { f: v ? '#fff' : INK, b: 1 })}</g>`;
 const zig = (pts) => `<polyline points="${pts.map(q => q.join(',')).join(' ')}" fill="none" stroke="${INK}" stroke-width="2"/>`;
 // vertical resistor between y1 and y2 at x (zigzag 36 px in the middle)
@@ -285,5 +285,5 @@ function legend() {
   ].join('');
 }
 
-return { h: { svg, wire, dot, T, pill, gate, gout, box, ON, OFF, INK, MUTE }, legend, transistorGate, latchCircuit, c555, cTransistorPot, cLedPot, cDivider, halfAdder, fullAdder, adder4 };
+return { h: { svg, wire, wireW, dot, T, pill, gate, gout, box, ON, OFF, INK, MUTE }, legend, transistorGate, latchCircuit, c555, cTransistorPot, cLedPot, cDivider, halfAdder, fullAdder, adder4 };
 })();

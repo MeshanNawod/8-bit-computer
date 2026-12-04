@@ -277,6 +277,10 @@ table.kmap th.corner{font-size:.7rem;color:var(--mute)}td.mu{color:var(--mute)}
 .pctl label{display:block;margin:6px 0;font-size:.88rem}.pctl select,.pctl input{display:block;width:100%;margin-top:3px}
 ol.psteps{font-size:.88rem;padding-left:22px}ol.psteps li{margin:3px 0;color:var(--mute)}ol.psteps li.cur{color:var(--ink);font-weight:600}ol.psteps li.done{opacity:.7}
 @media(max-width:640px){.vtabs{flex-wrap:nowrap;overflow-x:auto}.vt{font-size:.72rem;padding:6px 8px;white-space:nowrap}.trgrid{grid-template-columns:1fr 1fr}}
+table.kmap td.dc{background:#f2f0ff}
+.ring{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.ring span{border:1px solid var(--line);border-radius:8px;padding:4px 8px;font:600 .8rem var(--mono);background:#fff;text-align:center}.ring span small{display:block;font-weight:500;font-size:.65rem;color:var(--mute)}.ring span.cur{border-color:#ef4e45;box-shadow:inset 0 0 0 2px #ef4e45}
+.widget[data-w=lab-proc32] .pgrid{display:block}.widget[data-w=lab-proc32] .pgrid .side{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+table.irt td,table.sigt td{font-size:.78rem}table.sigt{width:100%}.p32c select,.p32c input{margin-left:4px}
 table.ram tr.mar td{box-shadow:inset 0 0 0 2px #2a78d6}
 </style>
 </head>
@@ -333,7 +337,7 @@ table.ram tr.mar td{box-shadow:inset 0 0 0 2px #2a78d6}
 <li class="tg"><a href="#g-clock">Part 3: The clock</a><ol><li><a href="#step-20"><span>20</span>The Clock: the Heartbeat of the Computer</a></li><li><a href="#step-21"><span>21</span>Meet the 555 Timer</a></li><li><a href="#step-22"><span>22</span>How R and C Set the Clock Speed</a></li><li><a href="#step-23"><span>23</span>Why the Extra Capacitors, and Why Pin 4 Goes to +5 V</a></li><li><a href="#step-24"><span>24</span>Clock Part 1A: the Astable 555 Timer (Automatic Clock)</a></li><li><a href="#step-25"><span>25</span>Clock Part 1B: Adding a Speed Knob</a></li><li><a href="#step-26"><span>26</span>Clock Part 2: the Monostable 555 (Manual Step Button)</a></li><li><a href="#step-27"><span>27</span>Clock Part 3: the Bistable 555 (Bounce-Free Mode Switch)</a></li><li><a href="#step-28"><span>28</span>Clock Part 4A: Putting the Clocks Together</a></li><li><a href="#step-29"><span>29</span>All Three 555s on One Board</a></li><li><a href="#step-30"><span>30</span>Clock Part 4B: Clock Logic</a></li><li><a href="#step-31"><span>31</span>Clock Selector and Halt Logic</a></li></ol></li>
 <li class="tg"><a href="#g-ics">Integrated circuits and datasheets</a><ol><li><a href="#step-32"><span>32</span>What Is an IC? (Integrated Circuits From A to Z)</a></li><li><a href="#step-33"><span>33</span>How to Find the Pins and Read the Part Number</a></li><li><a href="#step-34"><span>34</span>Biasing: Giving Every Part the Right Voltage</a></li><li><a href="#step-35"><span>35</span>How to Read a Datasheet</a></li></ol></li>
 <li class="tg"><a href="#g-lab">Interactive lab</a><ol><li><a href="#lab-key"><span>•</span>How to read the circuit diagrams</a></li><li><a href="#lab-gates"><span>•</span>Every logic gate</a></li><li><a href="#lab-pots"><span>•</span>Potentiometer circuits</a></li></ol></li>
-<li class="tg"><a href="#g-course">Step by step to a processor</a><ol><li><a href="#c-path"><span>•</span>How every module is built</a></li><li><a href="#roadmap"><span>•</span>My build order</a></li><li><a href="#c-nand"><span>•</span>Recap of combinational circuits: everything from NAND</a></li><li><a href="#c-kmap"><span>•</span>Canonical forms and Karnaugh maps</a></li><li><a href="#c-time"><span>•</span>Time-dependent behaviour: gates take time</a></li><li><a href="#c-latches"><span>•</span>Feedback: latches and flip-flops</a></li><li><a href="#c-adders"><span>•</span>The 4-bit adder: first with ICs, then from transistors</a></li><li><a href="#c-mux"><span>•</span>Multiplexers: choosing a source</a></li><li><a href="#c-decoder"><span>•</span>Decoders: one line out of many</a></li><li><a href="#c-compare"><span>•</span>Comparators</a></li><li><a href="#c-registers"><span>•</span>Registers</a></li><li><a href="#c-alu"><span>•</span>The 4-bit ALU</a></li><li><a href="#c-proc8"><span>•</span>The 8-bit manual processor</a></li><li><a href="#c-ram"><span>•</span>Adding RAM: fetch and execute</a></li><li><a href="#c-proc32"><span>•</span>The 32-bit manual processor</a></li></ol></li></ol>
+<li class="tg"><a href="#g-course">Step by step to a processor</a><ol><li><a href="#c-path"><span>•</span>How every module is built</a></li><li><a href="#roadmap"><span>•</span>My build order</a></li><li><a href="#c-nand"><span>•</span>Recap of combinational circuits: everything from NAND</a></li><li><a href="#c-kmap"><span>•</span>Canonical forms and Karnaugh maps</a></li><li><a href="#c-time"><span>•</span>Time-dependent behaviour: gates take time</a></li><li><a href="#c-latches"><span>•</span>Feedback: latches and flip-flops</a></li><li><a href="#c-adders"><span>•</span>The 4-bit adder: first with ICs, then from transistors</a></li><li><a href="#c-sub"><span>•</span>Subtraction and multiplication</a></li><li><a href="#c-mux"><span>•</span>Multiplexers: choosing a source</a></li><li><a href="#c-decoder"><span>•</span>Decoders: one line out of many</a></li><li><a href="#c-compare"><span>•</span>Comparators</a></li><li><a href="#c-registers"><span>•</span>Registers and the shift register</a></li><li><a href="#c-alu"><span>•</span>The ALU and the shifter</a></li><li><a href="#c-proc8"><span>•</span>The 8-bit manual processor</a></li><li><a href="#c-ram"><span>•</span>Adding RAM: the fetch cycle</a></li><li><a href="#c-proc32"><span>•</span>The 32-bit processor with RAM</a></li></ol></li></ol>
   </aside>
   <button class="toc-btn" id="tocBtn" aria-controls="toc" aria-expanded="false">☰ Steps</button>
   <main><section class="group" id="g-start"><header class="ghead"><span class="gnum">The series, my files and the supplies</span><h2>Getting started</h2></header>
@@ -1697,7 +1701,7 @@ table.ram tr.mar td{box-shadow:inset 0 0 0 2px #2a78d6}
 <div class="widget" data-w="lab-potled"></div>
 <div class="widget" data-w="lab-divider"></div></div></article>
 </section>
-<section class="group" id="g-course"><header class="ghead"><span class="gnum">Following the Computer Architecture lectures</span><h2>Step by step to a processor</h2></header>
+<section class="group" id="g-course"><header class="ghead"><span class="gnum">Following Dr. Erunika Dayaratna’s Computer Architecture lectures</span><h2>Step by step to a processor</h2></header>
 <article class="step" id="c-path"><h3><a href="#c-path">How every module is built</a></h3><div class="prose"><p>From here the series follows my build order: <strong>latches first, then the 4-bit adder with ICs, then the same 4-bit adder from transistors</strong>, and so on up to the processor. Every module is built twice, first with chips and then from transistors. The theory for each module comes from the Computer Architecture lectures by Dr. Erunika Dayaratna (based on DOC 112, Imperial College London).</p>
 <p>The lecture notes are not public, so everything here is explained in my own words and my own diagrams.</p>
 <p class="sub"><strong>Every module follows the same five steps:</strong></p>
@@ -1709,7 +1713,7 @@ table.ram tr.mar td{box-shadow:inset 0 0 0 2px #2a78d6}
 <li><strong>Build it from transistors.</strong> Each box in the Transistor tab is one gate, wired like Steps 15–19. Join the boxes by their signal names.</li>
 </ol>
 <p class="sub"><strong>Where each module's theory comes from:</strong></p>
-<div class="tablewrap"><table><thead><tr><th>Module on this site</th><th>Lecture topic</th><th>Chips</th><th>Transistors</th></tr></thead><tbody><tr><td>Transistor gates (Steps 15–19, Lab)</td><td>Physical Realization of Logic Gates</td><td>–</td><td>1–2 per gate</td></tr><tr><td>Every gate from NAND</td><td>Recap of Combinational Circuits</td><td>74LS00</td><td>2 per NAND</td></tr><tr><td>Truth table → fewest gates</td><td>Canonical Forms and Karnaugh Maps</td><td>74LS00, 74LS04</td><td>depends on the function</td></tr><tr><td>Delay, glitches, latches, flip-flops</td><td>Time-Dependent Behaviour of Digital Circuits and Feedback</td><td>74LS02, 74LS00, 74LS75, 74LS74, 74LS76</td><td>4 per SR latch, 18 per D flip-flop</td></tr><tr><td>4-bit adder, MUX, decoder, comparator, ALU</td><td>Arithmetic, Multiplexers, Decoders and Comparators for the ALU</td><td>74LS283, 74LS157/153, 74LS139, 74LS85, 74LS151</td><td>18 per full-adder bit</td></tr><tr><td>4-bit and 8-bit registers</td><td>Registers</td><td>74LS173, 74LS194</td><td>25 per bit</td></tr><tr><td>Data path you control by hand</td><td>8-bit Manual Processor</td><td>registers + ALU</td><td>–</td></tr><tr><td>Fetch and execute</td><td>8-bit Manual Processor with RAM</td><td>74LS189, 74LS161</td><td>–</td></tr><tr><td>Instruction word and control lines</td><td>32-bit Manual Processor with RAM</td><td>–</td><td>–</td></tr></tbody></table></div></div></article>
+<div class="tablewrap"><table><thead><tr><th>Module on this site</th><th>Lecture</th><th>Chips</th><th>Transistors</th></tr></thead><tbody><tr><td>Transistor gates (Steps 15–19, Lab)</td><td>Lecture 1, additional material: Physical Realization of Logic Gates</td><td>–</td><td>1–2 per gate</td></tr><tr><td>Every gate from NAND</td><td>Lecture 1: Recap of Combinational Circuits</td><td>74LS00</td><td>2 per NAND</td></tr><tr><td>Truth table → fewest gates</td><td>Lecture 2: Canonical Forms and Karnaugh Maps</td><td>74LS00, 74LS04</td><td>depends on the function</td></tr><tr><td>Delay, glitches, latches, flip-flops</td><td>Lecture 4: Time-Dependent Behaviour and Feedback</td><td>74LS02, 74LS00, 74LS75, 74LS74, 74LS76</td><td>4 per SR latch, 18 per D flip-flop</td></tr><tr><td>Adders, subtraction, multiplication</td><td>Lecture 3: Arithmetic for the ALU</td><td>74LS283, 74LS86, 74LS08</td><td>18 per full-adder bit</td></tr><tr><td>Multiplexer, decoder, comparator, registers</td><td>Lecture 5: Registers</td><td>74LS157/153, 74LS139, 74LS85, 74LS194, 74LS173</td><td>about 30 per register bit</td></tr><tr><td>ALU, shifter, manual processor</td><td>Lectures 6 and 7: 8-bit Manual Processor</td><td>74LS151, 74LS283, 74LS173, 74LS157</td><td>–</td></tr><tr><td>RAM and the fetch cycle</td><td>Lecture 8: 8-bit Manual Processor with RAM</td><td>74LS189, 74LS161</td><td>–</td></tr><tr><td>Instructions, register transfers, controller</td><td>Lectures 9 and 10: 32-bit Manual Processor with RAM</td><td>–</td><td>–</td></tr></tbody></table></div></div></article>
 <article class="step" id="roadmap"><h3><a href="#roadmap">My build order</a></h3><div class="prose"><div class="tablewrap"><table><thead><tr><th>Order</th><th>Module</th><th>Built with</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>Transistor switch</td><td>BC547, BC557</td><td>class="sub"><strong>Done</strong></td></tr><tr><td>2</td><td>Logic gates: NOT, AND, OR, NAND, NOR</td><td>Transistors</td><td>class="sub"><strong>Done</strong></td></tr><tr><td>3</td><td>Clock: astable, monostable, bistable, halt</td><td>3 × 555, 74LS04/08/32</td><td>class="sub"><strong>Done</strong></td></tr><tr><td>4</td><td>Latches and flip-flops: SR, D, JK, T</td><td>Gates and chips (74LS02, 74LS00, 74LS75, 74LS74, 74LS76), then transistors</td><td>Next</td></tr><tr><td>5</td><td>4-bit adder</td><td>74LS283 chip</td><td>Planned</td></tr><tr><td>6</td><td>4-bit adder</td><td>Transistors only (72 BC547s)</td><td>Planned</td></tr><tr><td>7</td><td>XOR gate and subtraction (two's complement)</td><td>74LS86, then transistors</td><td>Planned</td></tr><tr><td>8</td><td>Multiplexer, decoder, comparator</td><td>74LS157, 74LS139, 74LS85, then transistors</td><td>Planned</td></tr><tr><td>9</td><td>8-bit register</td><td>74LS173 × 2, 74LS245</td><td>Planned</td></tr><tr><td>10</td><td>8-bit ALU</td><td>74LS283 × 2, 74LS86 × 2, 74LS151</td><td>Planned</td></tr><tr><td>11</td><td>Manual processor, then RAM and program counter</td><td>74LS189, 74LS161</td><td>Planned</td></tr><tr><td>12</td><td>Output display and control logic</td><td>28C16 EEPROMs</td><td>Planned</td></tr></tbody></table></div>
 <p>Each new module will be added to the Instructable and to this site, with Tinkercad simulations, photos of the real breadboard and the calculations. The sections below follow this order.</p></div></article>
 <article class="step" id="c-nand"><h3><a href="#c-nand">Recap of combinational circuits: everything from NAND</a></h3><div class="prose"><p>A <strong>combinational</strong> circuit has no memory: its output depends only on its inputs right now. All of these circuits can be built from one kind of gate, the NAND.</p>
@@ -1735,6 +1739,11 @@ table.ram tr.mar td{box-shadow:inset 0 0 0 2px #2a78d6}
 <div class="widget" data-w="lab-delay"></div></div></article>
 <article class="step" id="c-latches"><h3><a href="#c-latches">Feedback: latches and flip-flops</a></h3><div class="prose"><p>Connect a gate's output back to its own input and the circuit can <strong>remember</strong>. Every latch and flip-flop is here, each with three tabs: its logic diagram, the chip wiring and the full transistor circuit.</p>
 <div class="widget" data-w="lab-latches"></div>
+<p class="sub"><strong>Try the lecture's exercises in the simulator:</strong></p>
+<ul>
+<li>D latch with D = 101010100 and Latch = 111000111 gives Q = 101111100. While Latch is 0, Q keeps the value D had when Latch fell.</li>
+<li>Master–slave D flip-flop with Clock = 00011100 and D = 10110110 gives Q = 00000011.</li>
+</ul>
 <p class="sub"><strong>Build order:</strong></p>
 <ol>
 <li><strong>SR latch:</strong> one 74LS02. Wire pin 1 to pin 6 and pin 4 to pin 3. Put switches on R (pin 2) and S (pin 5) and LEDs on Q and Q̄.</li>
@@ -1756,52 +1765,100 @@ table.ram tr.mar td{box-shadow:inset 0 0 0 2px #2a78d6}
 <li>Test: 0101 + 0011 must light 1000.</li>
 </ol>
 <p><strong>Build it, transistor version:</strong> one bit is 9 NAND gates (18 BC547s). Build bit 0 first, test all 8 rows of the full-adder truth table, then copy it three more times. Join each Cout to the next Cin.</p></div></article>
+<article class="step" id="c-sub"><h3><a href="#c-sub">Subtraction and multiplication</a></h3><div class="prose"><p>The same arithmetic lecture (Lecture 3) goes on from adding to subtracting and multiplying.</p>
+<div class="widget" data-w="lab-sub"></div>
+<div class="widget" data-w="lab-mul2"></div>
+<p><strong>Build it:</strong> a full subtractor needs one 74LS86 (2 XORs), one 74LS04, one 74LS08 and one 74LS32, wired as in the logic diagram. In practice, chips subtract the way the lecture's two's-complement circuit does: put XOR gates (74LS86) on the B inputs of the 74LS283 and set carry in to 1, and the adder gives A − B. The 2-bit multiplier is one 74LS08 for the four products plus two half adders (74LS86 + 74LS08).</p></div></article>
 <article class="step" id="c-mux"><h3><a href="#c-mux">Multiplexers: choosing a source</a></h3><div class="prose"><div class="widget" data-w="lab-mux"></div>
 <p><strong>Build it:</strong> for a 74LS157, tie pin 15 (G̅) to 0 V, put the select switch on pin 1, the inputs on pins 2 and 3, and an LED on pin 4. In the processor, a multiplexer like this chooses whether a register loads from the input switches or from the result.</p></div></article>
 <article class="step" id="c-decoder"><h3><a href="#c-decoder">Decoders: one line out of many</a></h3><div class="prose"><div class="widget" data-w="lab-decoder"></div>
 <p><strong>Build it:</strong> for a 74LS139, tie pin 1 to 0 V and put switches on pins 2 and 3. Put LEDs on pins 4–7, each with its resistor going to <strong>+5 V</strong> rather than to ground, because the outputs are active low: the selected LED is the one that lights.</p></div></article>
 <article class="step" id="c-compare"><h3><a href="#c-compare">Comparators</a></h3><div class="prose"><div class="widget" data-w="lab-comparator"></div>
 <p><strong>Build it:</strong> for a 74LS85 (VCC is pin 16, GND is pin 8), tie pin 3 to +5 V and pins 2 and 4 to 0 V. Then wire A and B as shown in the IC tab.</p></div></article>
-<article class="step" id="c-registers"><h3><a href="#c-registers">Registers</a></h3><div class="prose"><div class="widget" data-w="lab-register"></div>
-<p class="sub"><strong>Build an 8-bit register:</strong></p>
-<ol>
-<li>Use two 74LS173s. Join their CLK pins (pin 7) to the clock module.</li>
-<li>Join their G̅1 pins (pin 9) to a LOAD switch.</li>
-<li>Tie G̅2 (pin 10), CLR (pin 15), M and N (pins 1 and 2) to 0 V.</li>
-<li>Put 8 switches on the D inputs and 8 LEDs on the Q outputs.</li>
-<li>Set the switches, set LOAD to 0, and press the single-step clock. The LEDs copy the switches. With LOAD at 1, they stay put.</li>
-</ol>
-<p>In Ben Eater's design, a 74LS245 then connects the register to the shared bus.</p></div></article>
-<article class="step" id="c-alu"><h3><a href="#c-alu">The 4-bit ALU</a></h3><div class="prose"><p>All the pieces come together here: adders, XOR for subtraction, logic gates and a multiplexer to choose the result.</p>
-<div class="widget" data-w="lab-alu"></div>
-<p class="sub"><strong>Build it in stages, testing after each one:</strong></p>
-<ol>
-<li>Adder only (74LS283).</li>
-<li>Add a 74LS86 on the B inputs, with a SUB switch on the XORs and on carry in. Check that 5 − 3 = 2.</li>
-<li>Add a 74LS08, a 74LS32 and a 74LS86 for AND, OR and XOR.</li>
-<li>Add one 74LS151 per bit as the selector.</li>
-</ol>
-<p>Two 4-bit ALUs, joined carry-out to carry-in, make the 8-bit ALU.</p></div></article>
-<article class="step" id="c-proc8"><h3><a href="#c-proc8">The 8-bit manual processor</a></h3><div class="prose"><p>Now the registers and the ALU work together. In this lecture there is no program yet: <strong>you</strong> are the control unit, choosing every multiplexer and every clock enable by hand.</p>
-<div class="widget" data-w="lab-proc"></div>
+<article class="step" id="c-registers"><h3><a href="#c-registers">Registers and the shift register</a></h3><div class="prose"><div class="widget" data-w="lab-register"></div>
+<p>A register is "the most fundamental building block of a digital computer": an ordered group of flip-flops with one clock connected to all of them (Lecture 5). To move data between registers, a multiplexer picks the <strong>source</strong> and a demultiplexer (decoder) sends the clock pulse to the <strong>destination</strong>: R<sub>destination</sub> ← R<sub>source</sub>.</p>
 <p class="sub"><strong>Build it:</strong></p>
 <ol>
-<li>Use two 8-bit registers (A and B), the 8-bit ALU and a third register (RES).</li>
-<li>Use 74LS157s as the input multiplexers.</li>
-<li>Use one flip-flop of a 74LS74 for the carry.</li>
-<li>Give each register's LOAD input its own switch. Those switches are the clock enables, and setting them for each step is the controller's job. Run the program in the simulator, writing down the switch settings for each step.</li>
-</ol></div></article>
-<article class="step" id="c-ram"><h3><a href="#c-ram">Adding RAM: fetch and execute</a></h3><div class="prose"><p>Next, the list of steps moves into memory, so the machine runs a program by itself. Three more registers are needed: the program counter (PC), the memory address register (MAR) and the instruction register (IR).</p>
-<div class="widget" data-w="lab-fetch"></div>
-<p><strong>Build it</strong> (Ben Eater's 8-bit computer uses this scheme):</p>
+<li>Use a 74LS194 (VCC is pin 16, GND is pin 8). Tie CLR̅ (pin 1) to +5 V.</li>
+<li>Put the S1 and S0 switches on pins 10 and 9. Their codes match the lecture: 00 hold, 01 shift right, 10 shift left, 11 load.</li>
+<li>Put 4 switches on A–D (pins 3–6) and 4 LEDs on QA–QD (pins 15–12).</li>
+<li>Clock it with the single-step button. Set 11 to load the switches, then 01 to watch the bits move.</li>
+</ol>
+<p>For the processor's A, B and IR registers, which only need load and hold, two 74LS173s make 8 bits.</p></div></article>
+<article class="step" id="c-alu"><h3><a href="#c-alu">The ALU and the shifter</a></h3><div class="prose"><p>All the arithmetic comes together here. The function table is exactly the one in Lectures 6 and 7.</p>
+<div class="widget" data-w="lab-alu"></div>
+<p><strong>How the lecture builds it:</strong> two 4-bit subtractors (B − A and A − B), one 4-bit adder, and XOR, OR and AND gates all work on A and B at once. One 8-input multiplexer per result bit picks the answer, and one more multiplexer picks the carry out. Two 4-bit ALUs, carry out to carry in, make the 8-bit ALU.</p>
+<p class="sub"><strong>Build it with chips, testing after each stage:</strong></p>
+<ol>
+<li>Make the adder from a 74LS283, then add the XOR gates (74LS86) that turn it into a subtractor.</li>
+<li>Make the logic functions with a 74LS86, a 74LS32 and a 74LS08.</li>
+<li>Wire one 74LS151 per result bit, with the data inputs in the lecture's order: 0, B − A, A − B, A plus B, XOR, OR, AND, 1. Add one more 74LS151 for the carry out.</li>
+<li>Test every row of the table with S2 S1 S0 switches.</li>
+</ol>
+<p>The processor also needs a <strong>shifter</strong>. The lecture's eight-function shifter is one 8-input multiplexer per bit, with no clock. Its functions are: 000 unchanged, 001 rotate left, 010 arithmetic left shift, 011 left shift with carry, 100 rotate right, 101 logical right shift, 110 arithmetic right shift and 111 shift right with carry. The next simulator uses it.</p></div></article>
+<article class="step" id="c-proc8"><h3><a href="#c-proc8">The 8-bit manual processor</a></h3><div class="prose"><p>This is the processor of Lectures 6 and 7. It has registers A, B, RES, the carry bit C and the instruction register IR, plus the ALU, the shifter and three multiplexers. Every byte arrives on the 8-bit <strong>Data In</strong> lines, and a five-state controller loads the registers in order:</p>
+<ol>
+<li>IR</li>
+<li>A</li>
+<li>B and C</li>
+<li>IR again</li>
+<li>RES and C</li>
+</ol>
+<p>The simulator runs the lecture's worked example, <strong>(A + B)/2</strong>, which takes two execute cycles.</p>
+<div class="widget" data-w="lab-proc"></div>
+<p class="sub"><strong>The instruction byte (IR):</strong></p>
+<div class="tablewrap"><table><thead><tr><th>IR7</th><th>IR6 IR5 IR4</th><th>IR3</th><th>IR2 (S/R)</th><th>IR1 (S/C)</th><th>IR0 (S/A)</th></tr></thead><tbody><tr><td>unused</td><td>ALU and shifter function</td><td>unused</td><td>RES ← shifter (0) or ALU (1)</td><td>ALU Cin ← 1 (0) or C (1)</td><td>A ← fed-back result (0) or Data In (1)</td></tr></tbody></table></div>
+<p class="sub"><strong>Build it:</strong></p>
 <ul>
-<li>RAM: two 74LS189 (16 × 4 bits each), with a 74LS173 as the MAR.</li>
-<li>Program counter: a 74LS161 counter.</li>
-<li>Instruction register: two 74LS173s.</li>
-<li>Control logic: a step counter (74LS161 plus a 74LS138 decoder) and EEPROMs (28C16) holding which control lines are on in each step of each instruction.</li>
+<li><strong>Registers:</strong> A, B, IR and RES are two 74LS173s each, and C is one flip-flop of a 74LS74.</li>
+<li><strong>Multiplexers:</strong> Sel A and Sel RES are two 74LS157s each, and Sel Cin is one section of a 74LS157.</li>
+<li><strong>ALU:</strong> the 8-bit ALU from the section above.</li>
+<li><strong>Shifter:</strong> eight 74LS151s.</li>
+<li><strong>Controller:</strong> three D flip-flops (two 74LS74s) with the lecture's equations:<ul>
+<li>Next state: D2 = I(Q0 + Q2′Q1), D1 = I·Q2·Q1′, D0 = I(Q1 + Q2′Q0′).</li>
+<li>Register clocks: ClkA = Q2Q1′Q0′, ClkB = Q2′Q1, ClkC = Q1, ClkIR = Q0, ClkRES = Q2Q1. Each one is NANDed with the system clock, so the registers change half a clock after the state does.</li>
+</ul>
+</li>
 </ul></div></article>
-<article class="step" id="c-proc32"><h3><a href="#c-proc32">The 32-bit manual processor</a></h3><div class="prose"><p>The same machine, made wider: 32-bit registers R0–R6, a 32-bit bus and a 32-bit instruction word. We will not build it on breadboards, but every idea is the same as the 8-bit computer.</p>
-<div class="widget" data-w="lab-instr32"></div></div></article>
+<article class="step" id="c-ram"><h3><a href="#c-ram">Adding RAM: the fetch cycle</a></h3><div class="prose"><p>Lecture 8 connects memory to the processor. Bits are stored in flip-flops chosen by an address decoder, arranged as rows and columns, and joined by a bidirectional data bus through <strong>tri-state buffers</strong>. Four new registers handle the memory:</p>
+<ul>
+<li><strong>MAR:</strong> memory address register.</li>
+<li><strong>MDR:</strong> memory data register.</li>
+<li><strong>PC:</strong> program counter.</li>
+<li><strong>IR:</strong> instruction register.</li>
+</ul>
+<p>Fetching one instruction takes three register transfers:</p>
+<ol>
+<li>MAR ← PC</li>
+<li>MDR ← RAM[MAR], PC ← PC + 1 (two transfers at the same time)</li>
+<li>IR ← MDR</li>
+</ol>
+<div class="widget" data-w="lab-fetch"></div>
+<p><strong>Problem break from the lecture:</strong> a 32-bit address bus can address 2³² places = 4 GBytes, using 16-to-64K row and column decoders.</p>
+<p><strong>Build it</strong> (as Ben Eater's computer does):</p>
+<ul>
+<li>RAM: two 74LS189s (16 × 4 bits), with a 74LS173 as the MAR.</li>
+<li>Program counter: a 74LS161.</li>
+<li>Bus: 74LS245 tri-state buffers.</li>
+</ul></div></article>
+<article class="step" id="c-proc32"><h3><a href="#c-proc32">The 32-bit processor with RAM</a></h3><div class="prose"><p>Lectures 9 and 10 make the machine practical, with:</p>
+<ul>
+<li>32-bit buses;</li>
+<li>seven programmer registers, R0–R6;</li>
+<li>separate memory data-in and data-out buses;</li>
+<li>a <strong>bit mask</strong> that turns the 20-bit address in an instruction into a 32-bit address;</li>
+<li>a controller that runs every instruction as three fetch states (F1–F3) and up to four execute states (E1–E4).</li>
+</ul>
+<p>Choose any instruction from the lecture's list and step through it. The simulator shows each register transfer and every control line (C0–C14, S0–S6, F0–F5) the controller must set.</p>
+<div class="widget" data-w="lab-proc32"></div>
+<p class="sub"><strong>Worked problem from the lecture, exchange R0 and R1:</strong></p>
+<ol>
+<li>A ← R0</li>
+<li>R1 ← A and A ← R1, both at the same time</li>
+<li>R0 ← A</li>
+</ol>
+<p><strong>How the controller decides when an instruction is finished:</strong> an 8-to-256 decoder turns the opcode into one line per instruction, and a 3-to-8 decoder turns the state into F1…E4. A signal C ("continue") is 0 when the current state is the instruction's last. For example, it stops after E2 for RETURN, the shifts, MOVE and JUMPINDIRECT. The next-state logic is D2 = C·Q2·Q1′ + C·Q1·Q0′.</p>
+<p>The 32-bit machine is not built on breadboards in this series. Every idea in it, though, is the same as in the 8-bit computer.</p></div></article>
 </section></main>
 </div>
 

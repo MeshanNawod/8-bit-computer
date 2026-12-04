@@ -3,7 +3,7 @@
 window.VIEWS = (() => {
 const ON = '#ef4e45', OFF = '#aab0bc', INK = '#16171d', MUTE = '#6b6f7b';
 const c = v => v === undefined ? INK : v ? ON : OFF;
-const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.s || 11}" font-family="JetBrains Mono,monospace" text-anchor="${o.a || 'start'}" fill="${o.f || INK}" font-weight="${o.b ? 700 : 500}">${t}</text>`;
+const T = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.s || 11}" font-family="JetBrains Mono,monospace" text-anchor="${o.a || 'start'}" fill="${o.f || INK}" font-weight="${o.b ? 700 : 500}">${String(t).replace(/</g, '&lt;')}</text>`;
 const ln = (v, ...p) => `<polyline points="${p.map(q => q.join(',')).join(' ')}" fill="none" stroke="${c(v)}" stroke-width="${v ? 2.6 : 2}" stroke-linejoin="round"/>`;
 const b = v => v ? 1 : 0;
 
@@ -26,12 +26,13 @@ const PIN = {
   '74LS139': ['1G̅', '1A', '1B', '1Y̅0', '1Y̅1', '1Y̅2', '1Y̅3', 'GND', '2Y̅3', '2Y̅2', '2Y̅1', '2Y̅0', '2B', '2A', '2G̅', 'VCC'],
   '74LS85': ['B3', 'A<Bin', 'A=Bin', 'A>Bin', 'A>Bout', 'A=Bout', 'A<Bout', 'GND', 'B0', 'A0', 'B1', 'A1', 'A2', 'B2', 'A3', 'VCC'],
   '74LS151': ['D3', 'D2', 'D1', 'D0', 'Y', 'W(Y̅)', 'G̅', 'GND', 'C', 'B', 'A', 'D7', 'D6', 'D5', 'D4', 'VCC'],
+  '74LS194': ['CLR̅', 'SR ser', 'A', 'B', 'C', 'D', 'SL ser', 'GND', 'S0', 'S1', 'CLK', 'QD', 'QC', 'QB', 'QA', 'VCC'],
   '74LS173': ['M', 'N', '1Q', '2Q', '3Q', '4Q', 'CLK', 'GND', 'G̅1', 'G̅2', '4D', '3D', '2D', '1D', 'CLR', 'VCC'],
 };
 const DESC = {
   '74LS00': 'quad 2-input NAND', '74LS08': 'quad 2-input AND', '74LS32': 'quad 2-input OR', '74LS86': 'quad 2-input XOR', '74LS02': 'quad 2-input NOR', '74LS266': 'quad XNOR (open collector)',
   '74LS04': 'hex inverter', '74LS74': 'dual D flip-flop, rising edge', '74LS75': '4-bit transparent D latch', '74LS76': 'dual JK flip-flop, falling edge', '74LS283': '4-bit binary full adder',
-  '74LS157': 'quad 2-to-1 multiplexer', '74LS153': 'dual 4-to-1 multiplexer', '74LS139': 'dual 2-to-4 decoder, active-low outputs', '74LS85': '4-bit magnitude comparator', '74LS151': '8-to-1 multiplexer', '74LS173': '4-bit D register, tri-state',
+  '74LS157': 'quad 2-to-1 multiplexer', '74LS153': 'dual 4-to-1 multiplexer', '74LS139': 'dual 2-to-4 decoder, active-low outputs', '74LS85': '4-bit magnitude comparator', '74LS151': '8-to-1 multiplexer', '74LS173': '4-bit D register, tri-state', '74LS194': '4-bit bidirectional shift register',
 };
 // nets: { pin: [label, value] }  value: 0/1, or undefined for "not used / fixed"
 function chip(part, nets = {}, note = '') {
@@ -169,18 +170,20 @@ mod.comparator = (a, bb, A, B) => {
   return { ic: chip('74LS85', { 10: ['A0', A[0]], 9: ['B0', B[0]], 12: ['A1', A[1]], 11: ['B1', B[1]], 13: ['A2', A[2]], 14: ['B2', B[2]], 15: ['A3', A[3]], 1: ['B3', B[3]], 2: ['A<B in → 0', 0], 3: ['A=B in → +5 V', 1], 4: ['A>B in → 0', 0], 5: ['A>B', b(va > vb)], 6: ['A=B', b(va === vb)], 7: ['A<B', b(va < vb)] }, 'Live for the 4-bit numbers below. For one chip alone, tie the cascade input A=B to +5 V and the other two to 0 V.'),
     tr: cells([['NOT', [['A', a]], ['Ā', na], 'Inverter'], ['NOT', [['B', bb]], ['B̄', nb], 'Inverter'], ['NOR', [['Ā', na], ['B', bb]], ['A>B', gt], 'A·B̄'], ['NOR', [['A', a], ['B̄', nb]], ['A<B', lt], 'Ā·B'], ['NOR', [['A>B', gt], ['A<B', lt]], ['A=B', eq], 'neither: equal']]) };
 };
-mod.alu = (A, B, sel, results) => {
-  const bit = k => results.map(r => r >> k & 1), d = bit(0), y = d[sel], sub = b(sel === 1), Bx = B.map(v => v ^ sub);
-  const ap = A.reduce((s, v, i) => s + v * 2 ** i, 0) + Bx.reduce((s, v, i) => s + v * 2 ** i, 0) + sub;
-  const nets = { 4: ['D0 A+B', d[0]], 3: ['D1 A−B', d[1]], 2: ['D2 B−A', d[2]], 1: ['D3 AND', d[3]], 15: ['D4 OR', d[4]], 14: ['D5 XOR', d[5]], 13: ['D6 NOT A', d[6]], 12: ['D7 A', d[7]], 11: ['S0', sel & 1], 10: ['S1', sel >> 1 & 1], 9: ['S2', sel >> 2 & 1], 7: ['G̅ → 0 V', 0], 5: ['F0', y], 6: ['F̄0', I(y)] };
-  const xs = faCells(A[0], Bx[0], sub, 0), xb = [N(B[0], sub)]; xb.push(N(B[0], xb[0]), N(sub, xb[0])); const bx0 = N(xb[1], xb[2]);
-  return { ic: chip('74LS151', nets, 'One 74LS151 per result bit (four for 4 bits). This is bit 0: each data pin gets bit 0 of one function, and S2 S1 S0 pick which.') +
-      chip('74LS86', { 1: ['B0', B[0]], 2: ['SUB', sub], 3: ['B0′', Bx[0]], 4: ['B1', B[1]], 5: ['SUB', sub], 6: ['B1′', Bx[1]], 9: ['B2', B[2]], 10: ['SUB', sub], 8: ['B2′', Bx[2]], 12: ['B3', B[3]], 13: ['SUB', sub], 11: ['B3′', Bx[3]] }, 'XOR gates invert B when SUB = 1 (two’s complement). SUB = 1 for A − B.') +
-      chip('74LS283', { 5: ['A0', A[0]], 6: ['B0′', Bx[0]], 3: ['A1', A[1]], 2: ['B1′', Bx[1]], 14: ['A2', A[2]], 15: ['B2′', Bx[2]], 12: ['A3', A[3]], 11: ['B3′', Bx[3]], 7: ['SUB', sub], 4: ['Σ0', ap & 1], 1: ['Σ1', ap >> 1 & 1], 13: ['Σ2', ap >> 2 & 1], 10: ['Σ3', ap >> 3 & 1], 9: ['carry', ap >> 4 & 1] }, 'Adder for A + B and A − B (SUB also feeds the carry in, adding the +1). The logic functions come from a 74LS08, 74LS32, 74LS86 and 74LS04 in the same way.'),
+mod.alu = (A, B, sel, results, ci) => {
+  // 74LS151 per bit: data pins carry bit 0 of each function, in the lecture's order (000 = 0 … 111 = −1)
+  const d = results.map(r => r & 1), y = d[sel], sub = b(sel === 2), acin = sub ? I(ci) : ci, Bx = B.map(v => v ^ sub);
+  const ap = A.reduce((s2, v, i) => s2 + v * 2 ** i, 0) + Bx.reduce((s2, v, i) => s2 + v * 2 ** i, 0) + acin;
+  const nets = { 4: ['D0: 0', d[0]], 3: ['D1: B−A', d[1]], 2: ['D2: A−B', d[2]], 1: ['D3: A plus B', d[3]], 15: ['D4: XOR', d[4]], 14: ['D5: OR', d[5]], 13: ['D6: AND', d[6]], 12: ['D7: −1', d[7]], 11: ['S0', sel & 1], 10: ['S1', sel >> 1 & 1], 9: ['S2', sel >> 2 & 1], 7: ['G̅ → 0 V', 0], 5: ['Res0', y], 6: ['Res0′', I(y)] };
+  const xb = [N(B[0], sub)]; xb.push(N(B[0], xb[0]), N(sub, xb[0])); const bx0 = N(xb[1], xb[2]);
+  return { ic: chip('74LS151', nets, 'One 74LS151 per result bit (four for 4 bits), plus one more for Cout. This is bit 0: each data pin gets bit 0 of one function, and S2 S1 S0 pick which, exactly like the lecture’s per-bit MPX.') +
+      chip('74LS86', { 1: ['B0', B[0]], 2: ['SUB', sub], 3: ['B0′', Bx[0]], 4: ['B1', B[1]], 5: ['SUB', sub], 6: ['B1′', Bx[1]], 9: ['B2', B[2]], 10: ['SUB', sub], 8: ['B2′', Bx[2]], 12: ['B3', B[3]], 13: ['SUB', sub], 11: ['B3′', Bx[3]] }, 'The lecture draws separate subtractor blocks. With chips, a subtractor is an adder with B inverted by XOR gates (two’s complement). Shown live for A − B (SUB = 1 when S2 S1 S0 = 010); B − A uses a second set of XORs on A.') +
+      chip('74LS283', { 5: ['A0', A[0]], 6: ['B0′', Bx[0]], 3: ['A1', A[1]], 2: ['B1′', Bx[1]], 14: ['A2', A[2]], 15: ['B2′', Bx[2]], 12: ['A3', A[3]], 11: ['B3′', Bx[3]], 7: ['C0 = ' + (sub ? 'Cin′' : 'Cin'), acin], 4: ['Σ0', ap & 1], 1: ['Σ1', ap >> 1 & 1], 13: ['Σ2', ap >> 2 & 1], 10: ['Σ3', ap >> 3 & 1], 9: ['C4', ap >> 4 & 1] }, 'For A − B the chip’s carry in is the inverse of the lecture’s borrow-style Cin, and its C4 is the inverse of the borrow out.'),
     tr: cells([['NAND', [['B0', B[0]], ['SUB', sub]], ['x1', xb[0]], 'B invert XOR 1'], ['NAND', [['B0', B[0]], ['x1', xb[0]]], ['x2', xb[1]], 'B invert XOR 2'], ['NAND', [['SUB', sub], ['x1', xb[0]]], ['x3', xb[2]], 'B invert XOR 3'], ['NAND', [['x2', xb[1]], ['x3', xb[2]]], ['B0′', bx0], 'B0′ = B0 ⊕ SUB'],
-      ...faCells(A[0], bx0, sub, '0').list.map(l => { l[1] = l[1].map(q => q[0] === 'B0' ? ['B0′', q[1]] : q[0] === 'Cin' ? ['SUB', q[1]] : q); l[3] = 'Adder NAND ' + l[3]; return l; })]) };
+      ...faCells(A[0], bx0, acin, '0').list.map(l => { l[1] = l[1].map(q => q[0] === 'B0' ? ['B0′', q[1]] : q[0] === 'Cin' ? ['C0', q[1]] : q); l[3] = 'Adder NAND ' + l[3]; return l; })]) };
 };
-mod.register = (D, Q, mode, clk) => chip('74LS173', { 14: ['IN0', D[0]], 13: ['IN1', D[1]], 12: ['IN2', D[2]], 11: ['IN3', D[3]], 3: ['Q0', Q[0]], 4: ['Q1', Q[1]], 5: ['Q2', Q[2]], 6: ['Q3', Q[3]], 7: ['CLK', clk], 9: ['G̅1 (LOAD̅)', b(mode !== 'load')], 10: ['G̅2 → 0 V', 0], 15: ['CLR → 0 V', 0], 1: ['M → 0 V', 0], 2: ['N → 0 V', 0] }, 'Load: G̅1 = 0, so the inputs are stored at the clock edge. Hold: G̅1 = 1. M and N enable the outputs onto the bus. For shifting, the 74LS194 is used instead.');
+mod.register = (D, Q, mode, clk, sin) => chip('74LS194', { 3: ['PI3', D[3]], 4: ['PI2', D[2]], 5: ['PI1', D[1]], 6: ['PI0', D[0]], 15: ['Q3', Q[3]], 14: ['Q2', Q[2]], 13: ['Q1', Q[1]], 12: ['Q0', Q[0]], 10: ['S1', mode >> 1 & 1], 9: ['S0', mode & 1], 11: ['CLK', clk], 2: ['serial in (right)', mode === 1 ? sin : undefined], 7: ['serial in (left)', mode === 2 ? sin : undefined], 1: ['CLR̅ → +5 V', 1] }, 'The 74LS194 uses the same S1 S0 codes as the lecture: 00 hold, 01 shift right, 10 shift left, 11 load. QA is bit 3 and QD is bit 0 here, so "shift right" moves bits towards bit 0.') +
+  chip('74LS173', { 14: ['PI0', D[0]], 13: ['PI1', D[1]], 12: ['PI2', D[2]], 11: ['PI3', D[3]], 3: ['Q0', Q[0]], 4: ['Q1', Q[1]], 5: ['Q2', Q[2]], 6: ['Q3', Q[3]], 7: ['CLK', clk], 9: ['G̅1 (LOAD̅)', b(mode !== 3)], 10: ['G̅2 → 0 V', 0], 15: ['CLR → 0 V', 0], 1: ['M → 0 V', 0], 2: ['N → 0 V', 0] }, 'If you only need load and hold (as for registers A, B and IR in the processor), the 74LS173 is simpler and has tri-state outputs for a bus.');
 
 /* ================= tabbed renderer ================= */
 const LABELS = { logic: 'Logic diagram', ic: 'IC wiring (chips)', tr: 'Transistor circuit' };
