@@ -27,13 +27,26 @@ Read from [part4a-clock-logic-halt.brd](../hardware/tinkercad/part4a-clock-logic
 Tip: add a 0.1 µF decoupling capacitor next to each logic chip as well, and
 tie unused gate inputs to ground.
 
-## Discrete-transistor experiments (optional)
+## Transistor switch and gates (Instructable steps 13 to 19)
 
-| Qty | Part | Value |
-|-----|------|-------|
-| 4 | NPN transistor | 2N3904 or BC547 |
-| 4 | Resistor | 4.7 kΩ (base) |
-| 2 | Resistor | 1 kΩ (collector/emitter) |
+Enough to build the NPN/PNP switches and the NOT, AND and OR gates.
+See [Supplies.pdf](pdf/Supplies.pdf) for tools and power options.
+
+| Qty | Part | Value | Used for |
+|-----|------|-------|----------|
+| 4 | NPN transistor | BC547 (or BC548, 2N3904, 2N2222) | Switches and gates |
+| 1 | PNP transistor | BC557 | PNP switch |
+| 4 | Resistor | 220 Ω | LED current limit, NOT-gate pull-up |
+| 4 | Resistor | 1 kΩ | Base resistors, button pull-downs |
+| 2 | Resistor | 10 kΩ | Base resistor (NOT, PNP), optional pull-downs |
+| 2 | LED | red, 5 mm | Outputs |
+| 2 | Push button | 4-pin tactile | Inputs A and B |
+| 1 | Breadboard + jumper wires | | |
+| 1 | 5 V supply | 5 V adapter with barrel jack, or a phone charger | |
+
+To build the clock logic from transistors instead of chips, see
+[04-clock-logic.md](clock/04-clock-logic.md#wiring-it-with-chips-or-with-transistors):
+11 × BC547, 7 × 1 kΩ and 11 × 10 kΩ for the NAND-only version.
 
 Parts for later modules will be added as each one is built.
 Ben Eater sells complete kits at <https://eater.net/8bit/kits>.
