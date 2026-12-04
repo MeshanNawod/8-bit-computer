@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>8-Bit Breadboard Computer</title>
-<meta name="description" content="An 8-bit computer built from logic chips, 555 timers and transistors, explained step by step with calculations. Based on Ben Eater's design.">
+<title>Build an 8-Bit Computer From Transistors</title>
+<meta name="description" content="Build a working 8-bit computer on breadboards, starting from a single transistor: switches, logic gates, a 555 clock and more, explained step by step with calculations. The companion site to the Instructables series.">
 <style>
   :root {
     --bg: #ffffff; --text: #222222; --muted: #666666; --line: #e5e5e5;
@@ -88,6 +88,20 @@
   .tip { position: absolute; pointer-events: none; background: #fff; color: var(--text); border: 1px solid #ddd; border-radius: 4px; padding: 6px 10px; font-size: .85rem; box-shadow: 0 2px 10px rgba(0,0,0,.1); white-space: nowrap; display: none; z-index: 3; }
   .tip i { display: inline-block; width: 10px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
 
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 18px; }
+  .badges span { font-size: .82rem; border: 1px solid var(--line); background: var(--soft); padding: 3px 10px; border-radius: 999px; }
+  .badges .star { color: var(--next); font-weight: 700; }
+  .btn { display: inline-block; background: var(--accent); color: #fff; padding: 10px 18px; border-radius: 6px; font-weight: 700; }
+  .btn:hover { text-decoration: none; opacity: .92; }
+  ol.parts { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  ol.parts li { border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+  ol.parts b { display: block; }
+  ol.parts small { color: var(--muted); }
+  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+  @media (max-width: 640px) { .twocol { grid-template-columns: 1fr; } }
+  details { border-bottom: 1px solid var(--line); padding: 10px 0; }
+  summary { cursor: pointer; font-weight: 700; }
+  details ol { margin: 10px 0 4px; }
   footer { margin: 56px 0 0; padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
 </style>
 </head>
@@ -96,25 +110,133 @@
 <div class="topbar"><div class="wrap">
   <a class="brand" href="#">8-Bit Breadboard Computer</a>
   <nav class="menu">
-    <a href="#how">How it works</a>
+    <a href="#series">Series</a>
+    <a href="#start">Start here</a>
+    <a href="#switch">Switch</a>
+    <a href="#gates">Gates</a>
     <a href="#clock">Clock</a>
     <a href="#calc">Calculator</a>
+    <a href="#steps">35 steps</a>
     <a href="#links">Files</a>
     <a href="https://www.instructables.com/Build-an-8-Bit-Computer-From-Transistors-Introduct/">Instructable</a>
   </nav>
 </div></div>
 
 <header class="wrap hero">
-  <h1>Build an 8-bit computer from logic chips</h1>
-  <p class="lead">An 8-bit computer made from 555 timers, logic chips and transistors, built one module at a time. Each module is simulated in Tinkercad and explained with the maths behind it.</p>
+  <h1>Build an 8-bit computer from transistors</h1>
+  <div class="badges"><span class="star">★ Featured on Instructables</span><span>35 steps</span><span>Published 2 Dec 2026</span><span>No soldering</span></div>
+  <p class="lead">Every computer, from your phone to a supercomputer, is built from one idea: <strong>a switch controlled by electricity</strong>. This series builds a working 8-bit computer on breadboards, starting from a single transistor. Each part adds one layer until the breadboards can run real programs. Every circuit can be tried first in Tinkercad.</p>
+  <p><a class="btn" href="https://www.instructables.com/Build-an-8-Bit-Computer-From-Transistors-Introduct/">Read the 35-step Instructable →</a></p>
   <div class="credit">
     Based on <strong>Ben Eater's</strong> 8-bit breadboard computer. The design and module breakdown are his. Watch the original series at
-    <a href="https://eater.net/8bit">eater.net/8bit</a>.
+    <a href="https://eater.net/8bit">eater.net/8bit</a>. The simulations, write-ups, calculations and diagrams here are my own.
   </div>
-  <p class="lead" style="margin-top:14px">Step-by-step guide for beginners: <a href="https://www.instructables.com/Build-an-8-Bit-Computer-From-Transistors-Introduct/">Build an 8-Bit Computer From Transistors</a> on Instructables (<a href="https://github.com/MeshanNawod/8-bit-computer/blob/main/docs/instructable.md">which file goes with which step</a>).</p>
 </header>
 
 <main class="wrap">
+
+<section id="series">
+  <h2>The series</h2>
+  <p>Six parts. Each one uses only the part before it.</p>
+  <img src="images/diagrams/architecture/00-layers-of-a-computer.svg" alt="How a computer is built layer by layer: switch, gates, combinational logic, memory, processor" loading="lazy" style="width:100%;border:1px solid var(--line)">
+  <ol class="parts">
+    <li><b>1. Transistor switch <span class="tag done">Done</span></b><small>Tools, 5 V power and one NPN switch</small></li>
+    <li><b>2. Logic gates <span class="tag done">Done</span></b><small>NOT, NAND, NOR, AND and OR from transistors</small></li>
+    <li><b>3. The clock <span class="tag done">Done</span></b><small>555 timers: automatic, single-step and halt</small></li>
+    <li><b>4. Memory <span class="tag next">Next</span></b><small>Latches, flip-flops, registers and counters</small></li>
+    <li><b>5. Combinational logic <span class="tag next">Coming</span></b><small>Adders, multiplexers, decoders → the ALU</small></li>
+    <li><b>6. The 8-bit computer <span class="tag next">Coming</span></b><small>Bus, RAM, ALU and control logic</small></li>
+  </ol>
+</section>
+
+<section id="start">
+  <h2>Before you start</h2>
+  <div class="twocol">
+    <div class="card">
+      <h3>What you need</h3>
+      <ul>
+        <li><strong>Tools:</strong> side cutter, digital multimeter with continuity beep</li>
+        <li><strong>Breadboard:</strong> full-size 830-point board, 22 AWG solid-core wire, male–male jumpers</li>
+        <li><strong>Power:</strong> 5 V DC adapter (1 A+) with a barrel-to-screw-terminal adapter, or an old USB phone charger</li>
+        <li><strong>Part 1 parts:</strong> BC547 NPN transistors (or 2N2222 / 2N3904), 5 mm LEDs, 220 Ω and 1 kΩ resistors, 6 × 6 mm 4-pin push buttons</li>
+      </ul>
+      <p>Chips for later parts are in the <a href="https://github.com/MeshanNawod/8-bit-computer/blob/main/docs/parts-list.md">parts list</a>.</p>
+    </div>
+    <div class="card">
+      <h3>Only three resistor values</h3>
+      <div class="scroll"><table>
+        <tr><th>Value</th><th>Job</th><th>Current</th></tr>
+        <tr><td><strong>220 Ω</strong><br><small>red-red-brown</small></td><td>In series with every LED</td><td>(5 − 2) ÷ 220 ≈ 14 mA</td></tr>
+        <tr><td><strong>1 kΩ</strong><br><small>brown-black-red</small></td><td>Into a transistor's base</td><td>(5 − 0.7) ÷ 1 k ≈ 4.3 mA</td></tr>
+        <tr><td><strong>10 kΩ</strong><br><small>brown-black-orange</small></td><td>Pull-down: holds an input at 0</td><td>5 ÷ 10 k = 0.5 mA</td></tr>
+      </table></div>
+      <p style="margin-top:10px;font-size:.95rem">Small resistor where something lights up, medium where something is switched, big just to hold a wire at 0 or 1.</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Resistor colour code</h3><p>Gold band on the right, read left to right: red-red-brown = 22 × 10 = 220 Ω.</p></div>
+    <div class="card"><h3>The 4-pin push button</h3><p>Four legs, one switch. Put it across the centre gap and use two diagonal legs.</p></div>
+    <div class="card"><h3>Finding C, B and E</h3><p>BC547 with the flat face toward you: C · B · E. 2N3904 / PN2222A: E · B · C. Or use the multimeter's diode test: about 0.6–0.7 V from base to each leg on an NPN.</p></div>
+    <div class="card"><h3>Why an LED needs a resistor</h3><p>Past about 1.8 V its current shoots up. A red LED passes 20 mA by about 2.1 V, so the resistor sets a safe, steady current.</p></div>
+  </div>
+</section>
+
+<section id="switch">
+  <h2>Part 1: The transistor switch</h2>
+  <div class="card">
+    <p>A small current into the <strong>base</strong> lets a much larger current flow from <strong>collector</strong> to <strong>emitter</strong>. In digital circuits the transistor is only ever fully OFF (cut-off) or fully ON (saturation, about 0.1–0.2 V across C–E), so it wastes almost no power.</p>
+    <img src="images/tinkercad-gates/npn-switch.png" alt="Tinkercad breadboard: a push button switches an NPN transistor that lights an LED" loading="lazy">
+    <p><strong>Circuit:</strong> button → 1 kΩ → base; +5 V → 220 Ω → LED → collector; emitter → GND.</p>
+    <div class="scroll"><table>
+      <tr><th>Quantity</th><th>Working</th><th>Result</th></tr>
+      <tr><td>LED current</td><td>(5 V − 2 V − 0.2 V) ÷ 220 Ω</td><td><strong>12.7 mA</strong></td></tr>
+      <tr><td>Minimum base current</td><td>12.7 mA ÷ β<sub>min</sub> 110</td><td>0.12 mA</td></tr>
+      <tr><td>Base resistor for ~1 mA</td><td>(5 V − 0.7 V) ÷ 1 mA</td><td>4.3 kΩ → 1 kΩ used (4.3 mA, safe)</td></tr>
+      <tr><td>Transistor heat</td><td>0.2 V × 12.7 mA</td><td>2.5 mW of a 500 mW limit</td></tr>
+    </table></div>
+    <p style="margin-top:12px"><strong>NPN vs PNP:</strong> an NPN (BC547) turns on with a 1 and sits on the GND side of the LED. A PNP (BC557) turns on with a 0 and sits on the +5 V side. The arrow on the emitter points out for NPN and in for PNP.</p>
+    <img src="images/diagrams/gates/step6-npn-vs-pnp-switch.svg" alt="NPN low-side switch beside a PNP high-side switch" loading="lazy">
+    <p><a href="https://www.tinkercad.com/things/0ctcGE4qY8A-transistor-as-a-switch-npn">NPN in Tinkercad</a> · <a href="https://www.tinkercad.com/things/dD5WGZYuDWc-transistor-as-a-switch-pnp">PNP in Tinkercad</a> · <a href="https://github.com/MeshanNawod/8-bit-computer/blob/main/docs/basics/transistors-and-gates.md">Full write-up</a></p>
+  </div>
+</section>
+
+<section id="gates">
+  <h2>Part 2: Logic gates from transistors</h2>
+  <div class="card">
+    <p>Swap the LED for a pull-up resistor and take the output from the collector, and the switch becomes a <strong>gate</strong>. Switches in <strong>series</strong> give NAND, switches in <strong>parallel</strong> give NOR. NAND and NOR are universal: every other gate can be built from them.</p>
+    <img src="images/diagrams/gates/gates-1-not-nand-nor-from-transistors.png" alt="NOT, NAND and NOR gates built from NPN transistors" loading="lazy">
+    <div class="scroll"><table>
+      <tr><th>A</th><th>B</th><th>NOT A</th><th>NAND</th><th>NOR</th><th>AND</th><th>OR</th></tr>
+      <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+      <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+      <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+      <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+    </table></div>
+  </div>
+  <div class="card">
+    <h3>AND gate: two transistors in series <span class="tag done">Done</span></h3>
+    <p>The LED current must pass through <em>both</em> transistors to reach GND, so it lights only when A and B are both pressed. Parts: 2 × BC547, 2 push buttons, 2 × 1 kΩ, 1 × 220 Ω, 1 LED.</p>
+    <img src="images/tinkercad-gates/and-gate.png" alt="Tinkercad AND gate with two stacked transistors" loading="lazy">
+    <p><a href="https://www.tinkercad.com/things/jroskZNfuRy-and-gate">Open in Tinkercad</a></p>
+  </div>
+  <div class="card">
+    <h3>OR gate: two transistors in parallel <span class="tag done">Done</span></h3>
+    <p>Each transistor gives the LED its own path to GND, so either button is enough.</p>
+    <img src="images/tinkercad-gates/or-gate.png" alt="Tinkercad OR gate with two side-by-side transistors" loading="lazy">
+    <p><a href="https://www.tinkercad.com/things/2Wtb5E3zbk0-or-gate">Open in Tinkercad</a></p>
+  </div>
+  <div class="card">
+    <h3>NOT gate (inverter) <span class="tag done">Done</span></h3>
+    <p>One transistor with a pull-up: input 1 pulls the output to about 0.1 V, input 0 leaves it at +5 V.</p>
+    <img src="images/tinkercad-gates/not-gate.png" alt="Tinkercad NOT gate with one transistor" loading="lazy">
+    <p><a href="https://www.tinkercad.com/things/eTXunZwxFsw-invert-circuit-not">Open in Tinkercad</a></p>
+  </div>
+  <div class="card">
+    <h3>Lesson from the real breadboard: never leave an input floating</h3>
+    <p>On the real AND and OR gates the LED stayed on with no button pressed. A released button connects the input to nothing, and the transistor amplifies the stray noise it picks up. One resistor from each button to GND (I used 1 kΩ; 1–10 kΩ works) holds the input at 0 until the button is pressed, and limits the current to 5 mA when it is.</p>
+    <img src="images/photos/pulldown_before_after.jpg" alt="Breadboard photos: LED lit without pull-down resistors, off with them" loading="lazy">
+  </div>
+</section>
 
 <section id="how">
   <h2>How the computer works</h2>
@@ -134,6 +256,8 @@
   <div class="card scroll">
     <table>
       <tr><th>Module</th><th>Main chips</th><th>Status</th></tr>
+      <tr><td>Transistor switch</td><td>BC547, BC557</td><td><span class="done">● Built and simulated</span></td></tr>
+      <tr><td>Logic gates</td><td>BC547 ×2 per gate</td><td><span class="done">● NOT, NAND, NOR, AND, OR</span></td></tr>
       <tr><td>1. Clock</td><td>555 timers, 74HC04/08/32</td><td><span class="done">● Simulated (parts 1A to 4A)</span></td></tr>
       <tr><td>2. Registers</td><td>74LS173, 74LS245</td><td>Planned</td></tr>
       <tr><td>3. ALU</td><td>74LS283, 74LS86</td><td>Planned</td></tr>
@@ -146,7 +270,7 @@
 </section>
 
 <section id="clock">
-  <h2>Module 1: The clock</h2>
+  <h2>Part 3: The clock</h2>
   <p>The clock has to <strong>run on its own</strong> at an adjustable speed, <strong>step once</strong> per button press, <strong>switch</strong> between the two cleanly, and <strong>halt</strong> on command. It was built in seven steps, from one 555 timer to the full clock with logic chips.</p>
 
   <div class="card">
@@ -315,10 +439,37 @@
   </div>
 </section>
 
+<section id="steps">
+  <h2>All 35 steps</h2>
+  <p>The full guide is on <a href="https://www.instructables.com/Build-an-8-Bit-Computer-From-Transistors-Introduct/">Instructables</a>. <a href="https://github.com/MeshanNawod/8-bit-computer/blob/main/docs/instructable.md">This map</a> lists the files in this repository for every step.</p>
+  <div class="card">
+    <details><summary>Introduction and components (steps 1–12)</summary><ol><li value="1">How a Computer Is Built, Layer by Layer</li><li value="2">Know Your Components</li><li value="3">Resistor Colour Code</li><li value="4">Polarity: Finding + and −</li><li value="5">Circuit Symbols</li><li value="6">Breadboard and Jumper Wires</li><li value="7">The 4-pin Push Button</li><li value="8">Why a Capacitor Is Sometimes Added</li><li value="9">Why a Button Needs a Resistor</li><li value="10">Diode and Transistor Basics</li><li value="11">The LED: How Current Flows Through It</li><li value="12">Which Resistor Goes Where? (Read This First)</li></ol></details>
+    <details><summary>Transistor switch and logic gates (steps 13–19)</summary><ol><li value="13">Transistor Switch</li><li value="14">Transistor As a Switch: NPN and PNP</li><li value="15">From Switch to Logic Gate</li><li value="16">AND Gate</li><li value="17">Why Each Push Button Needs a Resistor to GND (Pull-Down)</li><li value="18">OR Gate</li><li value="19">NOT Gate (Inverter)</li></ol></details>
+    <details><summary>The clock (steps 20–31)</summary><ol><li value="20">The Clock: the Heartbeat of the Computer</li><li value="21">Meet the 555 Timer</li><li value="22">How R and C Set the Clock Speed</li><li value="23">Why the Extra Capacitors, and Why Pin 4 Goes to +5 V</li><li value="24">Clock Part 1A: the Astable 555 Timer</li><li value="25">Clock Part 1B: Adding a Speed Knob</li><li value="26">Clock Part 2: the Monostable 555</li><li value="27">Clock Part 3: the Bistable 555</li><li value="28">Clock Part 4A: Putting the Clocks Together</li><li value="29">All Three 555s on One Board</li><li value="30">Clock Part 4B: Clock Logic</li><li value="31">Clock Selector and Halt Logic</li></ol></details>
+    <details><summary>Integrated circuits (steps 32–35)</summary><ol><li value="32">What Is an IC?</li><li value="33">How to Find the Pins and Read the Part Number</li><li value="34">Biasing: Giving Every Part the Right Voltage</li><li value="35">How to Read a Datasheet</li></ol></details>
+    </div>
+</section>
+
+<section id="learn">
+  <h2>Where I learned this</h2>
+  <div class="card">
+    <ul>
+      <li>Ben Eater, <a href="https://youtube.com/playlist?list=PLowKtXNTBypGqImE405J2565dvjafglHU">Building an 8-bit breadboard computer</a> (the design this series follows), and his <a href="https://youtu.be/poWJTSV4Yio">Experimenting with LEDs</a> video</li>
+      <li>smash_that_like, <a href="https://youtube.com/playlist?list=PLNUL7DzXzp_J4TztZYOVtayTfp0DV1z5H">Lets Build 8 Bit Computer</a></li>
+      <li>James Sharman, <a href="https://youtube.com/playlist?list=PLFhc0MFC8MiCDOh3cGFji3qQfXziB9yOw">Making an 8 Bit pipelined CPU</a> (a more advanced design)</li>
+      <li>Usagi Electric, <a href="https://youtu.be/-2FYWUkpMhk">An 8-Bit Computer You Can Build in an Hour!</a></li>
+      <li>Paul Scherz and Simon Monk, <em>Practical Electronics for Inventors</em>, 4th ed., McGraw-Hill, 2016</li>
+      <li>Computer Architecture lectures by Dr. Erunika Dayaratna, based on Imperial College London's DOC 112</li>
+      <li>Datasheets: search any part number on <a href="https://www.digikey.com/">DigiKey</a> or <a href="https://www.snapeda.com/">SnapEDA</a></li>
+    </ul>
+  </div>
+</section>
+
 <section id="links">
   <h2>Files</h2>
   <div class="card">
     <ul>
+      <li><a href="https://www.instructables.com/Build-an-8-Bit-Computer-From-Transistors-Introduct/">The Instructable (35 steps)</a> · <a href="https://www.instructables.com/member/meshan_nawod">more Instructables by me</a></li>
       <li><a href="https://github.com/MeshanNawod/8-bit-computer">GitHub repository</a></li>
       <li><a href="https://github.com/MeshanNawod/8-bit-computer/blob/main/docs/parts-list.md">Parts list</a></li>
       <li><a href="https://github.com/MeshanNawod/8-bit-computer/tree/main/hardware/tinkercad">Tinkercad board files (.brd)</a></li>
@@ -346,7 +497,7 @@
 </main>
 
 <footer class="wrap">
-  Design credit: <a href="https://eater.net">Ben Eater</a>. Simulations in <a href="https://www.tinkercad.com/circuits">Tinkercad Circuits</a>. Write-ups and calculations by MeshanNawod. MIT licensed.
+  Design credit: <a href="https://eater.net">Ben Eater</a>. Simulations in <a href="https://www.tinkercad.com/circuits">Tinkercad Circuits</a>. Write-ups, calculations and diagrams by <a href="https://meshannawod.github.io">Meshan Nawod</a>. MIT licensed.
 </footer>
 
 <script>
