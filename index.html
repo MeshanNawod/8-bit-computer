@@ -249,6 +249,35 @@ dialog img{max-width:94vw;max-height:84vh;border-radius:10px;background:#fff;mar
 dialog p{color:#ddd;text-align:center;font-size:.9rem;margin:10px 0 0}
 dialog .x{position:fixed;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:1.1rem;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* circuit diagrams, three views, explanations */
+.ckt{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}
+.ckfig{margin:12px 0}.ckfig .ckt{max-width:620px}.ckfig figcaption,.icfig figcaption{font-size:.82rem;color:var(--mute);margin-top:6px}
+.icfig{margin:10px 0}.icfig .ckt{max-width:440px}
+.vtabs{display:flex;gap:4px;flex-wrap:wrap;margin:14px 0 0;border-bottom:2px solid var(--line)}
+.vt{font:600 .82rem var(--sans,inherit);padding:8px 12px;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;background:#f4f2ee;color:var(--mute);cursor:pointer;margin-bottom:-2px}
+.vt[aria-selected=true]{background:#fff;color:var(--ink);border-color:var(--line);border-bottom:2px solid #fff;box-shadow:inset 0 3px 0 #ef4e45}
+.vbody{padding:12px 0 4px}.vbody.ic{display:flex;flex-wrap:wrap;gap:6px 18px}.vbody.ic .icfig{flex:1 1 380px;max-width:460px}
+.trgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.trcell{margin:0;border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px}.trcell .ckt{border:none}
+.trcell figcaption{font-size:.78rem;padding:2px 4px}.trcell figcaption span{color:var(--mute);display:block;font-family:var(--mono);font-size:.72rem}
+.trsum{margin:0 0 10px}
+.ex{margin:14px 0 4px;border-left:4px solid #ef4e45;background:#fff7f3;border-radius:0 10px 10px 0;padding:10px 14px}
+.ex-s{margin:0;line-height:1.6}.ex-tag{display:inline-block;font:700 .7rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#ef4e45;margin-right:8px}
+.ex-d{margin-top:8px}.ex-d summary{cursor:pointer;font-weight:600;font-size:.88rem;color:#2a78d6}.ex-d p{font-size:.9rem;line-height:1.6;margin:8px 0 0}
+.tpanel{margin:16px 0;padding:12px 14px;border:1px dashed var(--line);border-radius:12px}.tpanel h5{margin:0 0 8px;font-size:1rem}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.lgi{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff}.lgi svg{width:70px;height:50px;flex:none}.lgi span{font-size:.84rem;line-height:1.35}
+.kgrid{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;margin-top:10px}
+table.kmap{border-collapse:collapse;font-family:var(--mono)}table.kmap th,table.kmap td{border:1px solid var(--line);padding:6px 10px;text-align:center}
+table.kmap td{width:58px;height:52px;position:relative;vertical-align:top}table.kmap td b{font-size:1.1rem}table.kmap td small{display:block;font-size:.65rem;color:var(--mute)}
+table.kmap td.one{background:#fff1ee}table.kmap .gr{position:absolute;left:3px;right:3px;bottom:3px;display:flex;gap:2px}table.kmap .gr i{flex:1;height:4px;border-radius:2px}
+table.kmap th.corner{font-size:.7rem;color:var(--mute)}td.mu{color:var(--mute)}
+.pgrid{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}.pgrid>div{flex:1 1 300px}
+.pctl label{display:block;margin:6px 0;font-size:.88rem}.pctl select,.pctl input{display:block;width:100%;margin-top:3px}
+ol.psteps{font-size:.88rem;padding-left:22px}ol.psteps li{margin:3px 0;color:var(--mute)}ol.psteps li.cur{color:var(--ink);font-weight:600}ol.psteps li.done{opacity:.7}
+@media(max-width:640px){.vtabs{flex-wrap:nowrap;overflow-x:auto}.vt{font-size:.72rem;padding:6px 8px;white-space:nowrap}.trgrid{grid-template-columns:1fr 1fr}}
+table.ram tr.mar td{box-shadow:inset 0 0 0 2px #2a78d6}
 </style>
 </head>
 <body>
@@ -303,7 +332,8 @@ dialog .x{position:fixed;top:14px;right:14px;width:42px;height:42px;border-radiu
 <li class="tg"><a href="#g-gates">Parts 1–2: Switch and logic gates</a><ol><li><a href="#step-13"><span>13</span>Transistor Switch</a></li><li><a href="#step-14"><span>14</span>Transistor As a Switch: NPN and PNP</a></li><li><a href="#step-15"><span>15</span>From Switch to Logic Gate</a></li><li><a href="#step-16"><span>16</span>AND Gate</a></li><li><a href="#step-17"><span>17</span>Why Each Push Button Needs a Resistor to GND (Pull-Down)</a></li><li><a href="#step-18"><span>18</span>OR Gate</a></li><li><a href="#step-19"><span>19</span>NOT Gate (Inverter)</a></li></ol></li>
 <li class="tg"><a href="#g-clock">Part 3: The clock</a><ol><li><a href="#step-20"><span>20</span>The Clock: the Heartbeat of the Computer</a></li><li><a href="#step-21"><span>21</span>Meet the 555 Timer</a></li><li><a href="#step-22"><span>22</span>How R and C Set the Clock Speed</a></li><li><a href="#step-23"><span>23</span>Why the Extra Capacitors, and Why Pin 4 Goes to +5 V</a></li><li><a href="#step-24"><span>24</span>Clock Part 1A: the Astable 555 Timer (Automatic Clock)</a></li><li><a href="#step-25"><span>25</span>Clock Part 1B: Adding a Speed Knob</a></li><li><a href="#step-26"><span>26</span>Clock Part 2: the Monostable 555 (Manual Step Button)</a></li><li><a href="#step-27"><span>27</span>Clock Part 3: the Bistable 555 (Bounce-Free Mode Switch)</a></li><li><a href="#step-28"><span>28</span>Clock Part 4A: Putting the Clocks Together</a></li><li><a href="#step-29"><span>29</span>All Three 555s on One Board</a></li><li><a href="#step-30"><span>30</span>Clock Part 4B: Clock Logic</a></li><li><a href="#step-31"><span>31</span>Clock Selector and Halt Logic</a></li></ol></li>
 <li class="tg"><a href="#g-ics">Integrated circuits and datasheets</a><ol><li><a href="#step-32"><span>32</span>What Is an IC? (Integrated Circuits From A to Z)</a></li><li><a href="#step-33"><span>33</span>How to Find the Pins and Read the Part Number</a></li><li><a href="#step-34"><span>34</span>Biasing: Giving Every Part the Right Voltage</a></li><li><a href="#step-35"><span>35</span>How to Read a Datasheet</a></li></ol></li>
-<li class="tg"><a href="#g-lab">Interactive lab and what comes next</a><ol><li><a href="#lab-gates"><span>•</span>Every logic gate</a></li><li><a href="#lab-pots"><span>•</span>Potentiometer circuits</a></li><li><a href="#lab-latches"><span>•</span>Latches and flip-flops</a></li><li><a href="#lab-adders"><span>•</span>Adders</a></li><li><a href="#roadmap"><span>•</span>What&#x27;s next: the build plan</a></li></ol></li></ol>
+<li class="tg"><a href="#g-lab">Interactive lab</a><ol><li><a href="#lab-key"><span>•</span>How to read the circuit diagrams</a></li><li><a href="#lab-gates"><span>•</span>Every logic gate</a></li><li><a href="#lab-pots"><span>•</span>Potentiometer circuits</a></li></ol></li>
+<li class="tg"><a href="#g-course">Step by step to a processor</a><ol><li><a href="#c-path"><span>•</span>How every module is built</a></li><li><a href="#roadmap"><span>•</span>My build order</a></li><li><a href="#c-nand"><span>•</span>Recap of combinational circuits: everything from NAND</a></li><li><a href="#c-kmap"><span>•</span>Canonical forms and Karnaugh maps</a></li><li><a href="#c-time"><span>•</span>Time-dependent behaviour: gates take time</a></li><li><a href="#c-latches"><span>•</span>Feedback: latches and flip-flops</a></li><li><a href="#c-adders"><span>•</span>The 4-bit adder: first with ICs, then from transistors</a></li><li><a href="#c-mux"><span>•</span>Multiplexers: choosing a source</a></li><li><a href="#c-decoder"><span>•</span>Decoders: one line out of many</a></li><li><a href="#c-compare"><span>•</span>Comparators</a></li><li><a href="#c-registers"><span>•</span>Registers</a></li><li><a href="#c-alu"><span>•</span>The 4-bit ALU</a></li><li><a href="#c-proc8"><span>•</span>The 8-bit manual processor</a></li><li><a href="#c-ram"><span>•</span>Adding RAM: fetch and execute</a></li><li><a href="#c-proc32"><span>•</span>The 32-bit manual processor</a></li></ol></li></ol>
   </aside>
   <button class="toc-btn" id="tocBtn" aria-controls="toc" aria-expanded="false">☰ Steps</button>
   <main><section class="group" id="g-start"><header class="ghead"><span class="gnum">The series, my files and the supplies</span><h2>Getting started</h2></header>
@@ -1656,7 +1686,9 @@ dialog .x{position:fixed;top:14px;right:14px;width:42px;height:42px;border-radiu
 <p>Ben Eater's modules often drive LEDs straight from LS outputs to GND with a resistor. It works, but it pushes the outputs beyond their rated HIGH current, so the LEDs are dim. Now you know why!</p>
 <div class="chips"><a class="chip dl" href="https://content.instructables.com/FYE/U3PQ/MX82PN9P/FYEU3PQMX82PN9P.pdf" target="_blank" rel="noopener"><i>⤓</i>sn7400.pdf</a><a class="chip dl" href="https://content.instructables.com/FI1/1I8F/MX82PN14/FI11I8FMX82PN14.pdf" target="_blank" rel="noopener"><i>⤓</i>sn7402.pdf</a><a class="chip dl" href="https://content.instructables.com/F4M/DSRC/MX82PNE1/F4MDSRCMX82PNE1.pdf" target="_blank" rel="noopener"><i>⤓</i>sn74hc86.pdf</a><a class="chip dl" href="https://content.instructables.com/FKO/P0KK/MX82PMWV/FKOP0KKMX82PMWV.pdf" target="_blank" rel="noopener"><i>⤓</i>sn74ls08.pdf</a><a class="chip dl" href="https://content.instructables.com/F3C/IH0A/MX82PN5E/F3CIH0AMX82PN5E.pdf" target="_blank" rel="noopener"><i>⤓</i>sn74ls32.pdf</a></div></div></article>
 </section>
-<section class="group" id="g-lab"><header class="ghead"><span class="gnum">Gates, potentiometers, latches, adders, plan</span><h2>Interactive lab and what comes next</h2></header>
+<section class="group" id="g-lab"><header class="ghead"><span class="gnum">Circuit symbols, gates, potentiometers</span><h2>Interactive lab</h2></header>
+<article class="step" id="lab-key"><h3><a href="#lab-key">How to read the circuit diagrams</a></h3><div class="prose"><p>Every simulator from here on draws its real circuit, and most have three tabs: the <strong>logic diagram</strong> (gate symbols), the <strong>IC wiring</strong> (which chip, which pin) and the <strong>transistor circuit</strong> (what is inside each gate). Wires and pins turn red when they carry a 1.</p>
+<div class="widget" data-w="lab-legend"></div></div></article>
 <article class="step" id="lab-gates"><h3><a href="#lab-gates">Every logic gate</a></h3><div class="prose"><p>Steps 15–19 built NOT, AND, OR, NAND and NOR from transistors. Here are all eight basic gates side by side, with the 74-series chip that contains each one. XOR is the new one to notice: it is the heart of every adder.</p>
 <div class="widget" data-w="lab-gates"></div></div></article>
 <article class="step" id="lab-pots"><h3><a href="#lab-pots">Potentiometer circuits</a></h3><div class="prose"><p>A potentiometer is a resistor with a knob (Step 25). Turn the knobs below to see what one does in four different circuits from this guide.</p>
@@ -1664,15 +1696,112 @@ dialog .x{position:fixed;top:14px;right:14px;width:42px;height:42px;border-radiu
 <div class="widget" data-w="lab-pottransistor"></div>
 <div class="widget" data-w="lab-potled"></div>
 <div class="widget" data-w="lab-divider"></div></div></article>
-<article class="step" id="lab-latches"><h3><a href="#lab-latches">Latches and flip-flops</a></h3><div class="prose"><p>Feed a gate's output back into its own input and the circuit can <strong>remember</strong> (Step 1, layer 4). This is the next part of the series. Every type of latch and flip-flop is here to try before we build them: first from transistors and gates, then with chips.</p>
+</section>
+<section class="group" id="g-course"><header class="ghead"><span class="gnum">Following the Computer Architecture lectures</span><h2>Step by step to a processor</h2></header>
+<article class="step" id="c-path"><h3><a href="#c-path">How every module is built</a></h3><div class="prose"><p>From here the series follows my build order: <strong>latches first, then the 4-bit adder with ICs, then the same 4-bit adder from transistors</strong>, and so on up to the processor. Every module is built twice, first with chips and then from transistors. The theory for each module comes from the Computer Architecture lectures by Dr. Erunika Dayaratna (based on DOC 112, Imperial College London).</p>
+<p>The lecture notes are not public, so everything here is explained in my own words and my own diagrams.</p>
+<p class="sub"><strong>Every module follows the same five steps:</strong></p>
+<ol>
+<li><strong>Understand it.</strong> Read "In simple words". If you want the engineering detail, open "Go deeper".</li>
+<li><strong>Play with it.</strong> Use the simulator and look at all three tabs: the logic diagram, the IC wiring and the transistor circuit.</li>
+<li><strong>Build it with chips.</strong> Follow the IC tab pin by pin. Pin 14 (or 16) goes to +5 V and pin 7 (or 8) to 0 V, except where the tab says otherwise. Tie every unused input to 0 V.</li>
+<li><strong>Test it.</strong> Put an LED with a 220 Ω resistor on every output. Then step through the truth table and check that each row matches the simulator.</li>
+<li><strong>Build it from transistors.</strong> Each box in the Transistor tab is one gate, wired like Steps 15–19. Join the boxes by their signal names.</li>
+</ol>
+<p class="sub"><strong>Where each module's theory comes from:</strong></p>
+<div class="tablewrap"><table><thead><tr><th>Module on this site</th><th>Lecture topic</th><th>Chips</th><th>Transistors</th></tr></thead><tbody><tr><td>Transistor gates (Steps 15–19, Lab)</td><td>Physical Realization of Logic Gates</td><td>–</td><td>1–2 per gate</td></tr><tr><td>Every gate from NAND</td><td>Recap of Combinational Circuits</td><td>74LS00</td><td>2 per NAND</td></tr><tr><td>Truth table → fewest gates</td><td>Canonical Forms and Karnaugh Maps</td><td>74LS00, 74LS04</td><td>depends on the function</td></tr><tr><td>Delay, glitches, latches, flip-flops</td><td>Time-Dependent Behaviour of Digital Circuits and Feedback</td><td>74LS02, 74LS00, 74LS75, 74LS74, 74LS76</td><td>4 per SR latch, 18 per D flip-flop</td></tr><tr><td>4-bit adder, MUX, decoder, comparator, ALU</td><td>Arithmetic, Multiplexers, Decoders and Comparators for the ALU</td><td>74LS283, 74LS157/153, 74LS139, 74LS85, 74LS151</td><td>18 per full-adder bit</td></tr><tr><td>4-bit and 8-bit registers</td><td>Registers</td><td>74LS173, 74LS194</td><td>25 per bit</td></tr><tr><td>Data path you control by hand</td><td>8-bit Manual Processor</td><td>registers + ALU</td><td>–</td></tr><tr><td>Fetch and execute</td><td>8-bit Manual Processor with RAM</td><td>74LS189, 74LS161</td><td>–</td></tr><tr><td>Instruction word and control lines</td><td>32-bit Manual Processor with RAM</td><td>–</td><td>–</td></tr></tbody></table></div></div></article>
+<article class="step" id="roadmap"><h3><a href="#roadmap">My build order</a></h3><div class="prose"><div class="tablewrap"><table><thead><tr><th>Order</th><th>Module</th><th>Built with</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>Transistor switch</td><td>BC547, BC557</td><td>class="sub"><strong>Done</strong></td></tr><tr><td>2</td><td>Logic gates: NOT, AND, OR, NAND, NOR</td><td>Transistors</td><td>class="sub"><strong>Done</strong></td></tr><tr><td>3</td><td>Clock: astable, monostable, bistable, halt</td><td>3 × 555, 74LS04/08/32</td><td>class="sub"><strong>Done</strong></td></tr><tr><td>4</td><td>Latches and flip-flops: SR, D, JK, T</td><td>Gates and chips (74LS02, 74LS00, 74LS75, 74LS74, 74LS76), then transistors</td><td>Next</td></tr><tr><td>5</td><td>4-bit adder</td><td>74LS283 chip</td><td>Planned</td></tr><tr><td>6</td><td>4-bit adder</td><td>Transistors only (72 BC547s)</td><td>Planned</td></tr><tr><td>7</td><td>XOR gate and subtraction (two's complement)</td><td>74LS86, then transistors</td><td>Planned</td></tr><tr><td>8</td><td>Multiplexer, decoder, comparator</td><td>74LS157, 74LS139, 74LS85, then transistors</td><td>Planned</td></tr><tr><td>9</td><td>8-bit register</td><td>74LS173 × 2, 74LS245</td><td>Planned</td></tr><tr><td>10</td><td>8-bit ALU</td><td>74LS283 × 2, 74LS86 × 2, 74LS151</td><td>Planned</td></tr><tr><td>11</td><td>Manual processor, then RAM and program counter</td><td>74LS189, 74LS161</td><td>Planned</td></tr><tr><td>12</td><td>Output display and control logic</td><td>28C16 EEPROMs</td><td>Planned</td></tr></tbody></table></div>
+<p>Each new module will be added to the Instructable and to this site, with Tinkercad simulations, photos of the real breadboard and the calculations. The sections below follow this order.</p></div></article>
+<article class="step" id="c-nand"><h3><a href="#c-nand">Recap of combinational circuits: everything from NAND</a></h3><div class="prose"><p>A <strong>combinational</strong> circuit has no memory: its output depends only on its inputs right now. All of these circuits can be built from one kind of gate, the NAND.</p>
+<div class="widget" data-w="lab-nand"></div>
+<p class="sub"><strong>Build it:</strong></p>
+<ol>
+<li>Put a 74LS00 across the centre gap of the breadboard. Connect pin 14 to +5 V and pin 7 to 0 V.</li>
+<li><strong>NOT:</strong> join pins 1 and 2 and connect them to switch A. Pin 3 is NOT A.</li>
+<li><strong>AND:</strong> feed pin 3 into pins 4 and 5. Pin 6 is A AND B (with B on pin 2 instead).</li>
+<li><strong>OR:</strong> make NOT A and NOT B with two gates, then NAND them together in the third gate.</li>
+</ol></div></article>
+<article class="step" id="c-kmap"><h3><a href="#c-kmap">Canonical forms and Karnaugh maps</a></h3><div class="prose"><p>Every truth table can be written straight down as a formula (its <strong>canonical form</strong>). The Karnaugh map then shows how to shrink that formula, so the circuit needs fewer chips.</p>
+<div class="widget" data-w="lab-kmap"></div>
+<p class="sub"><strong>How to use it on a real problem:</strong></p>
+<ol>
+<li>Write the truth table for what you want.</li>
+<li>Copy it into the simulator.</li>
+<li>Read the minimal formula.</li>
+<li>Build each term as a NAND, then NAND all the terms together. This two-level NAND–NAND circuit is the same as AND–OR.</li>
+</ol>
+<p><strong>Example, the majority vote:</strong> the output is 1 when at least two of A, B and C are 1. The canonical form has 4 terms and 12 literals. The map shrinks it to AB + AC + BC, which is 3 terms: one 74LS00 plus one gate of a 74LS10 (3-input NAND).</p></div></article>
+<article class="step" id="c-time"><h3><a href="#c-time">Time-dependent behaviour: gates take time</a></h3><div class="prose"><p>Up to now, outputs changed instantly. Real gates take a few nanoseconds, and that is where both the trouble and the memory come from.</p>
+<div class="widget" data-w="lab-delay"></div></div></article>
+<article class="step" id="c-latches"><h3><a href="#c-latches">Feedback: latches and flip-flops</a></h3><div class="prose"><p>Connect a gate's output back to its own input and the circuit can <strong>remember</strong>. Every latch and flip-flop is here, each with three tabs: its logic diagram, the chip wiring and the full transistor circuit.</p>
 <div class="widget" data-w="lab-latches"></div>
-<p><strong>From latch to register:</strong> a gated D latch fixes the SR latch's invalid state, and an edge-triggered D flip-flop only listens at the instant the clock rises. Eight D flip-flops sharing one clock make an 8-bit <strong>register</strong>, the memory inside the computer (74LS173).</p></div></article>
-<article class="step" id="lab-adders"><h3><a href="#lab-adders">Adders</a></h3><div class="prose"><p>After memory comes arithmetic. A half adder adds two bits, a full adder adds a carry too, and four full adders in a row make a 4-bit adder.</p>
+<p class="sub"><strong>Build order:</strong></p>
+<ol>
+<li><strong>SR latch:</strong> one 74LS02. Wire pin 1 to pin 6 and pin 4 to pin 3. Put switches on R (pin 2) and S (pin 5) and LEDs on Q and Q̄.</li>
+<li><strong>Gated SR, then D latch:</strong> one 74LS00, plus a 74LS04 for the D latch.</li>
+<li><strong>D flip-flop:</strong> one 74LS74. Tie pins 1 and 4 high. Use the single-step clock from Part 3 on pin 3. Q changes only when you press the button.</li>
+<li><strong>JK and T:</strong> a 74LS76 (VCC is pin 5, GND is pin 13). Join J and K for the T flip-flop. Watch the LED blink at half the clock speed.</li>
+<li><strong>Transistor versions:</strong> the SR latch is 4 transistors and the D flip-flop is 18. Follow the Transistor tab box by box.</li>
+</ol></div></article>
+<article class="step" id="c-adders"><h3><a href="#c-adders">The 4-bit adder: first with ICs, then from transistors</a></h3><div class="prose"><p>After the latches comes arithmetic. Build the adder with a 74LS283 first and see it work. Then build the same adder from transistors to see how it works inside. The three tabs show it both ways.</p>
 <div class="widget" data-w="lab-half"></div>
-<div class="widget" data-w="lab-adder4"></div></div></article>
-<article class="step" id="roadmap"><h3><a href="#roadmap">What&#x27;s next: the build plan</a></h3><div class="prose"><p>Every module is built <strong>twice</strong>: first with a chip, to see it work, then from transistors, to see how it works inside.</p>
-<div class="tablewrap"><table><thead><tr><th>Order</th><th>Module</th><th>Built with</th><th>Status</th></tr></thead><tbody><tr><td>1</td><td>Transistor switch</td><td>BC547, BC557</td><td>class="sub"><strong>Done</strong></td></tr><tr><td>2</td><td>Logic gates: NOT, AND, OR, NAND, NOR</td><td>Transistors</td><td>class="sub"><strong>Done</strong></td></tr><tr><td>3</td><td>Clock: astable, monostable, bistable, halt</td><td>3 × 555, 74LS04/08/32</td><td>class="sub"><strong>Done</strong></td></tr><tr><td>4</td><td>Latches and flip-flops: SR, D, JK, T</td><td>Transistors and gates, then 74LS00/02, 74LS75, 74LS74, 74LS76</td><td>Next</td></tr><tr><td>5</td><td>4-bit adder</td><td>74LS283 chip</td><td>Planned</td></tr><tr><td>6</td><td>4-bit adder</td><td>Transistors only</td><td>Planned</td></tr><tr><td>7</td><td>XOR gate and subtraction (two's complement)</td><td>74LS86, then transistors</td><td>Planned</td></tr><tr><td>8</td><td>8-bit register</td><td>74LS173 × 2, 74LS245</td><td>Planned</td></tr><tr><td>9</td><td>8-bit ALU</td><td>74LS283 × 2, 74LS86 × 2</td><td>Planned</td></tr><tr><td>10</td><td>RAM and program counter</td><td>74LS189, 74LS161</td><td>Planned</td></tr><tr><td>11</td><td>Output display and control logic</td><td>28C16 EEPROMs</td><td>Planned</td></tr></tbody></table></div>
-<p>Each new module will be added to the Instructable and to this site, with Tinkercad simulations, photos of the real breadboard and the calculations.</p></div></article>
+<div class="widget" data-w="lab-adder4"></div>
+<p class="sub"><strong>Build it, chip version (74LS283):</strong></p>
+<ol>
+<li>Put the chip on the board. VCC is pin 16 and GND is pin 8.</li>
+<li>Connect the four A switches to pins 5, 3, 14 and 12 (bit 0 to bit 3).</li>
+<li>Connect the four B switches to pins 6, 2, 15 and 11.</li>
+<li>Tie pin 7 (carry in) to 0 V.</li>
+<li>Put LEDs on the sums at pins 4, 1, 13 and 10, and on the carry out at pin 9.</li>
+<li>Test: 0101 + 0011 must light 1000.</li>
+</ol>
+<p><strong>Build it, transistor version:</strong> one bit is 9 NAND gates (18 BC547s). Build bit 0 first, test all 8 rows of the full-adder truth table, then copy it three more times. Join each Cout to the next Cin.</p></div></article>
+<article class="step" id="c-mux"><h3><a href="#c-mux">Multiplexers: choosing a source</a></h3><div class="prose"><div class="widget" data-w="lab-mux"></div>
+<p><strong>Build it:</strong> for a 74LS157, tie pin 15 (G̅) to 0 V, put the select switch on pin 1, the inputs on pins 2 and 3, and an LED on pin 4. In the processor, a multiplexer like this chooses whether a register loads from the input switches or from the result.</p></div></article>
+<article class="step" id="c-decoder"><h3><a href="#c-decoder">Decoders: one line out of many</a></h3><div class="prose"><div class="widget" data-w="lab-decoder"></div>
+<p><strong>Build it:</strong> for a 74LS139, tie pin 1 to 0 V and put switches on pins 2 and 3. Put LEDs on pins 4–7, each with its resistor going to <strong>+5 V</strong> rather than to ground, because the outputs are active low: the selected LED is the one that lights.</p></div></article>
+<article class="step" id="c-compare"><h3><a href="#c-compare">Comparators</a></h3><div class="prose"><div class="widget" data-w="lab-comparator"></div>
+<p><strong>Build it:</strong> for a 74LS85 (VCC is pin 16, GND is pin 8), tie pin 3 to +5 V and pins 2 and 4 to 0 V. Then wire A and B as shown in the IC tab.</p></div></article>
+<article class="step" id="c-registers"><h3><a href="#c-registers">Registers</a></h3><div class="prose"><div class="widget" data-w="lab-register"></div>
+<p class="sub"><strong>Build an 8-bit register:</strong></p>
+<ol>
+<li>Use two 74LS173s. Join their CLK pins (pin 7) to the clock module.</li>
+<li>Join their G̅1 pins (pin 9) to a LOAD switch.</li>
+<li>Tie G̅2 (pin 10), CLR (pin 15), M and N (pins 1 and 2) to 0 V.</li>
+<li>Put 8 switches on the D inputs and 8 LEDs on the Q outputs.</li>
+<li>Set the switches, set LOAD to 0, and press the single-step clock. The LEDs copy the switches. With LOAD at 1, they stay put.</li>
+</ol>
+<p>In Ben Eater's design, a 74LS245 then connects the register to the shared bus.</p></div></article>
+<article class="step" id="c-alu"><h3><a href="#c-alu">The 4-bit ALU</a></h3><div class="prose"><p>All the pieces come together here: adders, XOR for subtraction, logic gates and a multiplexer to choose the result.</p>
+<div class="widget" data-w="lab-alu"></div>
+<p class="sub"><strong>Build it in stages, testing after each one:</strong></p>
+<ol>
+<li>Adder only (74LS283).</li>
+<li>Add a 74LS86 on the B inputs, with a SUB switch on the XORs and on carry in. Check that 5 − 3 = 2.</li>
+<li>Add a 74LS08, a 74LS32 and a 74LS86 for AND, OR and XOR.</li>
+<li>Add one 74LS151 per bit as the selector.</li>
+</ol>
+<p>Two 4-bit ALUs, joined carry-out to carry-in, make the 8-bit ALU.</p></div></article>
+<article class="step" id="c-proc8"><h3><a href="#c-proc8">The 8-bit manual processor</a></h3><div class="prose"><p>Now the registers and the ALU work together. In this lecture there is no program yet: <strong>you</strong> are the control unit, choosing every multiplexer and every clock enable by hand.</p>
+<div class="widget" data-w="lab-proc"></div>
+<p class="sub"><strong>Build it:</strong></p>
+<ol>
+<li>Use two 8-bit registers (A and B), the 8-bit ALU and a third register (RES).</li>
+<li>Use 74LS157s as the input multiplexers.</li>
+<li>Use one flip-flop of a 74LS74 for the carry.</li>
+<li>Give each register's LOAD input its own switch. Those switches are the clock enables, and setting them for each step is the controller's job. Run the program in the simulator, writing down the switch settings for each step.</li>
+</ol></div></article>
+<article class="step" id="c-ram"><h3><a href="#c-ram">Adding RAM: fetch and execute</a></h3><div class="prose"><p>Next, the list of steps moves into memory, so the machine runs a program by itself. Three more registers are needed: the program counter (PC), the memory address register (MAR) and the instruction register (IR).</p>
+<div class="widget" data-w="lab-fetch"></div>
+<p><strong>Build it</strong> (Ben Eater's 8-bit computer uses this scheme):</p>
+<ul>
+<li>RAM: two 74LS189 (16 × 4 bits each), with a 74LS173 as the MAR.</li>
+<li>Program counter: a 74LS161 counter.</li>
+<li>Instruction register: two 74LS173s.</li>
+<li>Control logic: a step counter (74LS161 plus a 74LS138 decoder) and EEPROMs (28C16) holding which control lines are on in each step of each instruction.</li>
+</ul></div></article>
+<article class="step" id="c-proc32"><h3><a href="#c-proc32">The 32-bit manual processor</a></h3><div class="prose"><p>The same machine, made wider: 32-bit registers R0–R6, a 32-bit bus and a 32-bit instruction word. We will not build it on breadboards, but every idea is the same as the 8-bit computer.</p>
+<div class="widget" data-w="lab-instr32"></div></div></article>
 </section></main>
 </div>
 
@@ -1809,13 +1938,16 @@ W['levels']=el=>{el.classList.add('levels');const sc=v=>300-v*52;const bar=(x,la
 $$('.widget[data-w]').forEach(el=>{const f=W[el.dataset.w];if(f)f(el)});
 </script>
 <script src="site.js"></script>
+<script src="circuits.js"></script>
+<script src="views.js"></script>
 <script src="lab.js"></script>
+<script src="lab2.js"></script>
 <div id="google_translate_element" hidden></div>
 <script>
 // Language: English is the original; Sinhala and Tamil use Google's automatic translation.
 (()=>{const sel=document.getElementById('lang');
  const cur=(document.cookie.match(/googtrans=\/en\/(\w+)/)||[])[1]||'en';sel.value=cur;
- const keep='.formula,.tt,svg,.row,.leds,.out,.adder4,.gtop,.gexpr,.results,.chip.tk,.brand,.lang,.partno,.wtag';
+ const keep='.formula,.tt,.kmap,.psteps code,svg,.row,.leds,.out,.adder4,.gtop,.gexpr,.results,.chip.tk,.brand,.lang,.partno,.wtag';
  const mark=()=>document.querySelectorAll(keep).forEach(e=>e.classList.add('notranslate'));
  sel.onchange=()=>{const v=sel.value,h=location.hostname,exp=v==='en'?';expires=Thu, 01 Jan 1970 00:00:00 GMT':'';
    ['',';domain='+h,';domain=.'+h].forEach(d=>document.cookie='googtrans='+(v==='en'?'':'/en/'+v)+';path=/'+d+exp);location.reload()};

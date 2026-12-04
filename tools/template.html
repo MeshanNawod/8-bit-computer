@@ -249,6 +249,35 @@ dialog img{max-width:94vw;max-height:84vh;border-radius:10px;background:#fff;mar
 dialog p{color:#ddd;text-align:center;font-size:.9rem;margin:10px 0 0}
 dialog .x{position:fixed;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:1.1rem;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* circuit diagrams, three views, explanations */
+.ckt{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}
+.ckfig{margin:12px 0}.ckfig .ckt{max-width:620px}.ckfig figcaption,.icfig figcaption{font-size:.82rem;color:var(--mute);margin-top:6px}
+.icfig{margin:10px 0}.icfig .ckt{max-width:440px}
+.vtabs{display:flex;gap:4px;flex-wrap:wrap;margin:14px 0 0;border-bottom:2px solid var(--line)}
+.vt{font:600 .82rem var(--sans,inherit);padding:8px 12px;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;background:#f4f2ee;color:var(--mute);cursor:pointer;margin-bottom:-2px}
+.vt[aria-selected=true]{background:#fff;color:var(--ink);border-color:var(--line);border-bottom:2px solid #fff;box-shadow:inset 0 3px 0 #ef4e45}
+.vbody{padding:12px 0 4px}.vbody.ic{display:flex;flex-wrap:wrap;gap:6px 18px}.vbody.ic .icfig{flex:1 1 380px;max-width:460px}
+.trgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.trcell{margin:0;border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px}.trcell .ckt{border:none}
+.trcell figcaption{font-size:.78rem;padding:2px 4px}.trcell figcaption span{color:var(--mute);display:block;font-family:var(--mono);font-size:.72rem}
+.trsum{margin:0 0 10px}
+.ex{margin:14px 0 4px;border-left:4px solid #ef4e45;background:#fff7f3;border-radius:0 10px 10px 0;padding:10px 14px}
+.ex-s{margin:0;line-height:1.6}.ex-tag{display:inline-block;font:700 .7rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#ef4e45;margin-right:8px}
+.ex-d{margin-top:8px}.ex-d summary{cursor:pointer;font-weight:600;font-size:.88rem;color:#2a78d6}.ex-d p{font-size:.9rem;line-height:1.6;margin:8px 0 0}
+.tpanel{margin:16px 0;padding:12px 14px;border:1px dashed var(--line);border-radius:12px}.tpanel h5{margin:0 0 8px;font-size:1rem}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.lgi{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff}.lgi svg{width:70px;height:50px;flex:none}.lgi span{font-size:.84rem;line-height:1.35}
+.kgrid{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;margin-top:10px}
+table.kmap{border-collapse:collapse;font-family:var(--mono)}table.kmap th,table.kmap td{border:1px solid var(--line);padding:6px 10px;text-align:center}
+table.kmap td{width:58px;height:52px;position:relative;vertical-align:top}table.kmap td b{font-size:1.1rem}table.kmap td small{display:block;font-size:.65rem;color:var(--mute)}
+table.kmap td.one{background:#fff1ee}table.kmap .gr{position:absolute;left:3px;right:3px;bottom:3px;display:flex;gap:2px}table.kmap .gr i{flex:1;height:4px;border-radius:2px}
+table.kmap th.corner{font-size:.7rem;color:var(--mute)}td.mu{color:var(--mute)}
+.pgrid{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}.pgrid>div{flex:1 1 300px}
+.pctl label{display:block;margin:6px 0;font-size:.88rem}.pctl select,.pctl input{display:block;width:100%;margin-top:3px}
+ol.psteps{font-size:.88rem;padding-left:22px}ol.psteps li{margin:3px 0;color:var(--mute)}ol.psteps li.cur{color:var(--ink);font-weight:600}ol.psteps li.done{opacity:.7}
+@media(max-width:640px){.vtabs{flex-wrap:nowrap;overflow-x:auto}.vt{font-size:.72rem;padding:6px 8px;white-space:nowrap}.trgrid{grid-template-columns:1fr 1fr}}
+table.ram tr.mar td{box-shadow:inset 0 0 0 2px #2a78d6}
 </style>
 </head>
 <body>
@@ -437,13 +466,16 @@ W['levels']=el=>{el.classList.add('levels');const sc=v=>300-v*52;const bar=(x,la
 $$('.widget[data-w]').forEach(el=>{const f=W[el.dataset.w];if(f)f(el)});
 </script>
 <script src="site.js"></script>
+<script src="circuits.js"></script>
+<script src="views.js"></script>
 <script src="lab.js"></script>
+<script src="lab2.js"></script>
 <div id="google_translate_element" hidden></div>
 <script>
 // Language: English is the original; Sinhala and Tamil use Google's automatic translation.
 (()=>{const sel=document.getElementById('lang');
  const cur=(document.cookie.match(/googtrans=\/en\/(\w+)/)||[])[1]||'en';sel.value=cur;
- const keep='.formula,.tt,svg,.row,.leds,.out,.adder4,.gtop,.gexpr,.results,.chip.tk,.brand,.lang,.partno,.wtag';
+ const keep='.formula,.tt,.kmap,.psteps code,svg,.row,.leds,.out,.adder4,.gtop,.gexpr,.results,.chip.tk,.brand,.lang,.partno,.wtag';
  const mark=()=>document.querySelectorAll(keep).forEach(e=>e.classList.add('notranslate'));
  sel.onchange=()=>{const v=sel.value,h=location.hostname,exp=v==='en'?';expires=Thu, 01 Jan 1970 00:00:00 GMT':'';
    ['',';domain='+h,';domain=.'+h].forEach(d=>document.cookie='googtrans='+(v==='en'?'':'/en/'+v)+';path=/'+d+exp);location.reload()};
