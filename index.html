@@ -2568,7 +2568,7 @@ table.ram tr.mar td{box-shadow:inset 0 0 0 2px #2a78d6}
 
 <footer>
   <span>© 2026 <a href="https://meshannawod.github.io">Meshan Nawod</a> · Guide text from my <a href="https://www.instructables.com/Build-an-8-Bit-Computer-From-Transistors-Introduct/" target="_blank" rel="noopener">Instructable</a> (CC BY-NC-SA 4.0)</span>
-  <span>Design credit: <a href="https://eater.net" target="_blank" rel="noopener">Ben Eater</a> · Simulations in Tinkercad Circuits</span>
+  <span>Design credit: <a href="https://eater.net" target="_blank" rel="noopener">Ben Eater</a> · Simulations in Tinkercad Circuits<span id="visits" hidden></span></span>
 </footer>
 
 <dialog id="lb"><button class="x" aria-label="Close">✕</button><img alt=""><p></p></dialog>
@@ -2688,6 +2688,17 @@ $$('.widget[data-w]').forEach(el=>{const f=W[el.dataset.w];if(f)f(el)});
    document.body.prepend(n);document.getElementById('toEn').onclick=()=>{sel.value='en';sel.onchange()};
    window.googleTranslateElementInit=()=>new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'si,ta,en',autoDisplay:false},'google_translate_element');
    const s=document.createElement('script');s.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';document.body.append(s);}
+})();
+</script>
+<script>
+// Visit counter (Abacus, abacus.jasoncameron.dev): one count per browser session, only on the published site
+(()=>{
+  if(location.hostname!=='meshannawod.github.io')return;
+  const id='counted-8-bit-computer';let seen=false;try{seen=!!sessionStorage.getItem(id)}catch{}
+  fetch('https://abacus.jasoncameron.dev/'+(seen?'get':'hit')+'/meshannawod.github.io/8-bit-computer').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+    if(!Number.isFinite(d.value))throw 0;
+    try{sessionStorage.setItem(id,'1')}catch{}
+    const v=document.getElementById('visits');v.textContent=' · '+d.value.toLocaleString('en')+(d.value===1?' visit':' visits')+' since 27 Dec 2026';v.hidden=false}).catch(()=>{});
 })();
 </script>
 </body>
